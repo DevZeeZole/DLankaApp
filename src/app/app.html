@@ -1,0 +1,53 @@
+<a class="skip" href="#main" (click)="$event.preventDefault(); main.focus()">Skip to content</a>
+
+<header class="top" (keydown.escape)="menuOpen.set(false)">
+  <div class="wrap top__row">
+    <a class="brand" routerLink="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2456f5" /><path d="M9 7v18h5a9 9 0 0 0 0-18z" fill="none" stroke="#fff" stroke-width="3" /><circle cx="24" cy="24" r="3" fill="#ffb65c" /></svg>{{ site.company }}</a>
+    <nav id="menu" aria-label="Main" [class.open]="menuOpen()">
+      @for (link of footer; track link.path) {
+        <a [routerLink]="link.path" routerLinkActive="active">{{ link.name }}</a>
+      }
+      @for (section of sections; track section.slug) {
+        <a [routerLink]="'/' + section.slug" routerLinkActive="active">{{ section.name }}</a>
+      }
+      <a routerLink="/reviews" routerLinkActive="active">Reviews</a>
+    </nav>
+    <div class="top__actions">
+      <app-theme-toggle />
+      <a class="btn" routerLink="/book-a-demo">Book a demo</a>
+      <button class="burger" type="button" aria-controls="menu" [attr.aria-expanded]="menuOpen()" aria-label="Menu" (click)="menuOpen.set(!menuOpen())">
+        <app-icon [name]="menuOpen() ? 'close' : 'menu'" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" #main tabindex="-1"><router-outlet /></main>
+
+<footer class="night foot">
+  <div class="wrap foot__row">
+    <div class="foot__about">
+      <p class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2456f5" /><path d="M9 7v18h5a9 9 0 0 0 0-18z" fill="none" stroke="#fff" stroke-width="3" /><circle cx="24" cy="24" r="3" fill="#ffb65c" /></svg>{{ site.company }}</p>
+      <p>Business software, and the people who build it.</p>
+      @if (contact.phone) { <p><a [href]="'tel:' + contact.phone.replaceAll(' ', '')">{{ contact.phone }}</a></p> }
+      @if (contact.email) { <p><a [href]="'mailto:' + contact.email">{{ contact.email }}</a></p> }
+    </div>
+    @for (group of footer; track group.path) {
+      <nav [attr.aria-label]="group.name">
+        <a class="foot__title" [routerLink]="group.path">{{ group.name }}</a>
+        @for (item of group.items; track item.slug) {
+          <a [routerLink]="group.path + '/' + item.slug">{{ item.name }}</a>
+        }
+      </nav>
+    }
+    <nav aria-label="More">
+      <span class="foot__title">More</span>
+      @for (section of sections; track section.slug) {
+        <a [routerLink]="'/' + section.slug">{{ section.name }}</a>
+      }
+      <a routerLink="/reviews">Client reviews</a>
+      <a routerLink="/book-a-demo">Book a demo</a>
+    </nav>
+  </div>
+  <div class="wrap"><p class="foot__end">© {{ year }} {{ site.company }}</p></div>
+</footer>

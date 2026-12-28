@@ -1,0 +1,48 @@
+@let page = content();
+
+<section class="page-head page-head--art head">
+  <div class="words">
+    <app-breadcrumbs [trail]="crumbs()" />
+    <h1>{{ page.title }}</h1>
+    <p class="lead">{{ page.lead }}</p>
+  </div>
+  <app-paper [content]="page.paper" />
+</section>
+
+<section class="tinted">
+  <div class="wrap section">
+    <h2>What you can do</h2>
+    <ul class="cards cards--3">
+      @for (feature of page.features; track feature.title) {
+        <li>
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.text }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+@if (page.connects.length) {
+  <section class="wrap section split">
+    <div><h2>What it shares</h2></div>
+    <ul class="ruled">
+      @for (link of page.connects; track link.slug) {
+        <li>
+          <span class="tile"><app-icon [name]="link.slug" /></span>
+          <h3><a [routerLink]="'/biz360/' + link.slug">{{ name(link.slug) }}</a></h3>
+          <p>{{ link.text }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+}
+
+<nav class="wrap others" aria-label="Other modules">
+  <p>More in {{ site.product }}</p>
+  @for (other of others(); track other.slug) {
+    <a [routerLink]="'/biz360/' + other.slug"><app-icon [name]="other.slug" />{{ other.name }}</a>
+  }
+</nav>
+
+<app-contact-band />

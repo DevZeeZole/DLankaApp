@@ -1,0 +1,73 @@
+/* Devices keep their own light screens in both themes. */
+:host {
+  color-scheme: light; color: var(--ink);
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; perspective: 110rem; line-height: 1.35;
+}
+.name { font-weight: 800; }
+ul { list-style: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.shelf svg, .photo svg { display: block; }
+
+.till {
+  grid-column: 1 / -1; padding: 0.6rem; border-radius: 1.4rem;
+  background: linear-gradient(150deg, #46559a, #161f4d 40%, #0c1230);
+  box-shadow: 0 0 0 1px #6f80c8 inset, 0 2.5rem 5rem -1.5rem #000a;
+}
+.screen { display: grid; gap: 0.75rem; padding: 0.85rem; border-radius: 0.95rem; background: #eef2ff; }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; font-size: 0.875rem; }
+.bar span { color: var(--brand); font-weight: 600; }
+
+.shelf { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.shelf button {
+  display: grid; grid-template-columns: 3rem 1fr; column-gap: 0.6rem; align-content: center; align-items: center; min-width: 0; padding: 0.6rem;
+  border: 1px solid #d5def8; border-radius: 0.8rem; background: #fff; text-align: left; font-size: 0.875rem;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.shelf svg { grid-row: span 2; width: 3rem; }
+.shelf span { align-self: end; font-weight: 600; } .shelf strong { align-self: start; color: var(--ink-soft); font-weight: 600; }
+.shelf button:hover { border-color: var(--brand); transform: translateY(-2px); }
+.shelf button:active { transform: scale(0.97); }
+
+.bill { display: grid; grid-template-rows: 1fr auto auto auto; gap: 0.5rem; padding: 0.9rem; border-radius: 0.8rem; background: #fff; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.bill ul { display: grid; align-content: start; gap: 0.35rem; min-height: 4.4rem; }
+.bill li, .total { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+.notice { min-height: 2.4em; color: var(--brand); font-weight: 600; }
+.total { padding-top: 0.5rem; border-top: 1px dashed #aab6dc; }
+.total strong { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; }
+.pay { min-height: 2.9rem; border: 0; border-radius: 0.7rem; background: var(--fill); color: #fff; font-weight: 700; }
+.pay:hover { background: var(--fill-hover); }
+.stand { display: none; }
+@media (max-width: 23.99rem) { .shelf button { grid-template-columns: 1fr; } .shelf svg { grid-row: auto; } }
+
+.stock, .phone { min-width: 0; padding: 0.9rem; border-radius: 1rem; background: #fff; font-size: 0.875rem; box-shadow: 0 1.5rem 3rem -1rem #0009; }
+.stock ul { display: grid; gap: 0.3rem; margin-top: 0.5rem; }
+.stock li { display: flex; gap: 0.4rem; margin-inline: -0.4rem; padding: 0.15rem 0.4rem; border-radius: 0.4rem; }
+.stock span { flex: 1; } .stock em { color: #a13d0a; font-style: normal; font-weight: 700; }
+.stock strong { min-width: 1.5em; text-align: right; font-variant-numeric: tabular-nums; }
+.stock .moved { background: #ffeeda; }
+.phone p:not(.name) { font-weight: 600; }
+.phone .left { color: #0b6b58; }
+.photo { display: grid; place-items: center; margin-block: 0.5rem; padding: 0.6rem; border-radius: 0.7rem; background: linear-gradient(#e3eaff, #cfdcff); }
+.photo svg { width: 3.8rem; }
+
+@media (min-width: 30rem) {
+  .screen { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .bar { grid-column: 1 / -1; }
+  .shelf button { grid-template-columns: 1fr; gap: 0.15rem; }
+  .shelf svg { grid-row: auto; width: 2.7rem; }
+}
+
+/* Wide screens: the till stands at an angle, with the stock room and a phone in front of it. */
+@media (min-width: 64rem) {
+  :host { display: block; padding-bottom: 9.5rem; }
+  .till { transform: rotateY(-13deg) rotateX(5deg) rotateZ(1deg); box-shadow: 0 0 0 1px #6f80c8 inset, -0.35rem 0.35rem 0 #0a1030, -0.7rem 0.7rem 0 #060a22, 0 3.5rem 6rem -1rem #000c; transition: transform 0.5s; }
+  .till:hover, .till:focus-within { transform: rotateY(-5deg) rotateX(2deg); }
+  .stand { position: absolute; z-index: -1; bottom: 4.6rem; left: 36%; display: block; width: 34%; height: 6rem; background: linear-gradient(90deg, #0b1130, #34437f 45%, #10183f); clip-path: polygon(24% 0, 76% 0, 82% 70%, 100% 88%, 96% 100%, 4% 100%, 0 88%, 18% 70%); }
+  .stock { position: absolute; bottom: 0.5rem; left: -1.5rem; width: 13.5rem; }
+  .phone { position: absolute; right: 0; bottom: -0.5rem; width: 9.5rem; padding: 0.8rem 0.7rem; border: 0.4rem solid #0a1030; border-radius: 1.6rem; box-shadow: 0 0 0 1px #6f80c8, 0 2rem 3.5rem -1rem #000c; }
+}
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .stock, .phone { animation: float 7s ease-in-out infinite alternate; }
+  .phone { animation-delay: -3.5s; }
+}
+@keyframes float { to { translate: 0 -0.7rem; } }

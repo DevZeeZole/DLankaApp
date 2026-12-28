@@ -1,0 +1,35 @@
+.hero { overflow: clip; }
+.hero__row { display: grid; gap: var(--space-4); padding-block: clamp(2.5rem, 5vw, 5rem); }
+.hero__row > * { min-width: 0; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.facts { display: flex; flex-wrap: wrap; gap: 0.6rem 1.1rem; list-style: none; color: var(--ink-soft); font-size: var(--text-sm); font-weight: 600; }
+.facts li { display: flex; align-items: center; gap: 0.5rem; }
+.facts app-icon { color: var(--brand); }
+.under { margin-top: var(--space-2); }
+
+/* Module cards of different widths. Each shows a document the module makes, running off its bottom edge. */
+.bento > li { grid-template-rows: auto 1fr; gap: var(--space-3); overflow: hidden; padding-bottom: 0; }
+.bento > li:nth-child(n + 2):not(:hover) { background: linear-gradient(170deg, var(--surface) 45%, var(--tint)); }
+.bento > .night { border-color: transparent; background: radial-gradient(20rem 18rem at 100% 0, #3d7bff, transparent 75%), linear-gradient(140deg, #2456f5, #1532a8); }
+.bento > .night p { color: #e3eaff; }
+.bento > .night .tile { background: #fff; color: #1c49e0; }
+.bento__words { display: grid; gap: 0.5rem; align-content: start; }
+.bento app-paper { width: 100%; }
+
+.types > li { overflow: hidden; padding: 0 var(--space-3) var(--space-3); }
+.types app-scene { margin: 0 calc(-1 * var(--space-3)) 0.75rem; aspect-ratio: 4 / 3; }
+
+.more + .more { padding-top: 0; }
+.more__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-4); }
+.more__head a { font-weight: 650; }
+
+@media (min-width: 64rem) {
+  .hero__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: center; gap: 5.5rem; }
+  .bento { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .bento > li { grid-column: span 5; }
+  .bento > li:nth-child(4n + 1), .bento > li:nth-child(4n) { grid-column: span 7; grid-template: 1fr / minmax(0, 1fr) minmax(0, 1.15fr); }
+  .bento > li:nth-child(4n + 1) .bento__words, .bento > li:nth-child(4n) .bento__words { padding-bottom: var(--space-3); }
+}
+
+/* The browser lays out a section only when it is close to the screen. */
+section:not(.hero) { content-visibility: auto; contain-intrinsic-size: auto 50rem; }

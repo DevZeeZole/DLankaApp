@@ -1,0 +1,56 @@
+<ng-template #art let-id>
+  <svg viewBox="0 0 64 64" aria-hidden="true">
+    @switch (id) {
+      @case ('tea') { <path fill="#0f7a68" d="M16 10h32v46H16z" /><path fill="#0a5a4d" d="M40 10h8v46h-8z" /><path fill="#ffe1a6" d="M16 24h32v18H16z" /><path fill="none" stroke="#b4602f" stroke-width="4" stroke-linecap="round" d="M24 37l14-8M27 40l14-8" /><path fill="#ffb347" d="M16 10h32v5H16z" /> }
+      @case ('mug') { <path fill="none" stroke="#d94f27" stroke-width="6" d="M44 24h5a8 8 0 0 1 0 17h-5" /><path fill="#ff7d4d" d="M12 16h34v30a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8z" /><path fill="#ffb08c" d="M17 21h6v26h-6z" /><path fill="#b83d1a" d="M12 16h34v5H12z" /> }
+      @case ('soap') { <path fill="#5a83ff" d="M6 28l12-10h42l-10 10z" /><path fill="#2456f5" d="M6 28h44v22H6z" /><path fill="#1737a8" d="M50 28l10-10v22L50 50z" /><path fill="#fff" d="M14 32h28v14H14z" /><path fill="none" stroke="#13806f" stroke-width="3" stroke-linecap="round" d="M28 43v-7M28 38c-6 0-8-2-9-4M28 38c6 0 8-2 9-4" /> }
+      @case ('basket') { <path fill="none" stroke="#a8642a" stroke-width="5" d="M16 30c0-28 32-28 32 0" /><path fill="#e0a458" d="M8 28h48l-6 28H14z" /><path fill="none" stroke="#a8642a" stroke-width="3" d="M11 38h42M13 47h38M24 28l2 28M40 28l-2 28" /><path fill="#c98940" d="M6 26h52v6H6z" /> }
+    }
+  </svg>
+</ng-template>
+
+<div class="till">
+  <div class="screen">
+    <p class="bar"><strong>Register 1</strong><span>Try it: ring up a sale</span></p>
+    <div class="shelf" role="group" aria-label="Products">
+      @for (item of items; track item.id) {
+        <button type="button" (click)="add(item.id)">
+          <ng-container *ngTemplateOutlet="art; context: { $implicit: item.id }" />
+          <span><span class="visually-hidden">Add </span>{{ item.name }}</span>
+          <strong>{{ item.price | number }}</strong>
+        </button>
+      }
+    </div>
+    <div class="bill">
+      <ul>
+        @for (item of lines(); track item.id) {
+          <li><span>{{ item.name }} × {{ bill()[item.id] }}</span><span>{{ item.price * bill()[item.id] | number }}</span></li>
+        }
+      </ul>
+      <p class="notice" role="status">{{ notice() }}</p>
+      <p class="total"><span>Total LKR</span><strong>{{ total() | number }}</strong></p>
+      <button class="pay" type="button" (click)="pay()">Take payment</button>
+    </div>
+  </div>
+</div>
+<div class="stand" aria-hidden="true"></div>
+
+<div class="stock">
+  <p class="name">Stock room</p>
+  <ul>
+    @for (item of items; track item.id) {
+      <li [class.moved]="sold()[item.id]">
+        <span>{{ item.name }}</span>
+        @if (sold()[item.id]) { <em>−{{ sold()[item.id] }}</em> }
+        <strong>{{ stock()[item.id] }}</strong>
+      </li>
+    }
+  </ul>
+</div>
+
+<div class="phone">
+  <p class="name">Online store</p>
+  <div class="photo"><ng-container *ngTemplateOutlet="art; context: { $implicit: shown().id }" /></div>
+  <p>{{ shown().name }}</p>
+  <p class="left">{{ stock()[shown().id] ? stock()[shown().id] + ' available' : 'Sold out' }}</p>
+</div>

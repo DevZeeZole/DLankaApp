@@ -1,0 +1,106 @@
+<section class="night hero">
+  <div class="wrap hero__row">
+    <div class="words">
+      <h1>Software that keeps your whole business in step</h1>
+      <p class="lead">
+        {{ site.company }} builds {{ site.product }}, one system for your tills, stock, sales, production, payroll and
+        online store.
+      </p>
+      <div class="hero__actions">
+        <a class="btn" routerLink="/book-a-demo">Book a demo <app-icon name="arrow" /></a>
+        <a class="btn btn--quiet" routerLink="/biz360">Explore {{ site.product }}</a>
+      </div>
+      <ul class="facts">
+        <li><app-icon name="branches" />Stock for every branch</li>
+        <li><app-icon name="shield" />Approvals and roles</li>
+        <li><app-icon name="layers" />Start with one module</li>
+      </ul>
+    </div>
+    <app-till-demo />
+  </div>
+</section>
+
+<!-- Drawn on the server. The browser wakes each part up when it comes into view, so the page is quick on phones. -->
+@defer (on immediate; hydrate on viewport) {
+<section class="wrap section">
+  <h2>What {{ site.product }} covers</h2>
+  <p class="lead under">Six areas of the business, in one system.</p>
+  <ul class="cards bento">
+    @for (item of modules; track item.slug; let first = $first) {
+      <li [class.night]="first">
+        <div class="bento__words">
+          <span class="tile"><app-icon [name]="item.slug" /></span>
+          <h3><a [routerLink]="'/biz360/' + item.slug">{{ item.name }}</a></h3>
+          <p>{{ item.summary }}</p>
+        </div>
+        <app-paper [content]="papers[item.slug].paper" />
+      </li>
+    }
+  </ul>
+</section>
+}
+@defer (on immediate; hydrate on viewport) {
+<section class="tinted">
+  <div class="wrap section">
+    <h2>What happens after the receipt prints</h2>
+    <app-flow [steps]="steps" />
+  </div>
+</section>
+}
+@defer (on immediate; hydrate on viewport) {
+<section class="wrap section">
+  <h2>Who it is for</h2>
+  <ul class="cards cards--4 types">
+    @for (item of solutions; track item.slug) {
+      <li>
+        <app-scene [name]="item.slug" />
+        <h3><a [routerLink]="'/solutions/' + item.slug">{{ item.name }}</a></h3>
+        <p>{{ item.summary }}</p>
+      </li>
+    }
+  </ul>
+</section>
+}
+@defer (on immediate; hydrate on viewport) {
+<section class="night">
+  <div class="wrap section">
+    <h2>Need something of your own?</h2>
+    <p class="lead under">We also build software for one business at a time.</p>
+    <ul class="cards cards--3">
+      @for (item of services; track item.slug) {
+        <li>
+          <span class="tile"><app-icon [name]="item.slug" /></span>
+          <h3><a [routerLink]="'/services/' + item.slug">{{ item.name }}</a></h3>
+          <p>{{ item.summary }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+}
+
+@if (featured().length) {
+  <section class="tinted">
+    <div class="wrap section">
+      <div class="more__head">
+        <h2>What clients say</h2>
+        <a routerLink="/reviews">Read all reviews</a>
+      </div>
+      <app-review-list [reviews]="featured()" />
+    </div>
+  </section>
+}
+
+@for (section of sections; track section.slug) {
+  @if (section.latest().length) {
+    <section class="wrap section more">
+      <div class="more__head">
+        <h2>{{ section.name }}</h2>
+        <a [routerLink]="'/' + section.slug">{{ section.back }}</a>
+      </div>
+      <app-article-list [articles]="section.latest()" [base]="'/' + section.slug" />
+    </section>
+  }
+}
+
+<app-contact-band />

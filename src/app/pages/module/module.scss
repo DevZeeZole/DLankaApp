@@ -1,0 +1,10 @@
+/* The example document stands on the bottom edge of the page top. */
+.head { overflow: clip; padding-bottom: 0; }
+.head .words { padding-bottom: var(--space-4); }
+.head app-paper { zoom: 1.1; }
+
+.others { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding-top: var(--space-4); }
+.others p { width: 100%; color: var(--ink-soft); }
+.others a { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3rem; padding-inline: 1.1rem; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); color: var(--ink); font-weight: 650; text-decoration: none; }
+.others a:hover { border-color: var(--brand); color: var(--brand); }
+@media (min-width: 60rem) { .head .words { padding-block: var(--space-3) clamp(3rem, 6vw, 5rem); } }

@@ -1,0 +1,56 @@
+<section class="page-head page-head--art formpage">
+  <div class="words">
+    <app-breadcrumbs [trail]="crumbs" />
+    <h1>See {{ site.product }} with your own questions</h1>
+    <p class="lead">Tell us a little about your business. We will contact you to agree a time, then show you the parts you would use.</p>
+  </div>
+
+  @if (thanks()) {
+    <div #done class="card" tabindex="-1">
+      <h2>Request sent</h2>
+      <p class="lead">{{ thanks() }}</p>
+      <p><a routerLink="/biz360">Read more about {{ site.product }}</a></p>
+    </div>
+  } @else {
+    <form #element class="form card" [formGroup]="form" (ngSubmit)="submit(element)" novalidate>
+      <div class="field">
+        <label for="contactName">Your name</label>
+        <input id="contactName" formControlName="contactName" autocomplete="name" maxlength="80" [attr.aria-invalid]="bad('contactName')" aria-describedby="contactName-error" />
+        <app-field-error for="contactName" [show]="bad('contactName')" text="Enter your name." />
+      </div>
+      <div class="field">
+        <label for="company">Company</label>
+        <input id="company" formControlName="company" autocomplete="organization" maxlength="120" [attr.aria-invalid]="bad('company')" aria-describedby="company-error" />
+        <app-field-error for="company" [show]="bad('company')" text="Enter your company name." />
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" autocomplete="email" maxlength="150" [attr.aria-invalid]="bad('email')" aria-describedby="email-error" />
+        <app-field-error for="email" [show]="bad('email')" text="Enter an email address like name@example.com." />
+      </div>
+      <div class="field">
+        <label for="phone">Phone (optional)</label>
+        <input id="phone" type="tel" formControlName="phone" autocomplete="tel" maxlength="30" />
+      </div>
+      <div class="field">
+        <label for="businessType">Type of business</label>
+        <select id="businessType" formControlName="businessType" [attr.aria-invalid]="bad('businessType')" aria-describedby="businessType-error">
+          <option value="" disabled>Choose one</option>
+          @for (type of businessTypes; track type) { <option [value]="type">{{ type }}</option> }
+        </select>
+        <app-field-error for="businessType" [show]="bad('businessType')" text="Choose your type of business." />
+      </div>
+      <div class="field">
+        <label for="message">What would you like to see? (optional)</label>
+        <textarea id="message" formControlName="message" maxlength="1500"></textarea>
+      </div>
+      <div class="trap" aria-hidden="true">
+        <label for="website">Leave this empty</label>
+        <input id="website" formControlName="website" tabindex="-1" autocomplete="off" />
+      </div>
+      <p class="hint">We use these details only to answer your request.</p>
+      <p class="error" role="alert">{{ error() }}</p>
+      <div><button class="btn" type="submit" [disabled]="busy()">{{ busy() ? 'Sending…' : 'Book a demo' }}</button></div>
+    </form>
+  }
+</section>

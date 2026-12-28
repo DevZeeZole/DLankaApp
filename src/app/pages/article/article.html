@@ -1,0 +1,28 @@
+@if (article(); as article) {
+  <article>
+    <header class="page-head">
+      <app-breadcrumbs [trail]="crumbs()" />
+      <h1>{{ article.title }}</h1>
+      <p class="lead">{{ article.summary }}</p>
+      <p class="facts">
+        @if (article.clientName) { <span>{{ article.clientName }}</span> }
+        @if (article.businessType && article.businessType !== 'Other') { <span>{{ article.businessType }}</span> }
+        @if (article.authorName) { <span>By {{ article.authorName }}</span> }
+        <time [attr.datetime]="article.publishedOnUtc">{{ article.publishedOnUtc | date: 'd MMMM y' : 'UTC' }}</time>
+      </p>
+    </header>
+    <div class="wrap content" [class.covered]="cover()">
+    @if (cover()) { <img class="cover" [src]="cover()" [alt]="article.coverAlt" width="1200" height="630" fetchpriority="high" /> }
+    <div class="prose" [innerHTML]="body()"></div>
+    <p><a [routerLink]="'/' + section().slug">{{ section().back }}</a></p>
+    </div>
+  </article>
+  <app-contact-band />
+} @else if (result().failed) {
+  <section class="page-head">
+    <h1>This page could not be loaded</h1>
+    <p class="lead">Please try again in a moment.</p>
+  </section>
+} @else {
+  <app-not-found />
+}

@@ -1,0 +1,68 @@
+<section class="page-head page-head--art formpage">
+  <div class="words">
+    <h1>How was it to work with us?</h1>
+    @if (invitedCompany()) {
+      <p class="lead">Your review for {{ invitedCompany() }} will be marked “Verified client”.</p>
+    } @else {
+      <p class="lead">We read every review before it appears on the website, and never change the words.</p>
+    }
+    @if (inviteProblem()) { <p class="error" role="alert">{{ inviteProblem() }} You can still write a review here, without the “Verified client” mark.</p> }
+  </div>
+
+  @if (thanks()) {
+    <div #done class="card" tabindex="-1">
+      <h2>Review sent</h2>
+      <p class="lead">{{ thanks() }}</p>
+      <p><a routerLink="/reviews">See other reviews</a></p>
+    </div>
+  } @else {
+    <form #element class="form card" [formGroup]="form" (ngSubmit)="submit(element)" novalidate>
+      <fieldset class="field rating">
+        <legend>Your rating</legend>
+        <div>
+          @for (rating of ratings; track rating.value) {
+            <label [class.on]="form.controls.rating.value >= rating.value">
+              <input type="radio" formControlName="rating" [value]="rating.value" [attr.aria-invalid]="bad('rating')" aria-describedby="rating-error" />
+              <span aria-hidden="true">★</span>
+              <span class="visually-hidden">{{ rating.value }}, {{ rating.label }}</span>
+            </label>
+          }
+        </div>
+        <app-field-error for="rating" [show]="bad('rating')" text="Choose from 1 to 5 stars." />
+      </fieldset>
+      <div class="field">
+        <label for="comment">Your review</label>
+        <p class="hint" id="comment-hint">What did we do for you, and how did it go? At least 20 characters.</p>
+        <textarea id="comment" formControlName="comment" maxlength="1500" [attr.aria-invalid]="bad('comment')" aria-describedby="comment-hint comment-error"></textarea>
+        <app-field-error for="comment" [show]="bad('comment')" text="Write at least 20 characters." />
+      </div>
+      <div class="field">
+        <label for="reviewerName">Your name</label>
+        <input id="reviewerName" formControlName="reviewerName" autocomplete="name" maxlength="80" [attr.aria-invalid]="bad('reviewerName')" aria-describedby="reviewerName-error" />
+        <app-field-error for="reviewerName" [show]="bad('reviewerName')" text="Enter your name." />
+      </div>
+      <div class="field">
+        <label for="company">Company</label>
+        <input id="company" formControlName="company" autocomplete="organization" maxlength="120" [readonly]="!!invitedCompany()" [attr.aria-invalid]="bad('company')" aria-describedby="company-error" />
+        <app-field-error for="company" [show]="bad('company')" text="Enter your company name." />
+      </div>
+      <div class="field">
+        <label for="jobTitle">Job title (optional)</label>
+        <input id="jobTitle" formControlName="jobTitle" autocomplete="organization-title" maxlength="80" />
+      </div>
+      <div class="field">
+        <label for="photo">Photo of you (optional)</label>
+        <input #file id="photo" type="file" accept="image/jpeg,image/png" (change)="choosePhoto(file)" aria-describedby="photo-error" />
+        @if (photo()) { <img [src]="'data:image/jpeg;base64,' + photo()" alt="Your photo as it will appear" width="80" height="80" /> }
+        <app-field-error for="photo" [show]="!!photoError()" [text]="photoError()" />
+      </div>
+      <div class="trap" aria-hidden="true">
+        <label for="website">Leave this empty</label>
+        <input id="website" formControlName="website" tabindex="-1" autocomplete="off" />
+      </div>
+      <p class="hint">Your name, company, job title and photo are shown with your review.</p>
+      <p class="error" role="alert">{{ error() }}</p>
+      <div><button class="btn" type="submit" [disabled]="busy()">{{ busy() ? 'Sending…' : 'Send review' }}</button></div>
+    </form>
+  }
+</section>
