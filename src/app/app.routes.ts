@@ -25,6 +25,7 @@ export const routes: Routes = [
   ]),
   { path: 'reviews', loadComponent: () => import('./pages/reviews/reviews').then((m) => m.Reviews) },
   { path: 'write-a-review', loadComponent: () => import('./pages/write-a-review/write-a-review').then((m) => m.WriteAReview) },
+  { path: 'plan-a-project', loadComponent: () => import('./pages/plan/plan').then((m) => m.Plan) },
   { path: 'book-a-demo', loadComponent: () => import('./pages/book-a-demo/book-a-demo').then((m) => m.BookADemo) },
   { path: '**', loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound) },
 ];

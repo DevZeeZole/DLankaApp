@@ -1,55 +1,60 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input } from '@angular/core';
-import { CatalogItem, ServiceSlug } from '../../content/catalog';
-import { PROJECT_STEPS, SERVICE_CONTENT } from '../../content/services';
+import { RouterLink } from '@angular/router';
+import { CatalogItem, SERVICES, ServiceSlug } from '../../content/catalog';
+import { DEMOS, PROBLEMS } from '../../content/home';
+import { SERVICE_CONTENT } from '../../content/services';
 import { SITE, SITE_ORIGIN } from '../../core/config/site.config';
+import { PlanStore, showPlanner } from '../../core/plan-store';
+import { SERVICE_FORM } from '../../core/scene/looks';
+import { StageDirective } from '../../core/scene/stage';
 import { SeoService } from '../../core/seo/seo.service';
 import { Breadcrumbs } from '../../shared/breadcrumbs';
-import { ContactBand } from '../../shared/contact-band';
-import { FitList } from '../../shared/fit-list';
-import { Icon } from '../../shared/icon';
-import { ProjectSteps } from '../../shared/project-steps';
+import { Demo } from '../../shared/demos/demo';
+import { Faq } from '../../shared/faq';
+import { Planner } from '../../shared/planner';
+import { Process } from '../../shared/process';
 
 @Component({
   selector: 'app-service',
-  imports: [Breadcrumbs, ContactBand, FitList, Icon, ProjectSteps],
+  imports: [RouterLink, Breadcrumbs, Demo, Faq, Planner, Process, StageDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    @let page = content();
-    <section class="page-head">
-      <app-breadcrumbs [trail]="crumbs()" />
-      <span class="tile"><app-icon [name]="item().slug" /></span>
-      <h1>{{ page.title }}</h1>
-      <p class="lead">{{ page.lead }}</p>
-    </section>
-    <section class="tinted">
-      <div class="wrap section split">
-        <div><h2>What we build</h2></div>
-        <ul class="ruled">
-          @for (part of page.includes; track part.title) {
-            <li><h3>{{ part.title }}</h3><p>{{ part.text }}</p></li>
-          }
-        </ul>
-      </div>
-    </section>
-    <app-fit-list [heading]="page.fitTitle" [items]="page.fit" />
-    <div class="tinted"><app-project-steps [steps]="steps" /></div>
-    <app-contact-band />
+  templateUrl: './service.html',
+  styles: `
+    .split h2 { font-size: clamp(1.9rem, 1.2rem + 2.2vw, 3.2rem); }
+    .checks { font-size: var(--text-lg); }
+    .split > :last-child { display: grid; gap: var(--space-3); align-content: start; }
+    .lead { display: grid; gap: 0.8rem; }
+    .start { display: grid; gap: var(--space-3); padding-bottom: 0; }
+    .start p { max-width: 34ch; font-size: clamp(1.35rem, 1.1rem + 1.2vw, 2.1rem); font-weight: 480; line-height: 1.3; letter-spacing: -0.02em; }
   `,
 })
 export class ServicePage implements OnInit {
   private readonly seo = inject(SeoService);
   private readonly origin = inject(SITE_ORIGIN);
+  private readonly store = inject(PlanStore);
 
   readonly item = input.required<CatalogItem & { slug: ServiceSlug }>();
+  protected readonly product = SITE.product;
   protected readonly content = computed(() => SERVICE_CONTENT[this.item().slug]);
+  protected readonly form = computed(() => SERVICE_FORM[this.item().slug]);
+  protected readonly demo = computed(() => DEMOS.find((demo) => demo.key === this.content().demo)!);
+  /** The name inside a sentence: "mobile apps", but still "UI and UX design". */
+  protected readonly inSentence = computed(() => this.item().name.replace(/^[A-Z](?=[a-z])/, (letter) => letter.toLowerCase()));
+  /** Services that solve the same problems. Support goes with everything. */
+  protected readonly others = computed(() => {
+    const here = this.item().slug;
+    const near = new Set<ServiceSlug>(PROBLEMS.filter((problem) => problem.services.includes(here)).flatMap((problem) => problem.services));
+    near.add('support-and-care').add('integrations-and-automation').add('custom-software').delete(here);
+    return SERVICES.filter((service) => near.has(service.slug)).slice(0, 4);
+  });
   protected readonly crumbs = computed(() => [
     { name: 'Home', path: '/' },
     { name: 'Services', path: '/services' },
     { name: this.item().name, path: `/services/${this.item().slug}` },
   ]);
-  protected readonly steps = PROJECT_STEPS;
 
   ngOnInit(): void {
+    this.store.suggest(this.item().slug);
     const path = `/services/${this.item().slug}`;
     this.seo.apply({
       title: `${this.item().name} | ${SITE.company}`,
@@ -64,5 +69,10 @@ export class ServicePage implements OnInit {
         ...(this.origin ? { url: this.origin + path } : {}),
       },
     });
+  }
+
+  protected plan(): void {
+    this.store.addService(this.item().slug);
+    showPlanner();
   }
 }

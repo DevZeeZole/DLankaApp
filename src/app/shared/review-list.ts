@@ -36,20 +36,19 @@ import { SITE } from '../core/config/site.config';
     </ul>
   `,
   styles: `
-    ul { display: grid; gap: var(--space-3); list-style: none; }
-    li { display: grid; gap: var(--space-2); align-content: space-between; min-width: 0; padding: clamp(1.5rem, 3vw, 2.25rem); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
-    figure, blockquote { margin: 0; }
-    figure { display: grid; gap: var(--space-2); }
-    .stars { color: light-dark(#e08600, #ffb65c); font-size: 1.35rem; line-height: 1; letter-spacing: 0.1em; }
-    .stars span { opacity: 0.25; }
-    blockquote { font-size: var(--text-lg); font-weight: 550; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
-    figcaption { display: flex; gap: 0.8rem; font-size: var(--text-sm); }
+    ul { display: grid; list-style: none; }
+    li { display: grid; gap: var(--space-3); padding-block: clamp(2rem, 5vw, 4.5rem); border-top: 1px solid var(--line); }
+    figure { display: grid; gap: var(--space-3); }
+    .stars { color: var(--live-ink); font-size: 1.25rem; line-height: 1; letter-spacing: 0.15em; }
+    .stars span { color: var(--ink-soft); opacity: 0.4; }
+    blockquote { max-width: 34ch; font-size: clamp(1.4rem, 1rem + 1.9vw, 2.7rem); font-weight: 480; font-stretch: 106%; line-height: 1.22; letter-spacing: -0.025em; white-space: pre-line; overflow-wrap: anywhere; }
+    figcaption { display: flex; gap: 0.9rem; font-size: var(--text-sm); }
     figcaption p { color: var(--ink-soft); }
-    img { flex: none; border-radius: 50%; object-fit: cover; }
-    .verified { color: var(--brand); font-weight: 700; }
-    .reply { padding: var(--space-2); border-radius: var(--radius); background: var(--tint); font-size: var(--text-sm); }
+    img { flex: none; border-radius: 4px 1rem 4px 1rem; object-fit: cover; }
+    .verified { color: var(--brand); font-weight: 650; }
+    .reply { max-width: 60ch; padding-left: 1.2rem; border-left: 3px solid var(--brand); font-size: var(--text-sm); }
     .reply p { color: var(--ink-soft); white-space: pre-line; overflow-wrap: anywhere; }
-    @media (min-width: 48rem) { ul { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); } }
+    @media (min-width: 60rem) { figure { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); } .stars { grid-column: 1 / -1; } blockquote { grid-column: 2; grid-row: 2; } figcaption { grid-row: 2; } .reply { margin-left: calc(25% + 0.4rem); } }
   `,
 })
 export class ReviewList {

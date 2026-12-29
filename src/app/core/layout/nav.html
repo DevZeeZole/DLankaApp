@@ -1,0 +1,41 @@
+<header [class.small]="small()" [class.open]="open()" [class.home]="home()" (keydown.escape)="close(true)" (pointerleave)="leave($event)" (focusout)="blur($event)">
+  <div class="shell">
+    <div class="row">
+      <a class="brand" routerLink="/" [attr.aria-label]="site.company + ', home'"><app-ring-mark [lit]="lit()" /><span>{{ site.company }}</span></a>
+
+      <nav class="links" aria-label="Main">
+        @for (group of groups; track group.path) {
+          <button type="button" aria-controls="panel" [attr.aria-expanded]="open() === group.path" [class.here]="here() === group.path" (click)="press(group.path)" (pointerenter)="point($event, group.path)">{{ group.name }}</button>
+        }
+        @for (link of links; track link.path) {
+          <a [routerLink]="link.path" [class.here]="here() === link.path" [attr.aria-current]="here() === link.path ? 'page' : null">{{ link.name }}</a>
+        }
+      </nav>
+
+      <span class="where" aria-hidden="true">{{ where() }}</span>
+      <app-theme-toggle class="theme" />
+      <button #burger class="burger" type="button" aria-controls="panel" [attr.aria-expanded]="open() === 'all'" (click)="press('all')">{{ open() === 'all' ? 'Close' : 'Menu' }}</button>
+      <a class="cta" routerLink="/plan-a-project">Plan a project</a>
+    </div>
+    <div class="ticks" aria-hidden="true"><i></i></div>
+
+    <div class="drop" id="panel" [inert]="!open()">
+      <div class="drop__in">
+        @for (group of groups; track group.path) {
+          <nav class="group" [attr.aria-label]="group.name" [hidden]="shown() !== group.path && shown() !== 'all'">
+            <a class="all" [routerLink]="group.path"><b>{{ group.name }}</b><span>{{ group.text }}</span></a>
+            <ul>
+              @for (item of group.items; track item.slug) {
+                <li><a [routerLink]="group.path + '/' + item.slug" (pointerenter)="light(item.slug)" (pointerleave)="light('')" (focus)="light(item.slug)" (blur)="light('')"><b>{{ item.name }}</b><span>{{ item.summary }}</span></a></li>
+              }
+            </ul>
+          </nav>
+        }
+        <nav class="group group--more" aria-label="More pages" [hidden]="shown() !== 'all'">
+          <ul>@for (link of links; track link.path) { <li><a [routerLink]="link.path"><b>{{ link.name }}</b></a></li> }</ul>
+          <app-theme-toggle />
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>

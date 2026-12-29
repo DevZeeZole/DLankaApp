@@ -1,18 +1,28 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { BUSINESS_TYPES } from '../content/business-types';
 import { CONTACT } from '../core/config/site.config';
+import { Scene } from '../core/scene/scene';
+import { StageDirective } from '../core/scene/stage';
 
-/** Closing call to action. Phone and email appear once they are set in site.config.ts. */
+/** The end of every page: the first question of the demo form. The answer is already filled in when the form opens. */
 @Component({
   selector: 'app-contact-band',
-  imports: [RouterLink],
+  imports: [RouterLink, StageDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="wrap band">
-      <div class="panel">
-        <svg class="rings" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="60" stroke-width="22" /><circle cx="200" cy="200" r="115" stroke-width="22" /><circle cx="200" cy="200" r="170" stroke-width="22" /></svg>
+    <section class="later" appStage="fan" stageName="Demo">
+      <div class="pin">
         <h2>Tell us how your business runs</h2>
         <p class="lead">We will show you what fits, and say so if something does not.</p>
+        <div>
+          <p id="kind">What kind of business is it?</p>
+          <ul aria-labelledby="kind" (pointerleave)="fill(-1)">
+            @for (type of types; track type) {
+              <li><a routerLink="/book-a-demo" [queryParams]="{ type }" (pointerenter)="fill($index)" (focus)="fill($index)" (blur)="fill(-1)">{{ type }}</a></li>
+            }
+          </ul>
+        </div>
         <p class="actions">
           <a class="btn" routerLink="/book-a-demo">Book a demo</a>
           @if (contact.phone) { <a class="btn btn--quiet" [href]="'tel:' + contact.phone.replaceAll(' ', '')">Call {{ contact.phone }}</a> }
@@ -22,22 +32,24 @@ import { CONTACT } from '../core/config/site.config';
     </section>
   `,
   styles: `
-    .band { padding-block: var(--space-section); }
-    .panel {
-      position: relative; overflow: hidden; display: grid; gap: var(--space-3); padding: clamp(2rem, 6vw, 5rem);
-      border-radius: 2rem; background: linear-gradient(115deg, #1b45dc, #2a5ff0 65%, #4aa8ff); color: #fff;
-    }
-    .panel > :not(.rings) { position: relative; }
-    .panel h2 { max-width: 16ch; font-size: var(--text-3xl); }
-    .lead { color: #fff; }
-    .rings { position: absolute; right: -6rem; bottom: -9rem; width: 34rem; fill: none; stroke: #fff; opacity: 0.22; }
+    section { min-height: 130svh; }
+    .pin { display: grid; gap: clamp(1.2rem, 2.4vw, 2rem); align-content: center; justify-items: start; min-height: 100svh; padding: var(--top) max(var(--gutter), (100% - var(--page)) / 2) var(--bottom); }
+    h2 { max-width: 12ch; font-size: var(--text-3xl); }
+    ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; list-style: none; }
+    li a { display: flex; align-items: center; min-height: 3rem; padding: 0 1.2rem; border: 1.5px solid color-mix(in srgb, var(--ink) 55%, transparent); border-radius: 4px 1rem 4px 1rem; background: #061f3873; color: var(--ink); font-weight: 600; text-decoration: none; transition: border-radius 0.4s var(--ease), background 0.2s, color 0.2s; }
+    li a:hover, li a:focus-visible { border-color: var(--live); border-radius: 1rem 4px 1rem 4px; background: var(--live); color: #1a0500; }
     .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-    .btn { border-color: #fff; background: #fff; color: #1433a8; }
-    .btn:hover { background: #e4ebff; }
-    .btn--quiet { background: #0c2a9c; border-color: #0c2a9c; color: #fff; }
-    .btn--quiet:hover { background: #081e73; }
+    @media (min-width: 56.26rem) { .pin > * { max-width: 46%; } h2 { max-width: 12ch; } }
+    @media (max-width: 56.25rem) { .pin { align-content: start; padding-top: 2.5rem; } }
   `,
 })
 export class ContactBand {
+  private readonly scene = inject(Scene);
   protected readonly contact = CONTACT;
+  protected readonly types = BUSINESS_TYPES;
+
+  /** The fan of light opens towards the answer. */
+  protected fill(index: number): void {
+    this.scene.setFilled((index + 1) / BUSINESS_TYPES.length);
+  }
 }

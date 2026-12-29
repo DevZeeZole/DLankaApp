@@ -1,10 +1,8 @@
-/* The example document stands on the bottom edge of the page top. */
-.head { overflow: clip; padding-bottom: 0; }
-.head .words { padding-bottom: var(--space-4); }
-.head app-paper { zoom: 1.1; }
+/* The example document stays beside the list while it scrolls. */
+@media (min-width: 56.26rem) { .side { position: sticky; top: var(--top); align-self: start; } }
 
-.others { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding-top: var(--space-4); }
+.others { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 2rem; padding-block: var(--space-4) var(--space-section); }
+.section + .others { padding-top: 0; }
 .others p { width: 100%; color: var(--ink-soft); }
-.others a { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3rem; padding-inline: 1.1rem; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); color: var(--ink); font-weight: 650; text-decoration: none; }
-.others a:hover { border-color: var(--brand); color: var(--brand); }
-@media (min-width: 60rem) { .head .words { padding-block: var(--space-3) clamp(3rem, 6vw, 5rem); } }
+.others a { display: flex; align-items: center; min-height: 2.75rem; color: var(--ink); font-size: var(--text-xl); font-weight: 560; font-stretch: 90%; text-decoration: none; transition: font-stretch 0.45s var(--ease); }
+.others a:hover, .others a:focus-visible { font-stretch: 118%; }

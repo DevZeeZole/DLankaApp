@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { ArticleSection } from '../../content/catalog';
 import { ArticleResult, PublicApi } from '../../core/api/public-api';
 import { SITE, SITE_ORIGIN } from '../../core/config/site.config';
+import { StageDirective } from '../../core/scene/stage';
 import { SeoService } from '../../core/seo/seo.service';
 import { Breadcrumbs } from '../../shared/breadcrumbs';
 import { ContactBand } from '../../shared/contact-band';
@@ -13,7 +14,7 @@ import { NotFound } from '../not-found/not-found';
 /** One blog post or case study. */
 @Component({
   selector: 'app-article',
-  imports: [DatePipe, RouterLink, Breadcrumbs, ContactBand, NotFound],
+  imports: [DatePipe, RouterLink, Breadcrumbs, ContactBand, NotFound, StageDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './article.html',
   styleUrl: './article.scss',

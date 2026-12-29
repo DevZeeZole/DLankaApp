@@ -1,0 +1,51 @@
+<div class="steps" role="group" aria-label="Follow one order">
+  @for (step of steps; track step.name) { <button type="button" [class.done]="$index <= at()" [attr.aria-pressed]="at() === $index" (click)="at.set($index)">{{ step.name }}</button> }
+</div>
+<div class="view">
+  @switch (at()) {
+    @case (0) {
+      <app-ui note="yourshop.example">
+        <div class="product">
+          <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M58 30h7a11 11 0 0 1 0 22h-7" fill="none" stroke="#0b4f86" stroke-width="7" /><path d="M14 20h46v36a11 11 0 0 1-11 11H25a11 11 0 0 1-11-11z" fill="#2f86bd" /><path d="M20 26h7v32h-7z" fill="#94d3f3" /><path d="M14 20h46v7H14z" fill="#0b4f86" /></svg>
+          <div class="about">
+            <h2>Clay mug</h2>
+            <p class="soft">Hand made, 300 ml</p>
+            <p class="big">LKR 1,250</p>
+            <div class="count"><button type="button" aria-label="One less" (click)="change(-1)">−</button><output>{{ count() }}</output><button type="button" aria-label="One more" (click)="change(1)">+</button><span class="soft">{{ left() }} left after this</span></div>
+            <button type="button" class="btn next" (click)="next()">Order for LKR {{ total() | number }}</button>
+          </div>
+        </div>
+      </app-ui>
+    }
+    @case (1) {
+      <app-ui class="phone" name="Orders" note="Main branch">
+        <div class="card new"><p><b>New order 1042</b><span>now</span></p><p>{{ count() }} × clay mug, delivery</p><p class="big">LKR {{ total() | number }}</p><button type="button" class="btn next" (click)="next()">Mark as packed</button></div>
+        <div class="card"><p><b>Order 1041</b><span>9:20</span></p><p>1 × cinnamon tea, pickup</p></div>
+        <div class="card"><p><b>Order 1040</b><span>8:55</span></p><p>3 × coconut soap, delivery</p></div>
+      </app-ui>
+    }
+    @case (2) {
+      <app-ui name="Order 1042" note="Packed">
+        <table>
+          <tbody>
+            <tr><th scope="row">Clay mug in stock</th><td>12 → {{ left() }}</td></tr>
+            <tr><th scope="row">Online store shows</th><td>{{ left() }} available</td></tr>
+            <tr><th scope="row">Invoice</th><td>LKR {{ total() | number }}</td></tr>
+            <tr><th scope="row">Customer told</th><td>On its way</td></tr>
+          </tbody>
+        </table>
+        <button type="button" class="btn next" (click)="next()">See the whole day</button>
+      </app-ui>
+    }
+    @case (3) {
+      <app-ui name="Today so far" note="All systems running">
+        <p class="big">LKR {{ day() | number }}</p>
+        <p class="soft">15 orders, the last one just now</p>
+        <div class="spark" aria-hidden="true">@for (bar of bars; track $index) { <i [style.height.%]="bar"></i> }</div>
+        <p class="ok">Backup finished at 2:00 am</p>
+        <button type="button" class="btn next" (click)="next()">Start again</button>
+      </app-ui>
+    }
+  }
+</div>
+<p class="line" role="status">{{ steps[at()].line }}</p>

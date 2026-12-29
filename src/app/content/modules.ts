@@ -4,7 +4,7 @@ export interface PaperContent {
   label: string;
   rows: readonly (readonly [string, string])[];
   total: readonly [string, string];
-  note: string;
+  note?: string;
 }
 
 export interface ModuleContent {
@@ -152,3 +152,9 @@ export const MODULE_CONTENT: Record<ModuleSlug, ModuleContent> = {
     ],
   },
 };
+
+/** Modules that share data with this one, in either direction. */
+export const partnersOf = (slug: ModuleSlug): ModuleSlug[] =>
+  (Object.keys(MODULE_CONTENT) as ModuleSlug[]).filter(
+    (other) => MODULE_CONTENT[slug].connects.some((c) => c.slug === other) || MODULE_CONTENT[other].connects.some((c) => c.slug === slug),
+  );

@@ -1,0 +1,93 @@
+<section class="planner" id="planner" tabindex="-1" appStage="fan" stageName="Plan" [stageZoom]="0.8" aria-labelledby="planner-title">
+  <div class="wrap">
+    <div class="opening">
+      @if (page()) { <ng-content /> <h1 id="planner-title">Leave with a clear project brief</h1> } @else { <h2 id="planner-title">Leave with a clear project brief</h2> }
+      <p class="lead">Answer what you can. The brief writes itself, and it is yours to keep even if you never send it.</p>
+    </div>
+    <div class="plan">
+      @if (store.sent()) {
+        <div #done class="panel" tabindex="-1">
+          <h2 class="name">Your brief is on its way</h2>
+          <p>Thank you. We read it and contact you about the next step. Keep a copy if you like.</p>
+          <p><a class="btn btn--quiet" routerLink="/services">Look at our services</a></p>
+        </div>
+      } @else {
+        <form #element class="panel" [formGroup]="form" (ngSubmit)="submit(element)" novalidate>
+          <fieldset>
+            <legend>What do you need?</legend>
+            <div class="chips">
+              @for (item of services; track item.slug) { <button type="button" [attr.aria-pressed]="plan().services.includes(item.slug)" (click)="store.toggle('services', item.slug)">{{ item.name }}</button> }
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>What do you use today?</legend>
+            <div class="chips">@for (text of answers.now; track text) { <button type="button" [attr.aria-pressed]="plan().now === text" (click)="store.choose('now', text)">{{ text }}</button> }</div>
+          </fieldset>
+          <fieldset>
+            <legend>What matters most?</legend>
+            <div class="chips">@for (text of answers.want; track text) { <button type="button" [attr.aria-pressed]="plan().want.includes(text)" (click)="store.toggle('want', text)">{{ text }}</button> }</div>
+          </fieldset>
+          <fieldset>
+            <legend>When?</legend>
+            <div class="chips">@for (text of answers.when; track text) { <button type="button" [attr.aria-pressed]="plan().when === text" (click)="store.choose('when', text)">{{ text }}</button> }</div>
+          </fieldset>
+          <div class="fields">
+            <div class="field">
+              <label for="contactName">Your name</label>
+              <input id="contactName" formControlName="contactName" autocomplete="name" maxlength="80" [attr.aria-invalid]="bad('contactName')" aria-describedby="contactName-error" />
+              <app-field-error for="contactName" [show]="bad('contactName')" text="Enter your name." />
+            </div>
+            <div class="field">
+              <label for="company">Company</label>
+              <input id="company" formControlName="company" autocomplete="organization" maxlength="120" [attr.aria-invalid]="bad('company')" aria-describedby="company-error" />
+              <app-field-error for="company" [show]="bad('company')" text="Enter your company name." />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" type="email" formControlName="email" autocomplete="email" maxlength="150" [attr.aria-invalid]="bad('email')" aria-describedby="email-error" />
+              <app-field-error for="email" [show]="bad('email')" text="Enter an email address like name@example.com." />
+            </div>
+            <div class="field">
+              <label for="phone">Phone (optional)</label>
+              <input id="phone" type="tel" formControlName="phone" autocomplete="tel" maxlength="30" />
+            </div>
+            <div class="field">
+              <label for="businessType">Type of business</label>
+              <select id="businessType" formControlName="businessType" [attr.aria-invalid]="bad('businessType')" aria-describedby="businessType-error">
+                <option value="" disabled>Choose one</option>
+                @for (type of businessTypes; track type) { <option [value]="type">{{ type }}</option> }
+              </select>
+              <app-field-error for="businessType" [show]="bad('businessType')" text="Choose your type of business." />
+            </div>
+            <div class="field">
+              <label for="more">Anything else (optional)</label>
+              <textarea id="more" formControlName="more" maxlength="700" rows="2"></textarea>
+            </div>
+          </div>
+          <div class="trap" aria-hidden="true">
+            <label for="website">Leave this empty</label>
+            <input id="website" formControlName="website" tabindex="-1" autocomplete="off" />
+          </div>
+          <p class="error" role="alert">{{ error() }}</p>
+          <div class="send">
+            <button class="btn" type="submit" [disabled]="busy()">{{ busy() ? 'Sending…' : 'Send my brief' }}</button>
+            <p class="hint">We use these details only to answer you.</p>
+          </div>
+        </form>
+      }
+
+      <aside aria-label="Your brief">
+        <div class="paper">
+          <h2 class="name">Project brief</h2>
+          <dl>
+            @for (line of store.lines(); track line[0]) {
+              @if (line[1] || $index < 4) { <div [class.open]="!line[1]"><dt>{{ line[0] }}</dt><dd>{{ line[1] || 'Not answered yet' }}</dd></div> }
+            }
+          </dl>
+          <button type="button" class="btn btn--quiet" (click)="copy()">Copy the brief</button>
+          <p class="hint" role="status">{{ store.says() }}</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

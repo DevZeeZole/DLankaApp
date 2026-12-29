@@ -1,4 +1,4 @@
-<section class="page-head page-head--art formpage">
+<section appStage="stars" stageLayout="form" stageName="Your review" class="head formpage">
   <div class="words">
     <h1>How was it to work with us?</h1>
     @if (invitedCompany()) {
@@ -10,13 +10,13 @@
   </div>
 
   @if (thanks()) {
-    <div #done class="card" tabindex="-1">
+    <div #done class="sheet" tabindex="-1">
       <h2>Review sent</h2>
       <p class="lead">{{ thanks() }}</p>
       <p><a routerLink="/reviews">See other reviews</a></p>
     </div>
   } @else {
-    <form #element class="form card" [formGroup]="form" (ngSubmit)="submit(element)" novalidate>
+    <form #element class="form sheet" [formGroup]="form" (ngSubmit)="submit(element)" novalidate>
       <fieldset class="field rating">
         <legend>Your rating</legend>
         <div>

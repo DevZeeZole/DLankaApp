@@ -1,6 +1,7 @@
 @if (article(); as article) {
   <article>
-    <header class="page-head">
+    <header [appStage]="section().slug === 'blog' ? 'lines' : 'stairs'" [stageName]="section().name" class="head">
+      <div class="words">
       <app-breadcrumbs [trail]="crumbs()" />
       <h1>{{ article.title }}</h1>
       <p class="lead">{{ article.summary }}</p>
@@ -10,18 +11,21 @@
         @if (article.authorName) { <span>By {{ article.authorName }}</span> }
         <time [attr.datetime]="article.publishedOnUtc">{{ article.publishedOnUtc | date: 'd MMMM y' : 'UTC' }}</time>
       </p>
+      </div>
     </header>
-    <div class="wrap content" [class.covered]="cover()">
+    <div class="band"><div class="wrap section content">
     @if (cover()) { <img class="cover" [src]="cover()" [alt]="article.coverAlt" width="1200" height="630" fetchpriority="high" /> }
     <div class="prose" [innerHTML]="body()"></div>
     <p><a [routerLink]="'/' + section().slug">{{ section().back }}</a></p>
-    </div>
+    </div></div>
   </article>
   <app-contact-band />
 } @else if (result().failed) {
-  <section class="page-head">
-    <h1>This page could not be loaded</h1>
-    <p class="lead">Please try again in a moment.</p>
+  <section appStage="fallen" class="head">
+    <div class="words">
+      <h1>This page could not be loaded</h1>
+      <p class="lead">Please try again in a moment.</p>
+    </div>
   </section>
 } @else {
   <app-not-found />

@@ -48,12 +48,35 @@ so check such changes with `npm run build` and `npm run serve:ssr`.
 
 ## Design
 
-Colours, sizes and shared pieces (`.night`, `.page-head`, `.cards`, `.tile`) are in `src/styles.scss`. An area with the `night`
-class is navy in both themes: it switches `color-scheme` to dark, and every colour token inside follows.
+One idea runs through the whole site: **360 glass blades**, sixty for each Biz360 module. They stand behind the page and take
+the shape of what the page is about: a ring, a shop aisle, a production line, a route, a receipt, a city. They move
+because something happened: a sale in the till, a choice, the scroll position, a completed form field.
 
-- `shared/icon.ts`: line icons. A new module, solution or service needs one under its slug.
-- `shared/scene.ts`: drawn pictures, one for each solution.
-- `pages/home/till-demo.*`: the working till in the hero. It runs in the browser only and calls no API.
+- `core/scene/looks.ts`: the name and sky of each shape, and which module, solution or service uses which.
+- `core/scene/formations.ts`: the shapes. `place()` says where blade `i` stands at time `t`.
+- `core/scene/blades.ts`: draws them with WebGL, without a 3D library. Loaded after the page is ready. It draws fewer pixels
+  on a slow device, then a still picture, and stops when no scene is on the screen.
+- `core/scene/scene.ts`: what sections, menu, till and forms use to tell the picture what to show.
+- `appStage="aisle"` on a section shows a shape behind it. A first child with class `pin` stays while the visitor scrolls.
+  A section with class `band` is a solid reading area. Without WebGL or scripts each stage has a sky of its own.
+
+A new module, solution or service needs an entry in `looks.ts` (the build fails until it has one).
+
+Rules: vermilion (`--live`) only where something is happening or where you can act. Text never waits for an animation.
+Visitors who ask for less motion get still shapes and plain lists. Numbers in the till and the documents are examples and say so.
+
+The font is Mona Sans (`public/fonts`), whose letters can also widen: names stretch when they are chosen.
+Colours, type, spacing and shared pieces (`.head`, `.words`, `.band`, `.ledger`, `.split`, `.sheet`, `.btn`) are in `src/styles.scss`.
+The home page tells one day from dawn to dusk, so it ignores the light and dark switch. Other pages follow it.
+
+- `pages/home/`: one file for each part of the home page. `relay` is the order that travels through four products.
+- `shared/demos/`: the five working examples. They run in the browser only, call no API and use invented figures.
+  `shared/ui-frame.*` is the window they are drawn in.
+- `core/plan-store.ts` and `shared/planner.*`: the project brief. It stays while the visitor moves between pages, and is
+  sent with `create-demo-request`, so it arrives in the admin under Demo requests, with the brief as its message.
+- `core/till-store.ts`, `pages/product/till.ts` and `pages/product/sale-walk.ts`: the till and the sale on the Biz360 page.
+- `shared/index-links.ts`: names that change the picture.
+- `core/layout/nav.*`: the navigation, which becomes a dock at the bottom on phones.
 
 ## Pages and text
 
@@ -62,10 +85,14 @@ class is navy in both themes: it switches `color-scheme` to dark, and every colo
 - `catalog.ts` lists every module, solution and service. Routes, menus, footer, `sitemap.xml` and the 200 / 404 status
   all come from it. To add one, add it there, then write its text in `modules.ts`, `solutions.ts` or `services.ts`
   (the build fails until you do).
+- `home.ts` holds the home page, the examples, the project stages and the planner's answers. `services.ts` holds the service pages.
+- To take a service off the site, name it in `NOT_OFFERED` in `catalog.ts`. Its page, menu entries and links go with it.
+  An old address that should lead somewhere else goes in `MOVED`.
+- The scores in `TRUST` (`home.ts`) were measured with Lighthouse. Measure again after larger changes, and correct them.
 - For any other new page: add its path to `PAGE_PATHS` in `catalog.ts`, its route to `src/app/app.routes.ts`, and call
   `SeoService.apply()` in the component.
 - A page that must stay out of search results goes in `UNLISTED_PATHS`, and calls `SeoService.apply()` without `path`.
 - Describe a Biz360 feature only when it works in Biz360. `catalog.ts` lists what was left out as unfinished.
 
 Company, product, phone and email are in `src/app/core/config/site.config.ts`. Phone and email
-appear in the contact band once they are set. Colours, type and spacing are tokens in `src/styles.scss`.
+appear in the last section and the footer once they are set. Colours, type and spacing are tokens in `src/styles.scss`.

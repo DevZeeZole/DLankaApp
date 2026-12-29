@@ -1,106 +1,94 @@
-<section class="night hero">
-  <div class="wrap hero__row">
-    <div class="words">
-      <h1>Software that keeps your whole business in step</h1>
-      <p class="lead">
-        {{ site.company }} builds {{ site.product }}, one system for your tills, stock, sales, production, payroll and
-        online store.
-      </p>
-      <div class="hero__actions">
-        <a class="btn" routerLink="/book-a-demo">Book a demo <app-icon name="arrow" /></a>
-        <a class="btn btn--quiet" routerLink="/biz360">Explore {{ site.product }}</a>
-      </div>
-      <ul class="facts">
-        <li><app-icon name="branches" />Stock for every branch</li>
-        <li><app-icon name="shield" />Approvals and roles</li>
-        <li><app-icon name="layers" />Start with one module</li>
-      </ul>
+<section [appStage]="relay[step()].form" stageName="Home" [stageZoom]="0.82" class="opening">
+  <div class="wrap two">
+    <div class="hello">
+      <h1>{{ hero.title }}</h1>
+      <p class="lead">{{ hero.lead }}</p>
+      <p class="actions"><a class="btn" routerLink="/plan-a-project">Plan a project</a><button type="button" class="btn btn--quiet" (click)="go('problems')">Find an answer</button></p>
     </div>
-    <app-till-demo />
+    <app-relay [(at)]="step" />
   </div>
 </section>
 
-<!-- Drawn on the server. The browser wakes each part up when it comes into view, so the page is quick on phones. -->
-@defer (on immediate; hydrate on viewport) {
-<section class="wrap section">
-  <h2>What {{ site.product }} covers</h2>
-  <p class="lead under">Six areas of the business, in one system.</p>
-  <ul class="cards bento">
-    @for (item of modules; track item.slug; let first = $first) {
-      <li [class.night]="first">
-        <div class="bento__words">
-          <span class="tile"><app-icon [name]="item.slug" /></span>
-          <h3><a [routerLink]="'/biz360/' + item.slug">{{ item.name }}</a></h3>
-          <p>{{ item.summary }}</p>
-        </div>
-        <app-paper [content]="papers[item.slug].paper" />
-      </li>
-    }
-  </ul>
-</section>
-}
-@defer (on immediate; hydrate on viewport) {
-<section class="tinted">
+<!-- Drawn on the server. The browser wakes each part up shortly before it comes into view, so the page is quick on phones. -->
+<section class="band later" id="problems">
   <div class="wrap section">
-    <h2>What happens after the receipt prints</h2>
-    <app-flow [steps]="steps" />
+    <div class="intro"><h2>What is slowing you down?</h2><p class="lead">Pick the one that sounds like your business. You get our honest first answer, before you talk to anyone.</p></div>
+    @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-problem-finder (example)="show($event)" /> }
   </div>
 </section>
-}
-@defer (on immediate; hydrate on viewport) {
-<section class="wrap section">
-  <h2>Who it is for</h2>
-  <ul class="cards cards--4 types">
-    @for (item of solutions; track item.slug) {
-      <li>
-        <app-scene [name]="item.slug" />
-        <h3><a [routerLink]="'/solutions/' + item.slug">{{ item.name }}</a></h3>
-        <p>{{ item.summary }}</p>
-      </li>
-    }
-  </ul>
-</section>
-}
-@defer (on immediate; hydrate on viewport) {
-<section class="night">
+
+<section class="band band--tint later" id="examples">
   <div class="wrap section">
-    <h2>Need something of your own?</h2>
-    <p class="lead under">We also build software for one business at a time.</p>
-    <ul class="cards cards--3">
-      @for (item of services; track item.slug) {
-        <li>
-          <span class="tile"><app-icon [name]="item.slug" /></span>
-          <h3><a [routerLink]="'/services/' + item.slug">{{ item.name }}</a></h3>
-          <p>{{ item.summary }}</p>
-        </li>
-      }
-    </ul>
+    <div class="intro"><h2>Do not take our word for it. Try it.</h2><p class="lead">Five small examples of what we build. They all work, and they run in this page only.</p></div>
+    @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-examples [(chosen)]="demo" /> }
+  </div>
+</section>
+
+@defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-service-index class="later" /> }
+
+<section class="band later">
+  <div class="wrap section">
+    <div class="intro"><h2>{{ site.product }}: the system behind the business</h2><p class="lead">Our own ERP. Six modules that share the same items, locations and people. Follow one day.</p></div>
+    @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-biz-day (example)="show($event)" /> }
+  </div>
+</section>
+
+@defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-trades class="later" /> }
+
+<!-- Text only: never woken up. -->
+@defer (on immediate; hydrate never) {
+<div class="band later"><app-process /></div>
+
+<section class="band band--deep later">
+  <div class="wrap section">
+    <h2>Judge us by what you can check</h2>
+    <ul class="scores">@for (score of trust.scores; track score[1]) { <li><b>{{ score[0] }}</b><h3>{{ score[1] }}</h3><p>{{ score[2] }}</p></li> }</ul>
+    <p class="hint">{{ trust.note }}</p>
+    <div class="split facts">
+      <ul class="ledger">@for (item of trust.promises; track item[0]) { <li><h3>{{ item[0] }}</h3><p>{{ item[1] }}</p></li> }</ul>
+      <div>
+        <h3>What we build with</h3>
+        <dl>@for (item of trust.tech; track item[0]) { <div><dt>{{ item[0] }}</dt><dd>{{ item[1] }}</dd></div> }</dl>
+      </div>
+    </div>
   </div>
 </section>
 }
 
 @if (featured().length) {
-  <section class="tinted">
+  <section class="band later">
     <div class="wrap section">
-      <div class="more__head">
-        <h2>What clients say</h2>
-        <a routerLink="/reviews">Read all reviews</a>
-      </div>
+      <div class="title"><h2>What clients say</h2><a routerLink="/reviews">Read all reviews</a></div>
       <app-review-list [reviews]="featured()" />
     </div>
   </section>
 }
 
+<section class="band band--tint later">
+  <div class="wrap section">
+    <div class="intro"><h2>What it costs depends on six things</h2><p class="lead">Switch on what you need and see which way the size moves. We give you a written price after the first talk.</p></div>
+    @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-cost /> }
+  </div>
+</section>
+
+<section class="band later">
+  <div class="wrap section split">
+    <div><h2>Questions people ask first</h2><p class="lead">Something else? Put it in the brief below.</p></div>
+    @defer (on immediate; hydrate never) { <app-faq [items]="faq" /> }
+  </div>
+</section>
+
 @for (section of sections; track section.slug) {
   @if (section.latest().length) {
-    <section class="wrap section more">
-      <div class="more__head">
-        <h2>{{ section.name }}</h2>
-        <a [routerLink]="'/' + section.slug">{{ section.back }}</a>
+    @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) {
+    <section class="band band--tint later">
+      <div class="wrap section">
+        <div class="title"><h2>{{ section.name }}</h2><a [routerLink]="'/' + section.slug">{{ section.back }}</a></div>
+        <app-article-list [articles]="section.latest()" [base]="'/' + section.slug" />
       </div>
-      <app-article-list [articles]="section.latest()" [base]="'/' + section.slug" />
     </section>
+    }
   }
 }
 
-<app-contact-band />
+@defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-planner class="later" /> }

@@ -8,7 +8,7 @@ import compression from 'compression';
 import express, { ErrorRequestHandler } from 'express';
 import { randomBytes } from 'node:crypto';
 import { join } from 'node:path';
-import { ARTICLE_SECTIONS, PAGE_PATHS } from './app/content/catalog';
+import { ARTICLE_SECTIONS, MOVED, PAGE_PATHS } from './app/content/catalog';
 import { ApiAnswer, ArticleCard, publicApiBase, serverApiBase } from './app/core/api/public-api';
 import { parseOrigin } from './app/core/config/site.config';
 
@@ -41,6 +41,8 @@ app.get('/robots.txt', (_req, res) => {
       : 'User-agent: *\nDisallow: /\n',
   );
 });
+
+for (const [from, to] of Object.entries(MOVED)) app.get(`/${from}`, (_req, res) => res.redirect(301, `/${to}`));
 
 type SitemapEntry = { path: string; changed?: string };
 // The last good answer per section, used while the API is down so that articles do not drop out of the sitemap.
@@ -75,13 +77,14 @@ app.get('/sitemap.xml', async (_req, res, next) => {
     );
 });
 
-// Built files carry a content hash and can be cached for a year; files from public/ (favicon) keep their name.
+// Built files carry a content hash, and the font a version, so they can be cached for a year. Other files from public/ keep
+// their name: an hour.
 app.use(
   express.static(browserDistFolder, {
     index: false,
     redirect: false,
     setHeaders: (res, path) => {
-      const hashed = /-[\w-]{8}\.(js|css|woff2?)$/.test(path);
+      const hashed = /-[\w-]{8}\.(js|css)$|\.woff2$/.test(path);
       res.setHeader('Cache-Control', hashed ? 'public, max-age=31536000, immutable' : 'public, max-age=3600');
     },
   }),

@@ -1,15 +1,16 @@
-import { ChangeDetectionStrategy, Component, ElementRef, afterNextRender, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, afterNextRender, inject, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter, skip } from 'rxjs';
 import { ARTICLE_SECTIONS, MODULES, SERVICES, SOLUTIONS } from './content/catalog';
 import { CONTACT, SITE } from './core/config/site.config';
-import { Icon } from './shared/icon';
-import { ThemeToggle } from './core/layout/theme-toggle';
+import { Nav } from './core/layout/nav';
+import { SceneView } from './core/scene/scene-view';
+import { StageDirective } from './core/scene/stage';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, Icon, ThemeToggle],
+  imports: [RouterOutlet, RouterLink, Nav, SceneView, StageDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './app.html',
   styleUrl: './app.scss',
@@ -17,16 +18,14 @@ import { ThemeToggle } from './core/layout/theme-toggle';
 export class App {
   private readonly main = viewChild.required<ElementRef<HTMLElement>>('main');
 
-  /** The menu on phones and small tablets. */
-  protected readonly menuOpen = signal(false);
   protected readonly site = SITE;
   protected readonly contact = CONTACT;
   protected readonly year = new Date().getFullYear();
   protected readonly sections = ARTICLE_SECTIONS;
-  protected readonly footer = [
-    { name: SITE.product, path: '/biz360', items: MODULES },
-    { name: 'Solutions', path: '/solutions', items: SOLUTIONS },
+  protected readonly groups = [
     { name: 'Services', path: '/services', items: SERVICES },
+    { name: SITE.product, path: '/biz360', items: MODULES },
+    { name: 'Industries', path: '/solutions', items: SOLUTIONS },
   ];
 
   constructor() {
@@ -36,11 +35,6 @@ export class App {
       skip(1),
       takeUntilDestroyed(),
     );
-    afterNextRender(() =>
-      pageChanges.subscribe(() => {
-        this.menuOpen.set(false);
-        this.main().nativeElement.focus({ preventScroll: true });
-      }),
-    );
+    afterNextRender(() => pageChanges.subscribe(() => this.main().nativeElement.focus({ preventScroll: true })));
   }
 }

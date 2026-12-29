@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { PaperContent } from '../content/modules';
 
-/** An example business document (receipt, payslip, invoice…). It runs off the bottom of its section. */
+/** An example business document (receipt, payslip, invoice…).  */
 @Component({
   selector: 'app-paper',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -15,22 +15,22 @@ import { PaperContent } from '../content/modules';
         }
         <div class="total"><dt>{{ paper.total[0] }}</dt><dd>{{ paper.total[1] }}</dd></div>
       </dl>
-      <p>{{ paper.note }}</p>
+      @if (paper.note) { <p>{{ paper.note }}</p> }
     </figure>
   `,
   styles: `
-    /* Always white, like paper. */
-    :host { display: block; align-self: end; justify-self: center; width: min(100%, 25rem); color-scheme: light; color: var(--ink); }
-    figure {
-      margin: 0; padding: var(--space-3) var(--space-3) var(--space-3);
-      background: #fff; border: 1px solid var(--line); border-bottom: 0; border-radius: 1rem 1rem 0 0;
-      box-shadow: 0 -0.5rem 2.5rem -0.8rem #14256b40; font-size: 0.95rem; font-variant-numeric: tabular-nums;
-    }
+    /* Always white, like paper. It prints as it comes into view. */
+    :host { display: block; width: min(100%, 25rem); color-scheme: light; color: var(--ink); filter: drop-shadow(0 1.6rem 1.6rem #04203a40); }
+    figure { padding: 1.7rem 1.6rem 2.2rem; background: #fff; font-size: 0.95rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.8rem), 90% 100%, 80% calc(100% - 0.8rem), 70% 100%, 60% calc(100% - 0.8rem), 50% 100%, 40% calc(100% - 0.8rem), 30% 100%, 20% calc(100% - 0.8rem), 10% 100%, 0 calc(100% - 0.8rem)); }
     figcaption, p { color: var(--ink-soft); font-size: 0.875rem; }
-    dl { margin-block: 0.75rem; border-top: 1px dashed #aab6dc; }
-    dl div { display: flex; justify-content: space-between; gap: var(--space-2); padding-top: 0.6rem; }
+    dl { margin-block: 0.9rem; border-top: 1px dashed #7ea6c4; }
+    dl div { display: flex; justify-content: space-between; gap: var(--space-2); padding-top: 0.7rem; }
     dd { text-align: right; white-space: nowrap; }
-    .total { margin-top: 0.75rem; border-top: 1px dashed #aab6dc; font: 800 1.3rem / 1.3 var(--font); letter-spacing: -0.03em; }
+    .total { margin-top: 0.8rem; border-top: 1px dashed #7ea6c4; font-size: 1.35rem; font-weight: 640; font-stretch: 108%; letter-spacing: -0.02em; }
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: view()) { figure { animation: print linear both; animation-timeline: view(); animation-range: entry 20% cover 38%; } }
+    }
+    @keyframes print { from { transform: translateY(-45%); clip-path: polygon(0 45%, 100% 45%, 100% 45%, 90% 45%, 80% 45%, 70% 45%, 60% 45%, 50% 45%, 40% 45%, 30% 45%, 20% 45%, 10% 45%, 0 45%); } }
   `,
 })
 export class Paper {

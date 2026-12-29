@@ -27,15 +27,31 @@ export const SOLUTIONS = [
   { slug: 'online-stores', name: 'Online stores', summary: 'Shops that sell at the counter and on the web.' },
 ] as const satisfies readonly CatalogItem[];
 
-export const SERVICES = [
-  { slug: 'custom-software', name: 'Custom software', summary: 'Systems built around the way you already work.' },
-  { slug: 'web-and-mobile-apps', name: 'Web and mobile apps', summary: 'Apps for your customers, your staff, or both.' },
-  { slug: 'integrations', name: 'Integrations', summary: 'Your systems passing data to each other, without retyping.' },
+const ALL_SERVICES = [
+  { slug: 'business-systems', name: 'Business systems and ERP', summary: 'Biz360, set up around the way you run.' },
+  { slug: 'custom-software', name: 'Custom software', summary: 'A system built around the way you work.' },
+  { slug: 'websites-and-stores', name: 'Websites and online stores', summary: 'Found by the right people, easy to buy from.' },
+  { slug: 'mobile-apps', name: 'Mobile apps', summary: 'For your customers, your staff, or both.' },
+  { slug: 'ui-ux-design', name: 'UI and UX design', summary: 'Tested with people before it is built.' },
+  { slug: 'integrations-and-automation', name: 'Integrations and automation', summary: 'Enter it once, use it everywhere.' },
+  { slug: 'ai-and-data', name: 'AI and data', summary: 'Dashboards, document reading and assistants.' },
+  { slug: 'cloud-and-security', name: 'Cloud, hosting and security', summary: 'Online, backed up and watched.' },
+  { slug: 'support-and-care', name: 'Support and care', summary: 'Fixes, updates and someone who knows you.' },
 ] as const satisfies readonly CatalogItem[];
+export type ServiceSlug = (typeof ALL_SERVICES)[number]['slug'];
+
+/** A service named here disappears from the whole site: its page, the menus, the sitemap and the links to it. */
+const NOT_OFFERED: readonly ServiceSlug[] = [];
+export const SERVICES = ALL_SERVICES.filter((service) => !NOT_OFFERED.includes(service.slug));
+
+/** Old addresses and where they went. Answered with a permanent redirect (server.ts). */
+export const MOVED: Readonly<Record<string, string>> = {
+  'services/web-and-mobile-apps': 'services/mobile-apps',
+  'services/integrations': 'services/integrations-and-automation',
+};
 
 export type ModuleSlug = (typeof MODULES)[number]['slug'];
 export type SolutionSlug = (typeof SOLUTIONS)[number]['slug'];
-export type ServiceSlug = (typeof SERVICES)[number]['slug'];
 
 export const moduleName = (slug: ModuleSlug): string => MODULES.find((m) => m.slug === slug)!.name;
 
@@ -73,5 +89,6 @@ export const PAGE_PATHS: readonly string[] = [
   'services',
   ...SERVICES.map((s) => `services/${s.slug}`),
   'reviews',
+  'plan-a-project',
   'book-a-demo',
 ];

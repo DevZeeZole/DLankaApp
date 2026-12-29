@@ -1,4 +1,4 @@
-<section class="page-head page-head--art formpage">
+<section appStage="fan" stageLayout="form" stageName="Demo" class="head formpage">
   <div class="words">
     <app-breadcrumbs [trail]="crumbs" />
     <h1>See {{ site.product }} with your own questions</h1>
@@ -6,13 +6,13 @@
   </div>
 
   @if (thanks()) {
-    <div #done class="card" tabindex="-1">
+    <div #done class="sheet" tabindex="-1">
       <h2>Request sent</h2>
       <p class="lead">{{ thanks() }}</p>
       <p><a routerLink="/biz360">Read more about {{ site.product }}</a></p>
     </div>
   } @else {
-    <form #element class="form card" [formGroup]="form" (ngSubmit)="submit(element)" novalidate>
+    <form #element class="form sheet" [formGroup]="form" (ngSubmit)="submit(element)" novalidate>
       <div class="field">
         <label for="contactName">Your name</label>
         <input id="contactName" formControlName="contactName" autocomplete="name" maxlength="80" [attr.aria-invalid]="bad('contactName')" aria-describedby="contactName-error" />

@@ -1,34 +1,42 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ARTICLE_SECTIONS, MODULES, SERVICES, SOLUTIONS } from '../../content/catalog';
-import { MODULE_CONTENT } from '../../content/modules';
-import { HOME_STEPS } from '../../content/solutions';
-import { SITE, SITE_ORIGIN } from '../../core/config/site.config';
-import { SeoService } from '../../core/seo/seo.service';
+import { ARTICLE_SECTIONS } from '../../content/catalog';
+import { DemoKey, FAQ, HERO, RELAY, TRUST } from '../../content/home';
 import { PublicApi } from '../../core/api/public-api';
+import { SITE, SITE_ORIGIN } from '../../core/config/site.config';
+import { StageDirective } from '../../core/scene/stage';
+import { SeoService } from '../../core/seo/seo.service';
 import { ArticleList } from '../../shared/article-list';
-import { ContactBand } from '../../shared/contact-band';
-import { Flow } from '../../shared/flow';
+import { Faq } from '../../shared/faq';
+import { Planner } from '../../shared/planner';
+import { Process } from '../../shared/process';
 import { ReviewList } from '../../shared/review-list';
-import { Icon } from '../../shared/icon';
-import { Paper } from '../../shared/paper';
-import { Scene } from '../../shared/scene';
-import { TillDemo } from './till-demo';
+import { BizDay } from './biz-day';
+import { Cost } from './cost';
+import { Examples } from './examples';
+import { ProblemFinder } from './problem-finder';
+import { Relay } from './relay';
+import { ServiceIndex } from './service-index';
+import { Trades } from './trades';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, ArticleList, ContactBand, Flow, Icon, Paper, ReviewList, Scene, TillDemo],
+  imports: [RouterLink, ArticleList, BizDay, Cost, Examples, Faq, Planner, ProblemFinder, Process, Relay, ReviewList, ServiceIndex, StageDirective, Trades],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
 export class Home {
   protected readonly site = SITE;
-  protected readonly papers = MODULE_CONTENT;
-  protected readonly steps = HOME_STEPS;
-  protected readonly modules = MODULES;
-  protected readonly solutions = SOLUTIONS;
-  protected readonly services = SERVICES;
+  protected readonly hero = HERO;
+  protected readonly relay = RELAY;
+  protected readonly trust = TRUST;
+  protected readonly faq = FAQ;
+
+  /** Where the order is. The blades take the shape of that product. */
+  protected readonly step = signal(0);
+  protected readonly demo = signal<DemoKey>('booking');
+
   private readonly api = inject(PublicApi);
   private readonly reviews = this.api.reviews();
   /** Newest articles. A section without any is not shown. */
@@ -41,7 +49,7 @@ export class Home {
   constructor() {
     const origin = inject(SITE_ORIGIN);
     inject(SeoService).apply({
-      title: `${SITE.company} | Business software and ${SITE.product} ERP`,
+      title: `${SITE.company} | Websites, apps, business systems and ERP`,
       description: SITE.description,
       path: '/',
       jsonLd: {
@@ -51,5 +59,13 @@ export class Home {
         ...(origin ? { url: `${origin}/`, logo: `${origin}/apple-touch-icon.png` } : {}),
       },
     });
+  }
+
+  protected go(id: string): void {
+    document.getElementById(id)?.scrollIntoView();
+  }
+  protected show(demo: DemoKey): void {
+    this.demo.set(demo);
+    this.go('examples');
   }
 }

@@ -1,0 +1,75 @@
+header { position: fixed; z-index: 9; top: 1rem; left: 50%; width: min(74rem, 100% - 2rem); translate: -50% 0; color: var(--ink); transition: width 0.6s var(--ease); }
+.home { color-scheme: light; }
+.shell { position: relative; overflow: hidden; border-radius: 4px 28px 4px 28px; background: linear-gradient(100deg, light-dark(#fffffff2, #0d2f4ff2), light-dark(#e6f4fce6, #0a2540e6) 60%, light-dark(#fffffff0, #0d2f4ff0)); backdrop-filter: blur(18px) saturate(1.3); box-shadow: 0 24px 50px -26px #04203ab3, inset 0 1px light-dark(#fff, #ffffff2e); }
+.row { display: flex; align-items: stretch; height: 3.9rem; }
+.brand { display: flex; align-items: center; gap: 0.75rem; padding: 0 1rem 0 0.9rem; color: inherit; font-size: 1.1rem; font-weight: 650; font-stretch: 112%; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; }
+app-ring-mark { color: var(--brand); transition: rotate 0.7s var(--ease); }
+.brand:hover app-ring-mark { rotate: 60deg; }
+
+.links { display: flex; flex: 1; justify-content: center; max-width: 42rem; margin-inline: auto; overflow: hidden; transition: max-width 0.6s var(--ease), opacity 0.3s, visibility 0.3s; }
+.links > * { position: relative; display: flex; align-items: center; padding: 0 clamp(0.6rem, 1.3vw, 1.05rem); border: 0; background: none; color: inherit; font: 550 0.95rem var(--font); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.links > *::after { content: ''; position: absolute; inset: 0 clamp(0.6rem, 1.3vw, 1.05rem) auto; height: 3px; background: var(--live); scale: 0 1; transition: scale 0.4s var(--ease); }
+.links > :hover::after, .links [aria-expanded='true']::after, .links .here::after { scale: 1; }
+.links > :focus-visible { outline-offset: -4px; }
+
+.where { display: flex; align-items: center; justify-content: center; max-width: 0; overflow: hidden; opacity: 0; font-size: 0.95rem; font-weight: 600; white-space: nowrap; transition: max-width 0.6s var(--ease), opacity 0.3s; }
+.theme { align-self: center; }
+.home app-theme-toggle { display: none; }
+.cta { display: flex; align-items: center; padding: 0 1.6rem 0 2.5rem; clip-path: polygon(20px 0, 100% 0, 100% 100%, 0 100%); background: var(--btn); color: var(--btn-ink); font-size: 0.95rem; font-weight: 650; text-decoration: none; white-space: nowrap; transition: background 0.25s, color 0.25s, padding 0.4s var(--ease); }
+.cta:hover { padding-left: 3.1rem; background: var(--live); color: #1a0500; }
+.cta:focus-visible { outline-offset: -5px; }
+.burger { display: none; }
+
+/* A scale along the edge. The mark on it shows how far down the page you are. */
+.ticks { position: relative; height: 7px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--brand) 38%, transparent) 0 1.5px, transparent 1.5px 1.3%) 0 100% / 100% 4px no-repeat; }
+.ticks i { display: none; }
+@supports (animation-timeline: scroll()) {
+  .ticks i { position: absolute; display: block; left: 0; bottom: 0; width: 3px; height: 7px; background: var(--live); animation: along linear both; animation-timeline: scroll(root); }
+}
+@keyframes along { to { left: calc(100% - 3px); } }
+
+.drop { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.5s var(--ease), visibility 0.5s; }
+.open .drop { grid-template-rows: 1fr; visibility: visible; }
+.drop__in { overflow: hidden; content-visibility: hidden; transition: content-visibility 0.5s allow-discrete; }
+.open .drop__in { content-visibility: visible; }
+.group { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 2.5rem; padding: 1.6rem 1.5rem 1.8rem; }
+.group[hidden] { display: none; }
+.group ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0 2rem; list-style: none; }
+.group a { display: block; padding: 0.75rem 0; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 0.95rem; line-height: 1.35; text-decoration: none; }
+.group b { display: block; color: var(--ink); font-size: 1.2rem; font-weight: 600; font-stretch: 90%; transition: font-stretch 0.4s var(--ease), color 0.2s; white-space: nowrap; }
+.group a:hover b, .group a:focus-visible b { font-stretch: 116%; }
+.group .all { border-color: var(--live); }
+.group .all b { font-size: 1.9rem; font-weight: 560; letter-spacing: -0.03em; }
+.group--more { display: none; }
+
+@media (min-width: 56.26rem) {
+  .small:not(.open, :hover, :focus-within) {
+    width: min(39rem, 100% - 2rem);
+    .links { max-width: 0; opacity: 0; visibility: hidden; padding: 0; }
+    .where { flex: 1; max-width: 20rem; opacity: 1; }
+  }
+}
+
+/* Phones and tablets: a dock under the thumb, opening upwards. */
+@media (max-width: 56.25rem) {
+  header { top: auto; bottom: max(0.75rem, env(safe-area-inset-bottom)); width: calc(100% - 1.5rem); max-width: 36rem; }
+  .shell { display: flex; flex-direction: column-reverse; border-radius: 4px 24px 4px 24px; background: light-dark(#f4fafdf7, #0b2945f7); }
+  .row { height: 3.6rem; }
+  .brand { padding-right: 0.6rem; }
+  .brand span, .links, .theme { display: none; }
+  .where { flex: 1; justify-content: flex-start; max-width: none; opacity: 1; min-width: 0; mask-image: linear-gradient(90deg, #000 calc(100% - 1.2rem), transparent); }
+  .burger { display: block; padding: 0 0.9rem; border: 0; background: none; color: inherit; font: 600 0.95rem var(--font); cursor: pointer; }
+  .cta { padding: 0 1.1rem 0 2rem; }
+  .cta:hover { padding-left: 2rem; }
+  .drop__in { max-height: min(76svh, 44rem); }
+  .open .drop__in { overflow-y: auto; overscroll-behavior: contain; }
+  .group { grid-template-columns: 1fr; gap: 0.25rem; padding: 1rem 1.1rem 0.75rem; }
+  .group ul { grid-template-columns: 1fr 1fr; gap: 0 1.1rem; }
+  .group li span, .all span { display: none; }
+  .group .all b { font-size: 1.5rem; }
+  .group b { font-size: 1.05rem; font-stretch: 100%; }
+  .group a:hover b { font-stretch: 100%; }
+  .group b { white-space: normal; line-height: 1.2; }
+  .group--more:not([hidden]) { display: grid; }
+}
+@media (max-width: 24rem) { .where { display: none; } .burger { margin-left: auto; } }

@@ -1,0 +1,54 @@
+@let page = content();
+<section [appStage]="form()" [stageName]="item().name" class="head">
+  <div class="words">
+    <app-breadcrumbs [trail]="crumbs()" />
+    <h1>{{ page.title }}</h1>
+    <p class="lead">{{ page.lead }}</p>
+    <p class="actions"><button type="button" class="btn" (click)="plan()">Plan this with us</button><button type="button" class="btn btn--quiet" (click)="example.scrollIntoView()">Try an example</button></p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap section split">
+    <div>
+      <h2>You may know this</h2>
+      <ul class="checks">@for (text of page.problems; track text) { <li>{{ text }}</li> }</ul>
+    </div>
+    <div>
+      <h2>What you receive</h2>
+      <ul class="ledger">@for (part of page.receive; track part[0]) { <li><h3>{{ part[0] }}</h3><p>{{ part[1] }}</p></li> }</ul>
+      @if (item().slug === 'business-systems') { <p><a routerLink="/biz360">See the modules of {{ product }}</a></p> }
+    </div>
+  </div>
+</section>
+
+<section #example class="band band--tint">
+  <div class="wrap section">
+    <div class="intro"><h2>{{ demo().head }}</h2><div class="lead"><p>{{ demo().text }}</p><p class="hint">{{ demo().real }}</p></div></div>
+    @defer (on immediate; hydrate on viewport({rootMargin: '700px'})) { <app-demo [key]="page.demo" /> }
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap section start">
+    <h2>Where we start</h2>
+    <p>{{ page.start }}</p>
+  </div>
+  <app-process />
+</section>
+
+<section class="band band--tint">
+  <div class="wrap section split">
+    <div><h2>Questions about {{ inSentence() }}</h2></div>
+    <app-faq [items]="page.faq" />
+  </div>
+</section>
+
+<nav class="band" aria-labelledby="others">
+  <div class="wrap section split">
+    <div><h2 id="others">What often goes with it</h2></div>
+    <ul class="ledger">@for (other of others(); track other.slug) { <li><h3><a [routerLink]="'/services/' + other.slug">{{ other.name }}</a></h3><p>{{ other.summary }}</p></li> }</ul>
+  </div>
+</nav>
+
+@defer (on immediate; hydrate on viewport({rootMargin: '700px'})) { <app-planner /> }

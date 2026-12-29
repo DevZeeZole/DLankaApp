@@ -1,0 +1,31 @@
+:host { display: grid; gap: 0.9rem; width: min(100%, 31rem); padding: 1.1rem 1.2rem 1.2rem; border-radius: 4px 2.2rem 4px 2.2rem; background: #08294ae0; }
+.steps { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0.4rem; }
+.steps button { display: flex; min-height: 2.75rem; padding: 0.5rem 0; border: 0; border-top: 3px solid #ffffff59; background: none; color: inherit; font: 560 0.92rem / 1.25 var(--font); text-align: left; cursor: pointer; transition: border-color 0.4s; }
+.steps button:hover { border-color: #fff; }
+.steps .done { border-color: var(--live) !important; }
+.steps [aria-pressed='true'] { font-weight: 700; }
+.view { display: grid; align-items: center; min-height: 21.5rem; }
+.line { min-height: 1.5em; font-weight: 560; }
+
+.product { display: grid; gap: 1.1rem; }
+.product svg { width: 100%; height: 100%; min-height: 8rem; max-height: 14rem; padding: 1rem; border-radius: 4px 1.2rem 4px 1.2rem; background: #dff0fa; }
+.about { display: grid; gap: 0.45rem; align-content: start; }
+.about h2 { font: 620 1.25rem / 1.2 var(--font); letter-spacing: -0.015em; }
+.count { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; }
+.count button { width: 2.75rem; height: 2.75rem; border: 1.5px solid #07203859; border-radius: 4px 10px; background: none; color: inherit; font-size: 1.2rem; cursor: pointer; }
+output { min-width: 1.2rem; font-weight: 700; text-align: center; }
+.phone { width: min(100%, 18.5rem); margin-inline: auto; padding: 1.2rem 0.9rem; border: 0.55rem solid #071c30; border-radius: 2.2rem; }
+.card { display: grid; gap: 0.25rem; padding: 0.7rem 0.8rem; border-radius: 4px 1rem 4px 1rem; background: #e9f4fa; font-size: 0.92rem; }
+.card p:first-child { display: flex; justify-content: space-between; }
+.new { background: #fff; box-shadow: inset 0 0 0 2px var(--live); }
+.new .btn { margin-top: 0.4rem; }
+td { text-align: right; }
+.spark { display: flex; align-items: end; gap: 4px; height: 5rem; }
+.spark i { flex: 1; border-radius: 4px 4px 0 0; background: #9fcbe4; }
+.spark i:last-child { background: #2f86bd; }
+.ok { color: #0b4f86; font-weight: 600; }
+@media (min-width: 28.75rem) { .product { grid-template-columns: 8.5rem 1fr; } }
+@media (max-width: 35rem) { .steps button { font-size: 0.8rem; } }
+@media (max-width: 56.25rem) { .view { min-height: 0; } }
+@media (prefers-reduced-motion: no-preference) { .view app-ui { animation: arrive 0.6s var(--ease); } }
+@keyframes arrive { from { transform: translateX(3rem); } }

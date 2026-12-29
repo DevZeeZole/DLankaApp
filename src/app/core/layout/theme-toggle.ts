@@ -15,7 +15,7 @@ import { ChangeDetectionStrategy, Component, DOCUMENT, inject } from '@angular/c
   styles: `
     button {
       display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0;
-      border: 0; border-radius: var(--radius); background: none; color: var(--ink); cursor: pointer;
+      border: 0; border-radius: 4px 12px 4px 12px; background: none; color: var(--ink); cursor: pointer;
     }
     button:hover { background: color-mix(in oklab, var(--ink) 9%, transparent); }
   `,

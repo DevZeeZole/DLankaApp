@@ -6,7 +6,7 @@ export const SITE = {
   product: 'Biz360',
   locale: 'en',
   description:
-    'Digital Lanka builds business software, including Biz360: point of sale, inventory, sales, production, payroll and e-commerce in one ERP.',
+    'Digital Lanka builds websites, apps, business systems, automation and the cloud they run on, and Biz360, an ERP for shops and factories.',
 } as const;
 
 /** Shown in the contact band and footer. Empty values are hidden. */
