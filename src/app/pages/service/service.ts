@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CatalogItem, SERVICES, ServiceSlug } from '../../content/catalog';
+import { CatalogItem, SERVICES, SERVICE_AREAS, ServiceSlug } from '../../content/catalog';
 import { DEMOS, PROBLEMS } from '../../content/home';
 import { SERVICE_CONTENT } from '../../content/services';
 import { SITE, SITE_ORIGIN } from '../../core/config/site.config';
@@ -37,19 +37,24 @@ export class ServicePage implements OnInit {
   protected readonly product = SITE.product;
   protected readonly content = computed(() => SERVICE_CONTENT[this.item().slug]);
   protected readonly form = computed(() => SERVICE_FORM[this.item().slug]);
-  protected readonly demo = computed(() => DEMOS.find((demo) => demo.key === this.content().demo)!);
+  protected readonly demo = computed(() => DEMOS.find((demo) => demo.key === this.content().demo));
   /** The name inside a sentence: "mobile apps", but still "UI and UX design". */
   protected readonly inSentence = computed(() => this.item().name.replace(/^[A-Z](?=[a-z])/, (letter) => letter.toLowerCase()));
-  /** Services that solve the same problems. Support goes with everything. */
+  /** Services that solve the same problems, then the ones of the same area. */
   protected readonly others = computed(() => {
     const here = this.item().slug;
-    const near = new Set<ServiceSlug>(PROBLEMS.filter((problem) => problem.services.includes(here)).flatMap((problem) => problem.services));
-    near.add('support-and-care').add('integrations-and-automation').add('custom-software').delete(here);
-    return SERVICES.filter((service) => near.has(service.slug)).slice(0, 4);
+    const near = new Set<ServiceSlug>([
+      ...PROBLEMS.filter((problem) => problem.services.includes(here)).flatMap((problem) => problem.services),
+      ...(SERVICE_AREAS.find((area) => area.items.some((service) => service.slug === here))?.items.map((service) => service.slug) ?? []),
+      'support-and-care',
+      'integrations-and-automation',
+    ]);
+    near.delete(here);
+    return [...near].flatMap((slug) => SERVICES.find((service) => service.slug === slug) ?? []).slice(0, 4);
   });
   protected readonly crumbs = computed(() => [
     { name: 'Home', path: '/' },
-    { name: 'Services', path: '/services' },
+    { name: 'Capabilities', path: '/services' },
     { name: this.item().name, path: `/services/${this.item().slug}` },
   ]);
 

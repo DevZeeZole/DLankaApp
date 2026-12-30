@@ -23,7 +23,7 @@ export class App {
   protected readonly year = new Date().getFullYear();
   protected readonly sections = ARTICLE_SECTIONS;
   protected readonly groups = [
-    { name: 'Services', path: '/services', items: SERVICES },
+    { name: 'Capabilities', path: '/services', items: SERVICES },
     { name: SITE.product, path: '/biz360', items: MODULES },
     { name: 'Industries', path: '/solutions', items: SOLUTIONS },
   ];

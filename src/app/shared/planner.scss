@@ -5,6 +5,11 @@ h1, h2 { max-width: 15ch; }
 .name { font-size: var(--text-xl); font-weight: 600; font-stretch: 106%; line-height: 1.2; letter-spacing: -0.015em; }
 .plan { display: grid; gap: 2rem clamp(1.5rem, 4vw, 4rem); align-items: start; margin-top: var(--space-4); }
 .panel { display: grid; gap: 1.7rem; padding: clamp(1.2rem, 2.6vw, 2.4rem); border-radius: 4px 2.4rem 4px 2.4rem; background: #061f38eb; outline: none; }
+.more { display: grid; gap: 1.7rem; padding-top: 1.2rem; }
+summary { display: flex; align-items: center; gap: 0.9rem; min-height: 2.75rem; font-weight: 620; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ''; width: 0.55rem; height: 0.55rem; border: solid var(--live-ink); border-width: 0 2.5px 2.5px 0; rotate: 45deg; transition: rotate 0.3s; }
+[open] > summary::after { rotate: 225deg; }
 .fields { display: grid; gap: 1.2rem 1.8rem; align-items: start; }
 .field textarea { min-height: 3.1rem; }
 .error:empty { display: none; }

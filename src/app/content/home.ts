@@ -6,17 +6,9 @@ import { PaperContent } from './modules';
 export type Pair = readonly [string, string];
 
 export const HERO = {
-  title: 'Everything digital your business needs, built by one team',
-  lead: 'Websites, apps, business systems, automation, and the cloud they run on. We design it, build it and look after it, so you explain your business once.',
+  title: 'We create digital possibilities. Shape brands. Move businesses forward.',
+  lead: 'Digital Lanka brings technology, creative work and marketing together: software and SaaS, brands and campaigns, websites and mobile apps, automation and digital transformation.',
 } as const;
-
-/** One order that travels through four products. */
-export const RELAY: readonly { name: string; form: FormName; line: string }[] = [
-  { name: 'Website', form: 'store', line: 'Your customer orders on the website we built.' },
-  { name: 'Mobile app', form: 'phone', line: 'Your staff see it on their phones straight away.' },
-  { name: 'Business system', form: 'crates', line: 'Stock and invoice are done. Nobody retyped anything.' },
-  { name: 'Cloud and data', form: 'cloud', line: 'You see the day so far, wherever you are.' },
-];
 
 export type DemoKey = 'booking' | 'invoice' | 'automation' | 'dashboard' | 'till';
 export interface DemoContent {
@@ -71,11 +63,71 @@ export const DEMOS: readonly DemoContent[] = [
   },
 ];
 
-export interface Problem {
-  id: string;
-  say: string;
+export type GoalSlug = 'customers' | 'better' | 'idea' | 'fix';
+export interface Goal {
+  slug: GoalSlug;
+  name: string;
+  summary: string;
+  /** Heading and text of the answer. */
+  title: string;
+  lead: string;
   services: readonly ServiceSlug[];
   demo: DemoKey;
+  form: FormName;
+}
+/** The one question of the home page. Every service belongs to one goal, and every problem too. */
+export const GOALS: readonly Goal[] = [
+  {
+    slug: 'customers',
+    name: 'Get more customers',
+    summary: 'Be found, be remembered and make it easy to buy',
+    title: 'Get more customers',
+    lead: 'People have to find you, remember you and then find it easy to buy. Which part is not working yet?',
+    services: ['digital-marketing', 'brand-identity', 'creative-campaigns', 'websites-and-stores'],
+    demo: 'booking',
+    form: 'stairs',
+  },
+  {
+    slug: 'better',
+    name: 'Run the business better',
+    summary: 'Less retyping, fewer mistakes and figures you trust',
+    title: 'Run the business better',
+    lead: 'Time gets lost between the systems, the spreadsheets and the people. Where do you feel it most?',
+    services: ['business-systems', 'integrations-and-automation', 'custom-software', 'ai-and-data'],
+    demo: 'automation',
+    form: 'gears',
+  },
+  {
+    slug: 'idea',
+    name: 'Launch an idea',
+    summary: 'Turn a product or an app into something people can use',
+    title: 'Launch an idea',
+    lead: 'Start small, show it early and learn from the first people who use it. Where are you now?',
+    services: ['saas-products', 'mobile-apps', 'ui-ux-design'],
+    demo: 'booking',
+    form: 'phone',
+  },
+  {
+    slug: 'fix',
+    name: 'Fix or replace what we have',
+    summary: 'Old software, unclear systems or nobody to look after them',
+    title: 'Fix or replace what you have',
+    lead: 'Not everything old has to go. First we find out what still works. What sounds familiar?',
+    services: ['technology-consulting', 'cloud-and-security', 'support-and-care'],
+    demo: 'dashboard',
+    form: 'route',
+  },
+];
+
+export interface Problem {
+  id: string;
+  goal: GoalSlug;
+  say: string;
+  services: readonly ServiceSlug[];
+  /** A working example that fits. Not every problem has one. */
+  demo?: DemoKey;
+  /** Our own product is the answer, so the next step is a demo. */
+  product?: true;
   build: string;
   includes: readonly string[];
   first: readonly string[];
@@ -84,6 +136,7 @@ export interface Problem {
 export const PROBLEMS: readonly Problem[] = [
   {
     id: 'excel',
+    goal: 'better',
     say: 'We still run on Excel',
     services: ['custom-software', 'business-systems'],
     demo: 'dashboard',
@@ -103,8 +156,9 @@ export const PROBLEMS: readonly Problem[] = [
   },
   {
     id: 'found',
+    goal: 'customers',
     say: 'Our website brings no customers',
-    services: ['websites-and-stores', 'ui-ux-design'],
+    services: ['websites-and-stores', 'digital-marketing', 'ui-ux-design'],
     demo: 'booking',
     build: 'A website that answers what buyers ask, and is easy to find',
     includes: [
@@ -121,7 +175,42 @@ export const PROBLEMS: readonly Problem[] = [
     need: ['Access to the current site', 'The ten questions customers ask you most'],
   },
   {
+    id: 'known',
+    goal: 'customers',
+    say: 'Not enough people know about us',
+    services: ['digital-marketing', 'creative-campaigns'],
+    build: 'A marketing plan with one clear message',
+    includes: [
+      'Who you want to reach, described as real people',
+      'What to say to them, and why they should care',
+      'The channels worth using, and the ones to leave out',
+      'A way to see what works',
+    ],
+    first: ['We look at what you do now', 'We agree one goal', 'We plan a first campaign around it'],
+    need: ['Your best customers, described', 'Access to your current pages'],
+  },
+  {
+    id: 'dated',
+    goal: 'customers',
+    say: 'Our brand looks out of date',
+    services: ['brand-identity', 'websites-and-stores'],
+    build: 'A brand that looks like the business you are today',
+    includes: [
+      'Logo, colours and type',
+      'A consistent voice',
+      'Layouts for web, social and print',
+      'Simple rules for your team',
+    ],
+    first: [
+      'We collect what you use now',
+      'We agree what to keep',
+      'We show you a direction before the full design',
+    ],
+    need: ['Your current logo and materials', 'Three words you want people to use about you'],
+  },
+  {
     id: 'twice',
+    goal: 'better',
     say: 'We type the same thing twice',
     services: ['integrations-and-automation'],
     demo: 'automation',
@@ -141,6 +230,7 @@ export const PROBLEMS: readonly Problem[] = [
   },
   {
     id: 'calls',
+    goal: 'customers',
     say: 'Customers keep phoning to ask',
     services: ['mobile-apps', 'websites-and-stores'],
     demo: 'booking',
@@ -160,9 +250,11 @@ export const PROBLEMS: readonly Problem[] = [
   },
   {
     id: 'stock',
+    goal: 'better',
     say: 'Nobody trusts the stock figures',
     services: ['business-systems'],
     demo: 'till',
+    product: true,
     build: 'Biz360, with stock that moves when the business does',
     includes: [
       'Stock per branch, batch by batch',
@@ -179,6 +271,7 @@ export const PROBLEMS: readonly Problem[] = [
   },
   {
     id: 'late',
+    goal: 'better',
     say: 'Reports arrive too late to use',
     services: ['ai-and-data', 'integrations-and-automation'],
     demo: 'dashboard',
@@ -198,6 +291,7 @@ export const PROBLEMS: readonly Problem[] = [
   },
   {
     id: 'old',
+    goal: 'fix',
     say: 'Our old software holds us back',
     services: ['custom-software', 'cloud-and-security'],
     demo: 'automation',
@@ -206,7 +300,7 @@ export const PROBLEMS: readonly Problem[] = [
       'The old system mapped, including what nobody wrote down',
       'Data checked and carried over',
       'Old and new running side by side until you are sure',
-      'Hosting with backups and monitoring',
+      'Hosting, backups and access planned with you',
     ],
     first: [
       'We review the old system and its risks',
@@ -217,6 +311,7 @@ export const PROBLEMS: readonly Problem[] = [
   },
   {
     id: 'idea',
+    goal: 'idea',
     say: 'We have an idea for an app',
     services: ['mobile-apps', 'ui-ux-design'],
     demo: 'booking',
@@ -233,6 +328,84 @@ export const PROBLEMS: readonly Problem[] = [
       'We build the smallest version worth using',
     ],
     need: ['The idea in a few sentences', 'Two or three people who would use it'],
+  },
+  {
+    id: 'sell',
+    goal: 'idea',
+    say: 'Others want the tool we made for ourselves',
+    services: ['saas-products', 'ui-ux-design'],
+    build: 'A product that other companies can sign up for',
+    includes: [
+      'Sign-up and plans',
+      'Each customer’s data kept apart',
+      'An admin area to look after accounts',
+      'Screens that make sense without you beside them',
+    ],
+    first: [
+      'You show us the tool and who asked for it',
+      'We separate what everyone needs from what only you need',
+      'We build a first version for a few of those customers',
+    ],
+    need: ['Access to the current tool', 'Two or three companies that asked'],
+  },
+  {
+    id: 'show',
+    goal: 'idea',
+    say: 'We need something to show partners',
+    services: ['ui-ux-design', 'mobile-apps'],
+    build: 'A clickable prototype you can put in their hands',
+    includes: [
+      'The main screens, linked together',
+      'Realistic example content',
+      'It opens on a phone or a laptop',
+      'A list of what a first version would need',
+    ],
+    first: [
+      'You tell us who will see it and what they must understand',
+      'We draw the one journey that explains the idea',
+      'You try it on somebody who has never heard of it',
+    ],
+    need: ['The idea in a few sentences', 'The date you want to show it'],
+  },
+  {
+    id: 'choose',
+    goal: 'fix',
+    say: 'We do not know what to keep or replace',
+    services: ['technology-consulting', 'cloud-and-security'],
+    demo: 'automation',
+    build: 'A plan that says what to keep, connect, replace or drop',
+    includes: [
+      'A list of what you use and what it costs',
+      'The gaps where people retype or wait',
+      'Your options side by side, with their risks',
+      'An order of work you can stop at any step',
+    ],
+    first: [
+      'We go through the systems and who uses them',
+      'We follow two or three real tasks from start to end',
+      'We give you the plan and explain each choice',
+    ],
+    need: ['A list of what you pay for', 'An hour with two people who use it every day'],
+  },
+  {
+    id: 'gone',
+    goal: 'fix',
+    say: 'The people who built it are gone',
+    services: ['support-and-care', 'technology-consulting'],
+    demo: 'dashboard',
+    build: 'A review first, then care from people who know the system',
+    includes: [
+      'What the system does, written down',
+      'The risks, with the most urgent first',
+      'Fixes and updates, tested before they reach you',
+      'Clear terms for support, in writing',
+    ],
+    first: [
+      'We look at the code, the server and the access you have',
+      'We tell you what we can and cannot take on',
+      'We fix the most urgent risk before anything else',
+    ],
+    need: ['Any access and documents you still have', 'Someone who knows how it is used'],
   },
 ];
 
@@ -345,51 +518,52 @@ export const TRADES: Record<SolutionSlug, { hurts: string; set: readonly string[
   },
 };
 
+/** For software, websites, brands and campaigns alike. */
 export const PROCESS: readonly { name: string; we: string; get: string; decide: string }[] = [
   {
     name: 'Understand',
-    we: 'Sit with the people who do the work. Look at the systems and files you use now.',
+    we: 'Talk to the people involved and look at what you use now: systems, website, brand and marketing.',
     get: 'A short summary of the problem, in your words',
     decide: 'Is this the right problem?',
   },
   {
     name: 'Agree',
-    we: 'Write the scope: what is in the first version, what can wait, what it costs.',
+    we: 'Write down what is included, what can wait and what it costs.',
     get: 'A written scope and price',
     decide: 'Go, change or stop',
   },
   {
     name: 'Design',
-    we: 'Draw the screens and test them with people who will use them.',
-    get: 'A prototype you can click',
-    decide: 'Does it make sense to your team?',
+    we: 'Draw the screens, the brand or the campaign idea before the full work begins.',
+    get: 'A prototype or design to review',
+    decide: 'Is it right for your team and customers?',
   },
   {
     name: 'Build',
-    we: 'Build in short stages and show you each one working.',
-    get: 'Software you can try at every stage',
-    decide: 'What comes next',
+    we: 'Build the software or produce the campaign in short stages.',
+    get: 'Something real to review at each stage',
+    decide: 'What comes next?',
   },
   {
-    name: 'Launch and care',
-    we: 'Move your data, train your people, and stay close while you settle in.',
-    get: 'A live system, documents and support',
+    name: 'Launch and improve',
+    we: 'Put it live, help your team get started and look at how it performs.',
+    get: 'The live result, with its files and documents',
     decide: 'What to improve first',
   },
 ];
 
-/** Only what a visitor can check, or what is true for every project. */
+/** Only what a visitor can check on this website, or what Biz360 already does. */
 export const TRUST = {
   scores: [
     ['100', 'Accessibility', 'Works with a keyboard and a screen reader'],
     ['100', 'Search basics', 'Titles, structure and mobile use'],
     ['100', 'Best practices', 'Including browser security checks'],
   ],
-  note: 'Google Lighthouse scores of this page, phone profile, 29 December 2026. Out of 100.',
+  note: 'Google Lighthouse scores of our home page, phone profile, 30 December 2026. Out of 100.',
   promises: [
-    ['It is written down', 'Scope, price and changes are agreed in writing before the work, not after.'],
-    ['You see it working', 'You try real software at every stage, not a slide about it.'],
-    ['Access is limited', 'People see what their role needs, and changes are recorded.'],
+    ['Access is limited', 'In Biz360, people see what their role needs, and an audit log shows who changed what.'],
+    ['Only our own scripts run', 'This website tells your browser to block scripts from any other address.'],
+    ['No advertising trackers', 'We load no outside analytics or advertising code on this website.'],
   ],
   tech: [
     ['Web and systems', 'Angular, TypeScript, .NET, SQL Server'],
@@ -397,7 +571,7 @@ export const TRUST = {
   ],
 } as const;
 
-/** What moves the size of a project. The number is its weight. */
+/** What moves the size of a software project. The number is its weight. */
 export const COST_FACTORS: readonly (readonly [string, string, number])[] = [
   ['More than one kind of user', 'Customers, staff and managers each need their own view.', 2],
   ['Connected to other systems', 'Every connection must be built, tested and watched.', 3],
@@ -406,7 +580,7 @@ export const COST_FACTORS: readonly (readonly [string, string, number])[] = [
   ['Works without internet', 'It must store the work and send it later without conflicts.', 3],
   ['Approvals and complex rules', 'Exceptions are where most of the thinking goes.', 2],
 ];
-/** From this total weight on, a project has this size. */
+/** From this total weight on, a software project has this size. */
 export const COST_SIZES: readonly { from: number; name: string; advice: string }[] = [
   { from: 0, name: 'A focused first version', advice: 'Good for one clear problem. A fixed scope and price suits it.' },
   { from: 4, name: 'A complete system', advice: 'Several parts that belong together. We agree a scope and build it in stages.' },
@@ -431,8 +605,12 @@ export const FAQ: readonly Pair[] = [
     'In most cases. We check how each one can be connected before we promise anything.',
   ],
   [
+    'Can you handle our software and our marketing together?',
+    'Yes. Bring us one or both. When we do both, we plan the website, brand and campaigns together.',
+  ],
+  [
     'Do we need Biz360 to work with you?',
-    'No. Biz360 is one of our products. Websites, apps and custom systems stand on their own.',
+    'No. Biz360 is our own product. Marketing, branding, websites, apps and custom systems stand on their own.',
   ],
   [
     'Can a small business afford this?',
@@ -450,3 +628,24 @@ export const PLANNER = {
   want: ['Save time', 'Sell more', 'Fewer mistakes', 'See what is going on', 'Serve customers better', 'Reduce risk'],
   when: ['As soon as possible', 'In the next few months', 'Just exploring'],
 } as const;
+
+/** The first question of the contact page, and of the last section of pages that are not about Biz360. */
+export interface Enquiry {
+  slug: string;
+  name: string;
+  summary: string;
+  /** Goes into the brief. Without one, the choice leads to the demo form. */
+  service?: ServiceSlug;
+  form: FormName;
+}
+export const ENQUIRIES: readonly Enquiry[] = [
+  { slug: 'software', name: 'Software or SaaS', summary: 'A new system, a product idea or old software to replace', service: 'custom-software', form: 'custom' },
+  { slug: 'marketing', name: 'Marketing or campaign', summary: 'Reach more people or launch something new', service: 'digital-marketing', form: 'stairs' },
+  { slug: 'brand', name: 'Brand identity', summary: 'A new brand, or one that needs an update', service: 'brand-identity', form: 'stars' },
+  { slug: 'web', name: 'Website or mobile app', summary: 'A site, online store or app', service: 'websites-and-stores', form: 'store' },
+  { slug: 'automation', name: 'Automation or advice', summary: 'Connect systems, or decide what to do next', service: 'integrations-and-automation', form: 'links' },
+  { slug: 'biz360', name: 'Biz360', summary: 'See the product with your own questions', form: 'ring' },
+];
+/** Where a choice leads: the contact page with the brief started, or the demo form. */
+export const enquiryLink = ({ slug, service }: Enquiry): { link: string; query?: Record<string, string>; fragment?: string } =>
+  service ? { link: '/contact', query: { need: slug }, fragment: 'planner' } : { link: '/book-a-demo' };

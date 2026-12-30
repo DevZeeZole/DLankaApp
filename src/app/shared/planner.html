@@ -1,35 +1,21 @@
 <section class="planner" id="planner" tabindex="-1" appStage="fan" stageName="Plan" [stageZoom]="0.8" aria-labelledby="planner-title">
   <div class="wrap">
     <div class="opening">
-      @if (page()) { <ng-content /> <h1 id="planner-title">Leave with a clear project brief</h1> } @else { <h2 id="planner-title">Leave with a clear project brief</h2> }
-      <p class="lead">Answer what you can. The brief writes itself, and it is yours to keep even if you never send it.</p>
+      @if (page()) { <ng-content /> <h1 id="planner-title">Tell us what you need</h1> } @else { <h2 id="planner-title">Tell us what you need</h2> }
+      <p class="lead">Four short answers are enough. What you chose on the way is already in the brief, and it is yours to keep even if you never send it.</p>
     </div>
     <div class="plan">
       @if (store.sent()) {
         <div #done class="panel" tabindex="-1">
           <h2 class="name">Your brief is on its way</h2>
           <p>Thank you. We read it and contact you about the next step. Keep a copy if you like.</p>
-          <p><a class="btn btn--quiet" routerLink="/services">Look at our services</a></p>
+          <p><a class="btn btn--quiet" routerLink="/services">Look at our capabilities</a></p>
         </div>
       } @else {
         <form #element class="panel" [formGroup]="form" (ngSubmit)="submit(element)" novalidate>
           <fieldset>
-            <legend>What do you need?</legend>
-            <div class="chips">
-              @for (item of services; track item.slug) { <button type="button" [attr.aria-pressed]="plan().services.includes(item.slug)" (click)="store.toggle('services', item.slug)">{{ item.name }}</button> }
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>What do you use today?</legend>
-            <div class="chips">@for (text of answers.now; track text) { <button type="button" [attr.aria-pressed]="plan().now === text" (click)="store.choose('now', text)">{{ text }}</button> }</div>
-          </fieldset>
-          <fieldset>
-            <legend>What matters most?</legend>
-            <div class="chips">@for (text of answers.want; track text) { <button type="button" [attr.aria-pressed]="plan().want.includes(text)" (click)="store.toggle('want', text)">{{ text }}</button> }</div>
-          </fieldset>
-          <fieldset>
-            <legend>When?</legend>
-            <div class="chips">@for (text of answers.when; track text) { <button type="button" [attr.aria-pressed]="plan().when === text" (click)="store.choose('when', text)">{{ text }}</button> }</div>
+            <legend>What do you want to achieve?</legend>
+            <div class="chips">@for (item of goals; track item.slug) { <button type="button" [attr.aria-pressed]="plan().goal === item.slug" (click)="store.setGoal(plan().goal === item.slug ? '' : item.slug)">{{ item.name }}</button> }</div>
           </fieldset>
           <div class="fields">
             <div class="field">
@@ -48,10 +34,6 @@
               <app-field-error for="email" [show]="bad('email')" text="Enter an email address like name@example.com." />
             </div>
             <div class="field">
-              <label for="phone">Phone (optional)</label>
-              <input id="phone" type="tel" formControlName="phone" autocomplete="tel" maxlength="30" />
-            </div>
-            <div class="field">
               <label for="businessType">Type of business</label>
               <select id="businessType" formControlName="businessType" [attr.aria-invalid]="bad('businessType')" aria-describedby="businessType-error">
                 <option value="" disabled>Choose one</option>
@@ -59,11 +41,41 @@
               </select>
               <app-field-error for="businessType" [show]="bad('businessType')" text="Choose your type of business." />
             </div>
-            <div class="field">
-              <label for="more">Anything else (optional)</label>
-              <textarea id="more" formControlName="more" maxlength="700" rows="2"></textarea>
-            </div>
           </div>
+          <!-- On its own page the brief is the point, so everything is open. -->
+          <details [open]="page()">
+            <summary>Add more details (optional)</summary>
+            <div class="more">
+              <fieldset>
+                <legend>What do you need?</legend>
+                <div class="chips">
+                  @for (item of services; track item.slug) { <button type="button" [attr.aria-pressed]="plan().services.includes(item.slug)" (click)="store.toggle('services', item.slug)">{{ item.name }}</button> }
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>What do you use today?</legend>
+                <div class="chips">@for (text of answers.now; track text) { <button type="button" [attr.aria-pressed]="plan().now === text" (click)="store.choose('now', text)">{{ text }}</button> }</div>
+              </fieldset>
+              <fieldset>
+                <legend>What matters most?</legend>
+                <div class="chips">@for (text of answers.want; track text) { <button type="button" [attr.aria-pressed]="plan().want.includes(text)" (click)="store.toggle('want', text)">{{ text }}</button> }</div>
+              </fieldset>
+              <fieldset>
+                <legend>When?</legend>
+                <div class="chips">@for (text of answers.when; track text) { <button type="button" [attr.aria-pressed]="plan().when === text" (click)="store.choose('when', text)">{{ text }}</button> }</div>
+              </fieldset>
+              <div class="fields">
+                <div class="field">
+                  <label for="phone">Phone (optional)</label>
+                  <input id="phone" type="tel" formControlName="phone" autocomplete="tel" maxlength="30" />
+                </div>
+                <div class="field">
+                  <label for="more">Anything else (optional)</label>
+                  <textarea id="more" formControlName="more" maxlength="700" rows="2"></textarea>
+                </div>
+              </div>
+            </div>
+          </details>
           <div class="trap" aria-hidden="true">
             <label for="website">Leave this empty</label>
             <input id="website" formControlName="website" tabindex="-1" autocomplete="off" />
@@ -81,7 +93,7 @@
           <h2 class="name">Project brief</h2>
           <dl>
             @for (line of store.lines(); track line[0]) {
-              @if (line[1] || $index < 4) { <div [class.open]="!line[1]"><dt>{{ line[0] }}</dt><dd>{{ line[1] || 'Not answered yet' }}</dd></div> }
+              @if (line[1] || $index < 5) { <div [class.open]="!line[1]"><dt>{{ line[0] }}</dt><dd>{{ line[1] || 'Not answered yet' }}</dd></div> }
             }
           </dl>
           <button type="button" class="btn btn--quiet" (click)="copy()">Copy the brief</button>

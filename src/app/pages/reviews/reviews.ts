@@ -32,7 +32,7 @@ import { ReviewList } from '../../shared/review-list';
         @else { <p>There are no reviews yet. If you work with us, yours can be the first.</p> }
       } @else { <p>Loading reviews…</p> }
     </div></section>
-    <app-contact-band />
+    <app-contact-band about="work" />
   `,
 })
 export class Reviews {

@@ -23,6 +23,8 @@ export const routes: Routes = [
       loadComponent: () => import('./pages/article/article').then((m) => m.ArticlePage),
     },
   ]),
+  { path: 'about', loadComponent: () => import('./pages/about/about').then((m) => m.About) },
+  { path: 'contact', loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact) },
   { path: 'reviews', loadComponent: () => import('./pages/reviews/reviews').then((m) => m.Reviews) },
   { path: 'write-a-review', loadComponent: () => import('./pages/write-a-review/write-a-review').then((m) => m.WriteAReview) },
   { path: 'plan-a-project', loadComponent: () => import('./pages/plan/plan').then((m) => m.Plan) },

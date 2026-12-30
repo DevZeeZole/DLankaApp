@@ -27,22 +27,57 @@ export const SOLUTIONS = [
   { slug: 'online-stores', name: 'Online stores', summary: 'Shops that sell at the counter and on the web.' },
 ] as const satisfies readonly CatalogItem[];
 
+/** In the order of the four areas below. */
 const ALL_SERVICES = [
-  { slug: 'business-systems', name: 'Business systems and ERP', summary: 'Biz360, set up around the way you run.' },
   { slug: 'custom-software', name: 'Custom software', summary: 'A system built around the way you work.' },
+  { slug: 'business-systems', name: 'Business systems and ERP', summary: 'One system for the whole business.' },
+  { slug: 'saas-products', name: 'SaaS product development', summary: 'From product idea to software your customers subscribe to.' },
+  { slug: 'digital-marketing', name: 'Digital marketing and growth', summary: 'Reach the right people and learn what brings them in.' },
+  { slug: 'brand-identity', name: 'Brand identity', summary: 'A name, look and voice people recognise.' },
+  { slug: 'creative-campaigns', name: 'Creative campaigns', summary: 'One clear idea, carried across your channels.' },
   { slug: 'websites-and-stores', name: 'Websites and online stores', summary: 'Found by the right people, easy to buy from.' },
   { slug: 'mobile-apps', name: 'Mobile apps', summary: 'For your customers, your staff, or both.' },
   { slug: 'ui-ux-design', name: 'UI and UX design', summary: 'Tested with people before it is built.' },
   { slug: 'integrations-and-automation', name: 'Integrations and automation', summary: 'Enter it once, use it everywhere.' },
+  { slug: 'technology-consulting', name: 'Technology consulting', summary: 'Decide what to buy, build, connect or replace.' },
   { slug: 'ai-and-data', name: 'AI and data', summary: 'Dashboards, document reading and assistants.' },
-  { slug: 'cloud-and-security', name: 'Cloud, hosting and security', summary: 'Online, backed up and watched.' },
-  { slug: 'support-and-care', name: 'Support and care', summary: 'Fixes, updates and someone who knows you.' },
+  { slug: 'cloud-and-security', name: 'Cloud, hosting and security', summary: 'Set up around what you run.' },
+  { slug: 'support-and-care', name: 'Support and care', summary: 'Fixes, updates and improvements after launch.' },
 ] as const satisfies readonly CatalogItem[];
 export type ServiceSlug = (typeof ALL_SERVICES)[number]['slug'];
 
 /** A service named here disappears from the whole site: its page, the menus, the sitemap and the links to it. */
 const NOT_OFFERED: readonly ServiceSlug[] = [];
 export const SERVICES = ALL_SERVICES.filter((service) => !NOT_OFFERED.includes(service.slug));
+
+const AREAS: readonly { name: string; text: string; services: readonly ServiceSlug[] }[] = [
+  {
+    name: 'Software and SaaS',
+    text: 'Systems built around the way your business works.',
+    services: ['custom-software', 'business-systems', 'saas-products'],
+  },
+  {
+    name: 'Marketing and creative',
+    text: 'A clear brand, and marketing that gives people a reason to choose you.',
+    services: ['digital-marketing', 'brand-identity', 'creative-campaigns'],
+  },
+  {
+    name: 'Web and mobile',
+    text: 'The places where customers find you, buy from you and come back.',
+    services: ['websites-and-stores', 'mobile-apps', 'ui-ux-design'],
+  },
+  {
+    name: 'Automation and technology',
+    text: 'Connected systems, less retyping, and advice you can act on.',
+    services: ['integrations-and-automation', 'technology-consulting', 'ai-and-data', 'cloud-and-security', 'support-and-care'],
+  },
+];
+/** The four areas of work, each with its services. */
+export const SERVICE_AREAS = AREAS.map(({ name, text, services }) => ({
+  name,
+  text,
+  items: SERVICES.filter((service) => services.includes(service.slug)),
+})).filter((area) => area.items.length > 0);
 
 /** Old addresses and where they went. Answered with a permanent redirect (server.ts). */
 export const MOVED: Readonly<Record<string, string>> = {
@@ -59,14 +94,14 @@ export const moduleName = (slug: ModuleSlug): string => MODULES.find((m) => m.sl
 export const ARTICLE_SECTIONS = [
   {
     slug: 'case-studies', kind: 2, name: 'Case studies', heading: 'What we built, and what changed', back: 'All case studies',
-    summary: 'Real projects: the situation, what we did, and what is different now.',
-    description: 'Case studies from Digital Lanka: how businesses use Biz360 and custom software, what we did for them and what changed.',
+    summary: 'Each project shows the situation, what we did and the result.',
+    description: 'Case studies from Digital Lanka: real software, marketing and technology projects, what we did and what changed.',
     empty: 'Our first case study is on its way.',
   },
   {
-    slug: 'blog', kind: 1, name: 'Blog', heading: 'Notes on running a business with software', back: 'All posts',
-    summary: 'Practical writing on tills, stock, production, payroll and selling online.',
-    description: 'Practical articles from Digital Lanka about tills, stock, production, payroll, online selling and choosing business software.',
+    slug: 'blog', kind: 1, name: 'Blog', heading: 'Notes on software, brands and running a business', back: 'All posts',
+    summary: 'Practical writing on business systems, marketing, branding and selling online.',
+    description: 'Practical articles from Digital Lanka about business software, digital marketing, branding, automation and selling online.',
     empty: 'Our first post is on its way.',
   },
 ] as const;
@@ -88,6 +123,8 @@ export const PAGE_PATHS: readonly string[] = [
   ...SOLUTIONS.map((s) => `solutions/${s.slug}`),
   'services',
   ...SERVICES.map((s) => `services/${s.slug}`),
+  'about',
+  'contact',
   'reviews',
   'plan-a-project',
   'book-a-demo',

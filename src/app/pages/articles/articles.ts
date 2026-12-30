@@ -29,7 +29,7 @@ import { ContactBand } from '../../shared/contact-band';
         @else { <p>{{ section().empty }}</p> }
       } @else { <p>Loading…</p> }
     </div></section>
-    <app-contact-band />
+    <app-contact-band about="work" />
   `,
 })
 export class Articles implements OnInit {

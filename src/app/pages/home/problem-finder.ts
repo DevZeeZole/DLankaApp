@@ -1,21 +1,20 @@
-import { ChangeDetectionStrategy, Component, inject, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, model } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { SERVICES } from '../../content/catalog';
-import { DemoKey, PROBLEMS, Problem } from '../../content/home';
+import { GoalSlug, PROBLEMS } from '../../content/home';
 import { PlanStore, showPlanner } from '../../core/plan-store';
 
-/** Eight sentences clients say, and our first answer to each. All answers are in the page, for search engines; one is shown. */
+/** Sentences clients say about one goal, and our first answer to each. All answers are in the page, for search engines; one is shown. */
 @Component({
   selector: 'app-problem-finder',
   imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="says" role="group" aria-label="Problems">
-      @for (item of problems; track item.id) { <button type="button" [attr.aria-pressed]="at() === $index" (click)="at.set($index)">{{ item.say }}</button> }
+      @for (item of mine(); track item.id) { <button type="button" [attr.aria-pressed]="chosen() === item.id" (click)="chosen.set(item.id)">{{ item.say }}</button> }
     </div>
     <div class="answers" aria-live="polite">
       @for (item of problems; track item.id) {
-        <article [class.shown]="at() === $index">
+        <article [class.shown]="chosen() === item.id">
           <p class="soft">What we would build</p>
           <h3 class="large">{{ item.build }}</h3>
           <div class="cols">
@@ -28,10 +27,9 @@ import { PlanStore, showPlanner } from '../../core/plan-store';
             </div>
           </div>
           <p class="actions">
-            <button type="button" class="btn" (click)="plan(item.id)">Put this in my brief</button>
-            <button type="button" class="btn btn--quiet" (click)="example.emit(item.demo)">Try an example</button>
+            @if (item.product) { <a class="btn" routerLink="/book-a-demo">Book a Biz360 demo</a> }
+            <button type="button" class="btn" [class.btn--quiet]="item.product" (click)="plan(item.id)">Put this in my brief</button>
           </p>
-          <p class="used">Services used: @for (service of used(item); track service.slug) { <a [routerLink]="'/services/' + service.slug">{{ service.name }}</a>@if (!$last) {<span>, </span>} }</p>
         </article>
       }
     </div>
@@ -47,7 +45,7 @@ import { PlanStore, showPlanner } from '../../core/plan-store';
     .answers { display: grid; color-scheme: dark; border-radius: 4px 3rem 4px 3rem; background: #072341; color: var(--ink); }
     article { grid-area: 1 / 1; display: grid; gap: 1.3rem; align-content: start; padding: clamp(1.3rem, 3vw, 2.8rem); visibility: hidden; }
     article.shown { visibility: visible; }
-    .soft, .used { color: var(--ink-soft); font-size: 0.95rem; }
+    .soft { color: var(--ink-soft); font-size: 0.95rem; }
     .large { max-width: 24ch; }
     h4 { margin: 0 0 0.5rem; font-size: 1rem; font-weight: 650; }
     .cols { display: grid; gap: 1.4rem 2.4rem; }
@@ -59,14 +57,12 @@ import { PlanStore, showPlanner } from '../../core/plan-store';
   `,
 })
 export class ProblemFinder {
-  readonly example = output<DemoKey>();
+  readonly goal = input.required<GoalSlug>();
+  readonly chosen = model.required<string>();
   protected readonly problems = PROBLEMS;
-  protected readonly at = signal(0);
+  protected readonly mine = computed(() => PROBLEMS.filter((problem) => problem.goal === this.goal()));
   private readonly store = inject(PlanStore);
 
-  protected used(problem: Problem) {
-    return SERVICES.filter((service) => problem.services.includes(service.slug));
-  }
   protected plan(id: string): void {
     this.store.addProblem(id);
     showPlanner();

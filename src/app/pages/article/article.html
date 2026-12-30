@@ -19,7 +19,7 @@
     <p><a [routerLink]="'/' + section().slug">{{ section().back }}</a></p>
     </div></div>
   </article>
-  <app-contact-band />
+  <app-contact-band about="work" />
 } @else if (result().failed) {
   <section appStage="fallen" class="head">
     <div class="words">

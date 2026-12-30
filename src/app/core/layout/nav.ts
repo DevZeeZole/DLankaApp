@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRe
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map } from 'rxjs';
-import { ARTICLE_SECTIONS, MODULES, ModuleSlug, SERVICES, SOLUTIONS } from '../../content/catalog';
+import { MODULES, ModuleSlug, SERVICES, SOLUTIONS } from '../../content/catalog';
 import { SITE } from '../config/site.config';
 import { RING } from '../scene/looks';
 import { Scene } from '../scene/scene';
@@ -26,11 +26,15 @@ export class Nav {
 
   protected readonly site = SITE;
   protected readonly groups = [
-    { name: 'Services', path: '/services', text: 'What we build and look after, and what you get from each.', items: SERVICES },
-    { name: SITE.product, path: '/biz360', text: 'Our own ERP, and what its modules share.', items: MODULES },
+    { name: 'Capabilities', path: '/services', text: 'Software, marketing, web and technology, and what you get from each.', items: SERVICES },
+    { name: 'Products', title: SITE.product, path: '/biz360', text: 'Our business management platform and its six modules.', items: MODULES },
     { name: 'Industries', path: '/solutions', text: 'What we set up for your kind of work.', items: SOLUTIONS },
   ];
-  protected readonly links = [...ARTICLE_SECTIONS.map((s) => ({ name: s.name, path: `/${s.slug}` })), { name: 'Reviews', path: '/reviews' }];
+  protected readonly links = [
+    { name: 'Our work', path: '/case-studies' },
+    { name: 'About', path: '/about' },
+    { name: 'Contact', path: '/contact' },
+  ];
 
   /** Path of the open group, "all" on phones, or empty. */
   protected readonly open = signal('');

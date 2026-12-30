@@ -51,4 +51,5 @@ export const SOLUTION_FORM: Record<SolutionSlug, FormName> = {
 export const SERVICE_FORM: Record<ServiceSlug, FormName> = {
   'business-systems': 'ring', 'custom-software': 'custom', 'websites-and-stores': 'store', 'mobile-apps': 'phone', 'ui-ux-design': 'frames',
   'integrations-and-automation': 'links', 'ai-and-data': 'chart', 'cloud-and-security': 'cloud', 'support-and-care': 'shield',
+  'saas-products': 'calendar', 'digital-marketing': 'stairs', 'brand-identity': 'stars', 'creative-campaigns': 'fan', 'technology-consulting': 'route',
 };

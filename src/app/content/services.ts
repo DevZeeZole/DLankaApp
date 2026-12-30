@@ -5,8 +5,8 @@ export interface ServiceContent {
   title: string;
   description: string;
   lead: string;
-  /** The working example shown on the page. */
-  demo: DemoKey;
+  /** The working example shown on the page. Left out where none of the five fits. */
+  demo?: DemoKey;
   problems: readonly string[];
   /** What the client gets: name and explanation. */
   receive: readonly Pair[];
@@ -125,7 +125,7 @@ export const SERVICE_CONTENT: Record<ServiceSlug, ServiceContent> = {
     receive: [
       ['A prototype to hold', 'Try the app on your own phone before it is built.'],
       ['Android and iPhone', 'One design that feels right on each.'],
-      ['Works with a weak signal', 'Staff can carry on, and the app sends the work when it is back online.'],
+      ['A plan for weak signal', 'We agree what must keep working offline, and how it is sent later.'],
       ['An admin area', 'Manage users, content and messages from a browser.'],
       ['Store release and updates', 'Listings, review by the stores, and updates after launch.'],
     ],
@@ -226,7 +226,7 @@ export const SERVICE_CONTENT: Record<ServiceSlug, ServiceContent> = {
     faq: [
       [
         'Is our data used to train public AI?',
-        'We choose services and settings that do not, and put it in the agreement.',
+        'We agree with you which data may be used, and how, before anything is connected.',
       ],
       ['How accurate is it?', 'It depends on your documents, so we measure it on yours before you rely on it.'],
       ['Do we need a lot of data?', 'Not for document reading or assistants. Forecasts need more history.'],
@@ -234,8 +234,8 @@ export const SERVICE_CONTENT: Record<ServiceSlug, ServiceContent> = {
   },
   'cloud-and-security': {
     title: 'A safe place for your systems to run',
-    description: 'Cloud hosting and security by Digital Lanka: hosting that fits the job, tested backups, controlled access and monitoring for your systems.',
-    lead: 'We set up hosting that fits the size of the job, keep copies of your data, and watch it so you hear about problems from us first.',
+    description: 'Cloud hosting and security by Digital Lanka: hosting that fits the job, a backup plan, controlled access and monitoring agreed with you.',
+    lead: 'We help you choose hosting that fits the size of the job, plan how your data is copied and restored, and agree how it is monitored.',
     demo: 'dashboard',
     problems: [
       'One computer in the office runs everything',
@@ -244,10 +244,10 @@ export const SERVICE_CONTENT: Record<ServiceSlug, ServiceContent> = {
     ],
     receive: [
       ['Hosting that fits', 'Cloud, your own server, or both. Sized for today, with room to grow.'],
-      ['Backups that are tested', 'Automatic copies, and a trial restore, because an untested backup is a hope.'],
+      ['A backup plan', 'What is copied, how often, and how a restore is tried out.'],
       ['Access under control', 'Named users, strong sign-in and roles, and leavers removed.'],
-      ['Monitoring', 'We are told when a system is slow, full or down.'],
-      ['A security review', 'What is exposed, what matters most, and what to fix first.'],
+      ['A monitoring plan', 'What to watch, who is told, and what happens next.'],
+      ['A list of risks', 'Who has access, what is exposed, and what to fix first.'],
     ],
     start: 'We list what you run, where it runs, and what a day without it would cost. That sets how much protection each part needs.',
     faq: [
@@ -258,7 +258,7 @@ export const SERVICE_CONTENT: Record<ServiceSlug, ServiceContent> = {
       ['Can we leave later?', 'Yes. Accounts are in your name, and we document the set-up.'],
       [
         'Can you promise no attacks?',
-        'No one can. We make them harder, notice them sooner, and make sure you can recover.',
+        'No one can. We plan for fewer weak points and a clear way to recover.',
       ],
     ],
   },
@@ -274,16 +274,177 @@ export const SERVICE_CONTENT: Record<ServiceSlug, ServiceContent> = {
     ],
     receive: [
       ['A named contact', 'Someone who knows your system and your business.'],
-      ['Agreed response times', 'By how serious the problem is, in writing.'],
+      ['Support terms in writing', 'What is covered, how to reach us, and how soon you can expect an answer.'],
       ['Regular updates', 'Security and version updates, tested before they reach you.'],
-      ['Time for improvements', 'A set amount each month for the small things that add up.'],
+      ['Time for improvements', 'If you want it, agreed time for the small things that add up.'],
       ['A short report', 'What happened, what we did, and what we suggest next.'],
     ],
     start: 'We review the system as it is today and list the risks. That is useful even if you go no further.',
     faq: [
       ['Do you support software you did not build?', 'After a review, often yes.'],
       ['Is support required?', 'No. You get documents and access either way.'],
-      ['Can we pause it?', 'Yes. The terms are in the agreement, without a long lock-in.'],
+      ['Can we pause it?', 'We agree the terms for that in writing before support starts.'],
+    ],
+  },
+  'saas-products': {
+    title: 'From product idea to paying users',
+    description: 'SaaS product development by Digital Lanka: product plan, clickable prototype, first version and admin area for software you sell by subscription.',
+    lead: 'You know a problem that many companies share. We help you turn the answer into a product they can sign up for, use and keep paying for.',
+    demo: 'booking',
+    problems: [
+      'The idea is clear in your head, but not yet on paper',
+      'You built a tool for one client, and others now ask for it',
+      'The list of features grows faster than the product',
+    ],
+    receive: [
+      ['A product plan', 'Who it is for, what they do today instead, and the one job the first version must do well.'],
+      ['A clickable prototype', 'Something to put in front of possible customers before you pay for code.'],
+      ['A first version', 'Sign-up, plans and the main feature, with each customer’s data kept apart.'],
+      ['An admin area', 'See accounts, change plans and help a customer without asking a developer.'],
+      ['A list for version two', 'What early users asked for, sorted by how many need it.'],
+    ],
+    start: 'We name ten companies that could use it and talk to a few of them. Their answers decide what goes into the first version.',
+    faq: [
+      [
+        'Who owns the product?',
+        'We agree that in writing before we begin, for the code and for the design.',
+      ],
+      [
+        'How is this different from custom software?',
+        'Custom software serves one company. A SaaS product serves many, so it needs sign-up, plans, separate data and updates that suit everyone.',
+      ],
+      [
+        'Do you have a product of your own?',
+        'Yes. Biz360 is our own business management platform, so we meet the same product decisions ourselves.',
+      ],
+    ],
+  },
+  'digital-marketing': {
+    title: 'Marketing with a clear goal',
+    description: 'Digital marketing by Digital Lanka: audience and message, a channel plan, content and a regular review of what brings customers in.',
+    lead: 'Posting more is not a plan. We agree what you want to happen, who can make it happen, and where to reach them. Then we look at the results and adjust.',
+    problems: [
+      'You post often, and little comes back',
+      'Money goes into adverts, and nobody can say what it brought',
+      'New customers come only when somebody recommends you',
+    ],
+    receive: [
+      ['Audience and message', 'Who you are talking to, what they worry about, and the one thing they should remember.'],
+      ['A channel plan', 'Where to be present, how often, and which places are not worth your time.'],
+      ['Content', 'Text and visuals made for each channel, checked with you before they go out.'],
+      ['Pages that continue the story', 'The page people land on repeats the promise that brought them there.'],
+      ['A results review', 'What people saw, what they did next, and what we would change.'],
+    ],
+    start: 'We ask your last ten customers how they found you. That often shows where the next ten will come from.',
+    faq: [
+      [
+        'Can you guarantee more sales?',
+        'No, and be careful with anyone who does. We agree what to measure at the start, show you the figures, and change what does not work.',
+      ],
+      [
+        'Is the advertising budget included?',
+        'No. What you pay for adverts is separate from our work, and we agree the limit with you first.',
+      ],
+      [
+        'Do we need a new website first?',
+        'Not always. If the current one loses the visitors you pay for, we tell you, because more visitors would not help.',
+      ],
+    ],
+  },
+  'brand-identity': {
+    title: 'A brand people recognise',
+    description: 'Brand identity by Digital Lanka: brand direction, logo, colours, type and voice, with a usage guide your whole team can follow.',
+    lead: 'People meet your business in many places: a sign, an invoice, an app, a message. We make sure they can tell it is you each time.',
+    problems: [
+      'Your logo looks different on every document',
+      'The business has grown, but it still looks like its first year',
+      'Customers mix you up with a competitor',
+    ],
+    receive: [
+      ['A brand direction', 'What you stand for, in a few sentences your team would really say.'],
+      ['Logo and visual identity', 'Logo, colours, type and picture style, tried at the size of an icon and of a shop sign.'],
+      ['A voice', 'How you greet, explain and apologise, with examples to copy.'],
+      ['Ready-made layouts', 'The things you use every week, such as letters, posts and slides.'],
+      ['A usage guide', 'Short enough to read, and clear enough for a printer or a new colleague.'],
+    ],
+    start: 'We put everything you use today on one table: signs, invoices, posts and packaging. The gaps are easy to see when it is all side by side.',
+    faq: [
+      [
+        'Do we have to change our name or logo?',
+        'No. If people already know them, it is often wiser to tidy them than to replace them.',
+      ],
+      [
+        'How many designs do we choose from?',
+        'We agree the direction in words first. Then you compare a few designs that all fit it, not a long list of guesses.',
+      ],
+      [
+        'Which files do we get?',
+        'The original design files and versions ready for web and print, together with the guide.',
+      ],
+    ],
+  },
+  'creative-campaigns': {
+    title: 'One idea, seen in the right places',
+    description: 'Creative campaigns by Digital Lanka: one campaign idea, designs and copy for each channel, a launch plan and a review afterwards.',
+    lead: 'For a launch, a season or an offer. We look for one idea that is easy to repeat, then shape it for each place where people will see it.',
+    problems: [
+      'Each advert says something different',
+      'A launch is coming, and all you have is a date',
+      'Your offers look like everybody else’s',
+    ],
+    receive: [
+      ['A campaign idea', 'One thought in one sentence, with the reason it should work for your audience.'],
+      ['Designs and copy', 'Headlines, pictures and layouts in the sizes each channel needs.'],
+      ['A landing page, if it helps', 'One page with one offer and one thing to do.'],
+      ['A launch plan', 'What appears where, on which day, and who presses the button.'],
+      ['A review afterwards', 'What drew attention, what was ignored, and what to keep for next time.'],
+    ],
+    start: 'We finish one sentence with you: “After seeing this, people should…”. If it needs two sentences, it is probably two campaigns.',
+    faq: [
+      [
+        'How early should we come to you?',
+        'Before the date is printed anywhere. We work back from the launch day and tell you what is realistic.',
+      ],
+      [
+        'Can you work with our current brand?',
+        'Yes. A campaign may be louder than your everyday style, but people must still see that it is yours.',
+      ],
+      [
+        'How is this different from digital marketing?',
+        'Marketing is the steady work all year. A campaign has a start, an end and one message.',
+      ],
+    ],
+  },
+  'technology-consulting': {
+    title: 'Clear advice before you spend',
+    description: 'Technology consulting by Digital Lanka: a review of what you use, your options compared, a recommendation and a step-by-step plan.',
+    lead: 'Should you buy, build, connect or wait? We look at how you work, compare the real options and tell you what we would do, including when that means doing less.',
+    problems: [
+      'Every supplier recommends their own product',
+      'You pay for several systems and are not sure who uses them',
+      'You want to go digital, but not everything can change at once',
+    ],
+    receive: [
+      ['A review of what you use', 'Systems, licences, spreadsheets and the work that happens between them.'],
+      ['Your options, compared', 'Cost, effort and risk side by side, including the choice to change nothing.'],
+      ['A recommendation', 'One clear answer and the reasons for it, in plain language.'],
+      ['A step-by-step plan', 'What to do first, what depends on it, and where you can stop.'],
+      ['Help with suppliers', 'Questions to ask, and someone beside you who understands the answers.'],
+    ],
+    start: 'We ask for a list of what you pay for and spend a day watching how work moves through the business. The two rarely match.',
+    faq: [
+      [
+        'Will you just recommend Biz360?',
+        'Only if it fits. When we suggest our own product, we compare it with the alternatives and say what it does not do.',
+      ],
+      [
+        'Do we have to build with you afterwards?',
+        'No. The plan is yours, and it is written so that another team could carry it out.',
+      ],
+      [
+        'What does digital transformation mean for us?',
+        'Usually a few ordinary changes in the right order: less paper, fewer copies, and figures people trust.',
+      ],
     ],
   },
 };

@@ -23,7 +23,7 @@
       <div class="drop__in">
         @for (group of groups; track group.path) {
           <nav class="group" [attr.aria-label]="group.name" [hidden]="shown() !== group.path && shown() !== 'all'">
-            <a class="all" [routerLink]="group.path"><b>{{ group.name }}</b><span>{{ group.text }}</span></a>
+            <a class="all" [routerLink]="group.path"><b>{{ group.title ?? group.name }}</b><span>{{ group.text }}</span></a>
             <ul>
               @for (item of group.items; track item.slug) {
                 <li><a [routerLink]="group.path + '/' + item.slug" (pointerenter)="light(item.slug)" (pointerleave)="light('')" (focus)="light(item.slug)" (blur)="light('')"><b>{{ item.name }}</b><span>{{ item.summary }}</span></a></li>

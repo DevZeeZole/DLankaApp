@@ -9,15 +9,16 @@ import { SeoService } from '../../core/seo/seo.service';
 import { Breadcrumbs } from '../../shared/breadcrumbs';
 import { ContactBand } from '../../shared/contact-band';
 import { IndexLinks } from '../../shared/index-links';
+import { BizDay } from './biz-day';
 import { SaleWalk } from './sale-walk';
 import { Till } from './till';
 
 @Component({
   selector: 'app-product',
-  imports: [Breadcrumbs, ContactBand, IndexLinks, SaleWalk, StageDirective, Till],
+  imports: [BizDay, Breadcrumbs, ContactBand, IndexLinks, SaleWalk, StageDirective, Till],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section appStage="ring" [stageName]="site.product" id="start" class="head">
+    <section appStage="ring" [stageName]="site.product" id="start" #start class="head">
       <div class="words">
         <app-breadcrumbs [trail]="crumbs" />
         <h1>One system for the shop, the store room and the office</h1>
@@ -33,6 +34,12 @@ import { Till } from './till';
       <div class="words">
         <h2>Modules</h2>
         <app-index-links [items]="modules" base="/biz360" (point)="show($event)" />
+      </div>
+    </section>
+    <section class="band">
+      <div class="wrap section">
+        <div class="intro"><h2>One working day with {{ site.product }}</h2><p class="lead">Six modules that share the same items, locations and people. Pick an hour and see what it leaves behind.</p></div>
+        @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-biz-day (example)="start.scrollIntoView()" /> }
       </div>
     </section>
     <section class="band">

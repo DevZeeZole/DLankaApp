@@ -33,7 +33,7 @@ import { Paper } from '../../shared/paper';
   `,
   styles: `
     .hours { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 2.2rem; }
-    .hours button { position: relative; align-self: start; height: 100%; padding: 1.3rem 0.6rem 0.9rem 0; border: 0; background: repeating-linear-gradient(90deg, #0b4f8680 0 1.5px, transparent 1.5px 10px) 0 0 / 100% 10px no-repeat; color: inherit; font: 560 clamp(0.95rem, 0.7rem + 1vw, 1.08rem) / 1.3 var(--font); text-align: left; vertical-align: top; cursor: pointer; }
+    .hours button { position: relative; align-self: start; height: 100%; padding: 1.3rem 0.6rem 0.9rem 0; border: 0; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--brand) 50%, transparent) 0 1.5px, transparent 1.5px 10px) 0 0 / 100% 10px no-repeat; color: inherit; font: 560 clamp(0.95rem, 0.7rem + 1vw, 1.08rem) / 1.3 var(--font); text-align: left; vertical-align: top; cursor: pointer; }
     .hours button::before { content: ''; position: absolute; inset: 0 0.8rem auto 0; height: 10px; background: repeating-linear-gradient(90deg, var(--live) 0 2.5px, transparent 2.5px 10px); clip-path: inset(0 100% 0 0); transition: clip-path 0.6s var(--ease); }
     .hours [aria-pressed='true']::before { clip-path: inset(0); }
     .hours [aria-pressed='true'] { font-weight: 680; }

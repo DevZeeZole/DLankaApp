@@ -6,11 +6,21 @@ export const SITE = {
   product: 'Biz360',
   locale: 'en',
   description:
-    'Digital Lanka builds websites, apps, business systems, automation and the cloud they run on, and Biz360, an ERP for shops and factories.',
+    'Digital Lanka is a technology and creative company: software and SaaS, digital marketing, branding, websites, mobile apps, automation and consulting.',
 } as const;
 
-/** Shown in the contact band and footer. Empty values are hidden. */
-export const CONTACT: { phone: string; email: string } = { phone: '', email: '' };
+/**
+ * Fill these in once they are confirmed. Phone and email then appear in the footer and at the end of pages.
+ * Until then an empty value is hidden there, and the contact page says that it is still to be added.
+ * WhatsApp: the number with its country code, for example +94 77 123 4567.
+ */
+export const CONTACT: { phone: string; email: string; whatsapp: string; address: string; hours: string } = {
+  phone: '',
+  email: '',
+  whatsapp: '',
+  address: '',
+  hours: '',
+};
 
 export const SITE_ORIGIN_KEY = makeStateKey<string>('site-origin');
 

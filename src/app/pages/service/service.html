@@ -4,7 +4,7 @@
     <app-breadcrumbs [trail]="crumbs()" />
     <h1>{{ page.title }}</h1>
     <p class="lead">{{ page.lead }}</p>
-    <p class="actions"><button type="button" class="btn" (click)="plan()">Plan this with us</button><button type="button" class="btn btn--quiet" (click)="example.scrollIntoView()">Try an example</button></p>
+    <p class="actions"><button type="button" class="btn" (click)="plan()">Plan this with us</button><button type="button" class="btn btn--quiet" (click)="next.scrollIntoView()">{{ demo() ? 'Try an example' : 'See how we work' }}</button></p>
   </div>
 </section>
 
@@ -22,19 +22,22 @@
   </div>
 </section>
 
-<section #example class="band band--tint">
+<div #next></div>
+@if (demo(); as example) {
+<section class="band band--tint">
   <div class="wrap section">
-    <div class="intro"><h2>{{ demo().head }}</h2><div class="lead"><p>{{ demo().text }}</p><p class="hint">{{ demo().real }}</p></div></div>
-    @defer (on immediate; hydrate on viewport({rootMargin: '700px'})) { <app-demo [key]="page.demo" /> }
+    <div class="intro"><h2>{{ example.head }}</h2><div class="lead"><p>{{ example.text }}</p><p class="hint">{{ example.real }}</p></div></div>
+    @defer (on immediate; hydrate on viewport({rootMargin: '700px'})) { <app-demo [key]="example.key" /> }
   </div>
 </section>
+}
 
 <section class="band">
   <div class="wrap section start">
     <h2>Where we start</h2>
     <p>{{ page.start }}</p>
   </div>
-  <app-process />
+  <app-process short />
 </section>
 
 <section class="band band--tint">

@@ -1,62 +1,41 @@
-<section [appStage]="relay[step()].form" stageName="Home" [stageZoom]="0.82" class="opening">
-  <div class="wrap two">
-    <div class="hello">
-      <h1>{{ hero.title }}</h1>
-      <p class="lead">{{ hero.lead }}</p>
-      <p class="actions"><a class="btn" routerLink="/plan-a-project">Plan a project</a><button type="button" class="btn btn--quiet" (click)="go('problems')">Find an answer</button></p>
-    </div>
-    <app-relay [(at)]="step" />
+<!-- 1. Arrive: am I in the right place? -->
+<section appStage="store" stageName="Home" class="head">
+  <div class="words">
+    <h1>{{ hero.title }}</h1>
+    <p class="lead">{{ hero.lead }}</p>
+    <p class="actions"><button type="button" class="btn" (click)="go('goals')">Find your starting point</button><a class="btn btn--quiet" routerLink="/plan-a-project">Plan a project</a></p>
   </div>
 </section>
 
 <!-- Drawn on the server. The browser wakes each part up shortly before it comes into view, so the page is quick on phones. -->
-<section class="band later" id="problems">
-  <div class="wrap section">
-    <div class="intro"><h2>What is slowing you down?</h2><p class="lead">Pick the one that sounds like your business. You get our honest first answer, before you talk to anyone.</p></div>
-    @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-problem-finder (example)="show($event)" /> }
-  </div>
-</section>
+<!-- 2. Choose a goal, and 3. see the answer to it. It touches the first screen of a phone, so it waits for the first movement. -->
+@defer (on immediate; hydrate on viewport({rootMargin: '-24px'})) { <app-journey class="later" [choice]="goal()" /> }
 
-<section class="band band--tint later" id="examples">
-  <div class="wrap section">
-    <div class="intro"><h2>Do not take our word for it. Try it.</h2><p class="lead">Five small examples of what we build. They all work, and they run in this page only.</p></div>
-    @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-examples [(chosen)]="demo" /> }
-  </div>
-</section>
+<!-- 4. Trust: how we work, our own product, and real work once it is published -->
+@defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <div class="band band--tint square later"><app-process short /></div> }
 
-@defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-service-index class="later" /> }
-
-<section class="band later">
-  <div class="wrap section">
-    <div class="intro"><h2>{{ site.product }}: the system behind the business</h2><p class="lead">Our own ERP. Six modules that share the same items, locations and people. Follow one day.</p></div>
-    @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-biz-day (example)="show($event)" /> }
-  </div>
-</section>
-
-@defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-trades class="later" /> }
-
-<!-- Text only: never woken up. -->
-@defer (on immediate; hydrate never) {
-<div class="band later"><app-process /></div>
-
-<section class="band band--deep later">
-  <div class="wrap section">
-    <h2>Judge us by what you can check</h2>
-    <ul class="scores">@for (score of trust.scores; track score[1]) { <li><b>{{ score[0] }}</b><h3>{{ score[1] }}</h3><p>{{ score[2] }}</p></li> }</ul>
-    <p class="hint">{{ trust.note }}</p>
-    <div class="split facts">
-      <ul class="ledger">@for (item of trust.promises; track item[0]) { <li><h3>{{ item[0] }}</h3><p>{{ item[1] }}</p></li> }</ul>
-      <div>
-        <h3>What we build with</h3>
-        <dl>@for (item of trust.tech; track item[0]) { <div><dt>{{ item[0] }}</dt><dd>{{ item[1] }}</dd></div> }</dl>
-      </div>
+<section class="band band--deep square later">
+  <div class="wrap section split product">
+    <div>
+      <h2>We run a product of our own</h2>
+      <p class="lead">{{ site.product }} is our business management platform: point of sale, inventory, sales, production, payroll and e-commerce in one system. We plan, design and develop it ourselves.</p>
+      <p class="actions"><a class="btn" routerLink="/biz360">Explore {{ site.product }}</a><a class="btn btn--quiet" routerLink="/solutions">See it by industry</a></p>
     </div>
+    <app-paper [content]="receipt" />
   </div>
 </section>
+
+@if (work().length) {
+  <section class="band square later">
+    <div class="wrap section">
+      <div class="title"><h2>{{ cases.heading }}</h2><a routerLink="/case-studies">{{ cases.back }}</a></div>
+      <app-article-list [articles]="work()" base="/case-studies" />
+    </div>
+  </section>
 }
 
 @if (featured().length) {
-  <section class="band later">
+  <section class="band band--tint square later">
     <div class="wrap section">
       <div class="title"><h2>What clients say</h2><a routerLink="/reviews">Read all reviews</a></div>
       <app-review-list [reviews]="featured()" />
@@ -64,31 +43,5 @@
   </section>
 }
 
-<section class="band band--tint later">
-  <div class="wrap section">
-    <div class="intro"><h2>What it costs depends on six things</h2><p class="lead">Switch on what you need and see which way the size moves. We give you a written price after the first talk.</p></div>
-    @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-cost /> }
-  </div>
-</section>
-
-<section class="band later">
-  <div class="wrap section split">
-    <div><h2>Questions people ask first</h2><p class="lead">Something else? Put it in the brief below.</p></div>
-    @defer (on immediate; hydrate never) { <app-faq [items]="faq" /> }
-  </div>
-</section>
-
-@for (section of sections; track section.slug) {
-  @if (section.latest().length) {
-    @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) {
-    <section class="band band--tint later">
-      <div class="wrap section">
-        <div class="title"><h2>{{ section.name }}</h2><a [routerLink]="'/' + section.slug">{{ section.back }}</a></div>
-        <app-article-list [articles]="section.latest()" [base]="'/' + section.slug" />
-      </div>
-    </section>
-    }
-  }
-}
-
+<!-- 5. Start -->
 @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-planner class="later" /> }

@@ -69,7 +69,12 @@ The font is Mona Sans (`public/fonts`), whose letters can also widen: names stre
 Colours, type, spacing and shared pieces (`.head`, `.words`, `.band`, `.ledger`, `.split`, `.sheet`, `.btn`) are in `src/styles.scss`.
 The home page tells one day from dawn to dusk, so it ignores the light and dark switch. Other pages follow it.
 
-- `pages/home/`: one file for each part of the home page. `relay` is the order that travels through four products.
+- `pages/home/`: five steps, each for the question a visitor has at that moment: arrive (hero), choose a goal, see the answer
+  (both in `journey.ts`), trust, start (the planner). The goal is in the address, `/?goal=idea`, so a campaign can link to it.
+  Goals and problems are `GOALS` and `PROBLEMS` in `content/home.ts`. **Keep new content off this page**: put it on the page where
+  a visitor would look for it. The five examples and the industries are in `pages/listing/`, the Biz360 day in `pages/product/`,
+  the cost guide in `pages/plan/`, the scores in `pages/about/`.
+- `shared/planner`: one question and four fields. The rest is under "Add more details", open only on `/plan-a-project`.
 - `shared/demos/`: the five working examples. They run in the browser only, call no API and use invented figures.
   `shared/ui-frame.*` is the window they are drawn in.
 - `core/plan-store.ts` and `shared/planner.*`: the project brief. It stays while the visitor moves between pages, and is
@@ -85,6 +90,11 @@ The home page tells one day from dawn to dusk, so it ignores the light and dark 
 - `catalog.ts` lists every module, solution and service. Routes, menus, footer, `sitemap.xml` and the 200 / 404 status
   all come from it. To add one, add it there, then write its text in `modules.ts`, `solutions.ts` or `services.ts`
   (the build fails until you do).
+- `company.ts` holds the About page and the steps on the Contact page. Add company facts only once they are confirmed.
+- A service belongs to one of the four areas in `AREAS` in `catalog.ts`. The menu shows Capabilities (`/services`), Products
+  (`/biz360`), Industries (`/solutions`), Our work (`/case-studies`), About and Contact.
+- `ENQUIRIES` in `home.ts` are the choices on the Contact page and at the end of pages. `/contact?need=brand` opens the brief
+  with that service chosen. `<app-contact-band about="work" />` asks this question, without `about` it asks for a Biz360 demo.
 - `home.ts` holds the home page, the examples, the project stages and the planner's answers. `services.ts` holds the service pages.
 - To take a service off the site, name it in `NOT_OFFERED` in `catalog.ts`. Its page, menu entries and links go with it.
   An old address that should lead somewhere else goes in `MOVED`.
@@ -94,5 +104,6 @@ The home page tells one day from dawn to dusk, so it ignores the light and dark 
 - A page that must stay out of search results goes in `UNLISTED_PATHS`, and calls `SeoService.apply()` without `path`.
 - Describe a Biz360 feature only when it works in Biz360. `catalog.ts` lists what was left out as unfinished.
 
-Company, product, phone and email are in `src/app/core/config/site.config.ts`. Phone and email
-appear in the last section and the footer once they are set. Colours, type and spacing are tokens in `src/styles.scss`.
+Company, product and contact details are in `src/app/core/config/site.config.ts`. **Phone, email, WhatsApp, address and opening
+hours are still empty.** The Contact page shows an empty one as "To be added", without a link. Phone and email appear in the last
+section and the footer once they are set. Colours, type and spacing are tokens in `src/styles.scss`.

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input, signal } from '@angular/core';
-import { SERVICES, SOLUTIONS } from '../../content/catalog';
+import { SERVICES, SERVICE_AREAS, SOLUTIONS } from '../../content/catalog';
+import { DemoKey } from '../../content/home';
 import { SITE } from '../../core/config/site.config';
 import { SERVICE_FORM, SOLUTION_FORM } from '../../core/scene/looks';
 import { StageDirective } from '../../core/scene/stage';
@@ -8,6 +9,8 @@ import { Breadcrumbs } from '../../shared/breadcrumbs';
 import { ContactBand } from '../../shared/contact-band';
 import { IndexLinks } from '../../shared/index-links';
 import { Process } from '../../shared/process';
+import { Examples } from './examples';
+import { Trades } from './trades';
 
 const SECTIONS = {
   solutions: {
@@ -18,10 +21,10 @@ const SECTIONS = {
     items: SOLUTIONS,
   },
   services: {
-    name: 'Services',
-    title: 'Everything digital, from one team',
-    lead: 'We design it, build it and look after it. Pick one service, or the few that belong together.',
-    description: `Software development services by ${SITE.company}: websites, apps, business systems, automation, AI, cloud hosting and support.`,
+    name: 'Capabilities',
+    title: 'Software, marketing and technology in one place',
+    lead: 'Four areas of work. Choose one service, or combine the ones that belong together.',
+    description: `What ${SITE.company} does: software and SaaS, digital marketing and branding, websites and mobile apps, automation and technology consulting.`,
     items: SERVICES,
   },
 } as const;
@@ -29,7 +32,7 @@ const SECTIONS = {
 /** Index page of the solutions and of the services. */
 @Component({
   selector: 'app-listing',
-  imports: [Breadcrumbs, ContactBand, IndexLinks, Process, StageDirective],
+  imports: [Breadcrumbs, ContactBand, Examples, IndexLinks, Process, StageDirective, Trades],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @let page = content();
@@ -38,11 +41,21 @@ const SECTIONS = {
         <app-breadcrumbs [trail]="crumbs()" />
         <h1>{{ page.title }}</h1>
         <p class="lead">{{ page.lead }}</p>
-        <app-index-links [items]="page.items" [base]="'/' + section()" (point)="chosen.set($event)" />
+        <app-index-links [items]="page.items" [base]="'/' + section()" [areas]="section() === 'services' ? areas : {}" (point)="chosen.set($event)" />
       </div>
     </section>
-    @if (section() === 'services') { <div class="band"><app-process /></div> }
-    <app-contact-band />
+    @if (section() === 'services') {
+      <section class="band">
+        <div class="wrap section">
+          <div class="intro"><h2>Try a few things we can build</h2><p class="lead">Five small examples. They all work, and they run in this page only.</p></div>
+          @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-examples [(chosen)]="demo" /> }
+        </div>
+      </section>
+      <div class="band band--tint"><app-process short /></div>
+    } @else {
+      @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-trades /> }
+    }
+    <app-contact-band [about]="section() === 'services' ? 'work' : 'demo'" />
   `,
 })
 export class Listing implements OnInit {
@@ -54,6 +67,8 @@ export class Listing implements OnInit {
     { name: 'Home', path: '/' },
     { name: this.content().name, path: `/${this.section()}` },
   ]);
+  protected readonly areas = Object.fromEntries(SERVICE_AREAS.map((area) => [SERVICES.findIndex((service) => service === area.items[0]), area]));
+  protected readonly demo = signal<DemoKey>('booking');
   protected readonly chosen = signal(0);
   protected readonly form = computed(() =>
     this.section() === 'solutions' ? SOLUTION_FORM[SOLUTIONS[this.chosen()].slug] : SERVICE_FORM[SERVICES[this.chosen()].slug],

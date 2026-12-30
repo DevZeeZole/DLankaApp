@@ -1,26 +1,21 @@
 /* The same in the light and the dark theme: its scenes have a time of day of their own. */
-:host { display: block; color-scheme: light; }
+:host { display: block; color-scheme: light; --space-section: clamp(3.25rem, 2.2rem + 3.4vw, 6rem); }
 
-.opening { display: grid; align-items: center; min-height: 100svh; padding-block: var(--top) var(--bottom); }
-.two { display: grid; gap: 2rem clamp(2rem, 5vw, 5rem); align-items: center; }
-.hello { display: grid; gap: 1.5rem; }
-/* Also measured against the height, so that the example is on the first screen of a laptop. */
+/* Also measured against the height: the title, the text and the buttons are on the first screen of a laptop. */
 h1 { font-size: clamp(2.1rem, min(4.3vw, 7.6svh), 5rem); }
-app-relay { justify-self: center; }
 
-.scores { display: grid; gap: 1.5rem; margin: 2.5rem 0 1rem; list-style: none; }
-.scores b { display: block; font-size: clamp(4rem, 9vw, 9rem); font-weight: 560; font-stretch: 112%; line-height: 0.95; letter-spacing: -0.05em; }
-.scores p, dt { color: var(--ink-soft); }
-.facts { margin-top: var(--space-4); }
-dl div { padding: 0.8rem 0; border-top: 1px solid var(--line); }
-dt { font-size: var(--text-sm); }
-dd { font-weight: 560; }
+/* These follow another reading area, so no corner is left open to the scene. */
+.square { border-radius: 0; }
+/* About as tall as it will be, so the page does not jump when the browser lays it out. */
+app-journey { contain-intrinsic-height: auto 330svh; }
+.product { align-items: center; }
+.product app-paper { justify-self: center; }
 
 .title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 2rem; margin-bottom: var(--space-4); }
 .title a { font-weight: 620; }
 
-@media (min-width: 47.5rem) { .scores { grid-template-columns: repeat(3, 1fr); } }
-@media (min-width: 56.26rem) { .two { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); } }
-@media (max-width: 56.25rem) { .opening { align-items: start; } .hello .actions { flex-wrap: nowrap; } .hello .btn { flex: 1; max-width: 14rem; padding-inline: 0.6rem; text-align: center; } }
-/* On a short phone the blades would reach the text. */
-@media (max-width: 56.25rem) and (max-height: 47.5rem) { :host-context(.scene-on) .opening { background: linear-gradient(var(--sky-top) 75svh, transparent 100svh); } }
+/* Beside the blades on a small laptop, above them on a phone. */
+@media (min-width: 56.26rem) and (max-width: 70rem) { .words .lead { max-width: 29ch; } }
+@media (max-width: 56.25rem) { .head { min-height: 100svh; } .words { gap: 1rem; } .words .btn--quiet { background: var(--sky-top); } .words .actions { flex-wrap: nowrap; width: 100%; } .words .btn { flex: 1 1 auto; max-width: 15rem; padding-inline: 0.6rem; text-align: center; white-space: nowrap; } }
+/* On a short phone the blades would reach the buttons. */
+@media (max-width: 56.25rem) and (max-height: 47.5rem) { h1 { font-size: 1.75rem; } .words { gap: 0.8rem; } .words .lead { font-size: 1rem; line-height: 1.35; } }

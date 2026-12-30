@@ -3,7 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, Validators } from '@angular/forms';
 import { map } from 'rxjs';
 import { SERVICES, ServiceSlug } from '../content/catalog';
-import { PROBLEMS } from '../content/home';
+import { GOALS, GoalSlug, PROBLEMS } from '../content/home';
 
 export const UNSURE = 'unsure';
 
@@ -12,6 +12,7 @@ export const UNSURE = 'unsure';
 export class PlanStore {
   private readonly fb = inject(NonNullableFormBuilder);
   readonly form = this.fb.group({
+    goal: [''],
     problem: [''],
     services: this.fb.control<string[]>([]),
     now: [''],
@@ -37,6 +38,7 @@ export class PlanStore {
     const plan = this.value(), problem = PROBLEMS.find((item) => item.id === plan.problem);
     const services = plan.services.map((slug) => SERVICES.find((item) => item.slug === slug)?.name ?? 'Not sure yet');
     return [
+      ['Goal', GOALS.find((item) => item.slug === plan.goal)?.name ?? ''],
       ['What we need', services.join(', ')],
       ['Today we use', plan.now],
       ['What matters most', plan.want.join(', ')],
@@ -50,10 +52,19 @@ export class PlanStore {
   /** Part of the brief that is filled in, 0 to 1. */
   readonly filled = computed(() => {
     const plan = this.value();
-    const parts = [plan.services.length, plan.now, plan.want.length, plan.when, plan.contactName.trim(), plan.company.trim(), plan.email.trim(), plan.businessType];
+    const parts = [plan.goal, plan.services.length, plan.now, plan.want.length, plan.when, plan.contactName.trim(), plan.company.trim(), plan.email.trim(), plan.businessType];
     return parts.filter(Boolean).length / parts.length;
   });
 
+  /** Another goal: a problem that belongs to the old one leaves the brief, with its services. */
+  setGoal(goal: GoalSlug | ''): void {
+    const { problem, services } = this.form.controls;
+    const old = PROBLEMS.find((item) => item.id === problem.value);
+    this.form.controls.goal.setValue(goal);
+    if (!old || old.goal === goal) return;
+    problem.setValue('');
+    services.setValue(services.value.filter((slug) => !old.services.some((other) => other === slug)));
+  }
   choose(field: 'now' | 'when', answer: string): void {
     const control = this.form.controls[field];
     control.setValue(control.value === answer ? '' : answer);
@@ -64,7 +75,9 @@ export class PlanStore {
     control.setValue(had ? control.value.filter((other) => other !== answer) : [...control.value, answer]);
   }
   addProblem(id: string): void {
-    const services = PROBLEMS.find((item) => item.id === id)!.services.filter((slug) => SERVICES.some((item) => item.slug === slug));
+    const problem = PROBLEMS.find((item) => item.id === id)!;
+    const services = problem.services.filter((slug) => SERVICES.some((item) => item.slug === slug));
+    this.setGoal(problem.goal);
     this.form.controls.problem.setValue(id);
     this.add(services);
   }

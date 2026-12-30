@@ -3,7 +3,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { BUSINESS_TYPES } from '../content/business-types';
 import { SERVICES } from '../content/catalog';
-import { PLANNER } from '../content/home';
+import { GOALS, PLANNER } from '../content/home';
 import { PublicApi } from '../core/api/public-api';
 import { PlanStore, UNSURE } from '../core/plan-store';
 import { Scene } from '../core/scene/scene';
@@ -27,6 +27,7 @@ export class Planner {
   protected readonly form = this.store.form;
   protected readonly plan = this.store.value;
   protected readonly services = [...SERVICES.map(({ slug, name }) => ({ slug: slug as string, name: name as string })), { slug: UNSURE, name: 'Not sure yet' }];
+  protected readonly goals = GOALS;
   protected readonly answers = PLANNER;
   protected readonly businessTypes = BUSINESS_TYPES;
   protected readonly tried = signal(false);

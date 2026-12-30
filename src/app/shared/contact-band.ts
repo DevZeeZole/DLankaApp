@@ -1,30 +1,50 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { BUSINESS_TYPES } from '../content/business-types';
+import { ENQUIRIES, enquiryLink } from '../content/home';
 import { CONTACT } from '../core/config/site.config';
 import { Scene } from '../core/scene/scene';
 import { StageDirective } from '../core/scene/stage';
 
-/** The end of every page: the first question of the demo form. The answer is already filled in when the form opens. */
+const TEXT = {
+  demo: {
+    title: 'Tell us how your business runs',
+    lead: 'We will show you what fits, and say so if something does not.',
+    ask: 'What kind of business is it?',
+    answers: BUSINESS_TYPES.map((type) => ({ name: type as string, link: '/book-a-demo', query: { type } as Record<string, string>, fragment: undefined })),
+    link: '/book-a-demo',
+    button: 'Book a demo',
+  },
+  work: {
+    title: 'Tell us what you need',
+    lead: 'Software, marketing, a brand, a website or advice. Start with the closest one.',
+    ask: 'What would you like to work on?',
+    answers: ENQUIRIES.map((enquiry) => ({ name: enquiry.name, fragment: undefined, query: undefined, ...enquiryLink(enquiry) })),
+    link: '/plan-a-project',
+    button: 'Plan a project',
+  },
+};
+
+/** The end of a page: the first question of the demo form, or of the contact page. The answer is already filled in when that page opens. */
 @Component({
   selector: 'app-contact-band',
   imports: [RouterLink, StageDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="later" appStage="fan" stageName="Demo">
+    <section class="later" appStage="fan" [stageName]="about() === 'demo' ? 'Demo' : 'Contact'">
       <div class="pin">
-        <h2>Tell us how your business runs</h2>
-        <p class="lead">We will show you what fits, and say so if something does not.</p>
+        <h2>{{ text().title }}</h2>
+        <p class="lead">{{ text().lead }}</p>
         <div>
-          <p id="kind">What kind of business is it?</p>
+          <p id="kind">{{ text().ask }}</p>
           <ul aria-labelledby="kind" (pointerleave)="fill(-1)">
-            @for (type of types; track type) {
-              <li><a routerLink="/book-a-demo" [queryParams]="{ type }" (pointerenter)="fill($index)" (focus)="fill($index)" (blur)="fill(-1)">{{ type }}</a></li>
+            @for (answer of text().answers; track answer.name) {
+              <li><a [routerLink]="answer.link" [queryParams]="answer.query" [fragment]="answer.fragment" (pointerenter)="fill($index)" (focus)="fill($index)" (blur)="fill(-1)">{{ answer.name }}</a></li>
             }
           </ul>
         </div>
         <p class="actions">
-          <a class="btn" routerLink="/book-a-demo">Book a demo</a>
+          <a class="btn" [routerLink]="text().link">{{ text().button }}</a>
           @if (contact.phone) { <a class="btn btn--quiet" [href]="'tel:' + contact.phone.replaceAll(' ', '')">Call {{ contact.phone }}</a> }
           @if (contact.email) { <a class="btn btn--quiet" [href]="'mailto:' + contact.email">Email {{ contact.email }}</a> }
         </p>
@@ -46,10 +66,12 @@ import { StageDirective } from '../core/scene/stage';
 export class ContactBand {
   private readonly scene = inject(Scene);
   protected readonly contact = CONTACT;
-  protected readonly types = BUSINESS_TYPES;
+  /** "demo" on the pages about Biz360, "work" on the others. */
+  readonly about = input<keyof typeof TEXT>('demo');
+  protected readonly text = computed(() => TEXT[this.about()]);
 
   /** The fan of light opens towards the answer. */
   protected fill(index: number): void {
-    this.scene.setFilled((index + 1) / BUSINESS_TYPES.length);
+    this.scene.setFilled((index + 1) / this.text().answers.length);
   }
 }
