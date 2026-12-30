@@ -44,7 +44,7 @@ import { Paper } from '../../shared/paper';
     article { grid-area: 1 / 1; display: grid; gap: 2rem; align-items: center; visibility: hidden; }
     .shown { visibility: visible; }
     .text { display: grid; gap: 1rem; align-content: center; }
-    @media (min-width: 47.5rem) { .hours { grid-template-columns: repeat(6, minmax(0, 1fr)); } article { grid-template-columns: minmax(0, 1.4fr) minmax(0, 25rem); min-height: 21rem; } }
+    @media (min-width: 47.5rem) { .hours { grid-template-columns: repeat(7, minmax(0, 1fr)); } article { grid-template-columns: minmax(0, 1.4fr) minmax(0, 25rem); min-height: 21rem; } }
     @media (max-width: 47.49rem) { article { align-content: start; } }
     @media (prefers-reduced-motion: no-preference) { .shown app-paper { animation: print 0.7s var(--ease); } }
     @keyframes print { from { transform: translateY(-2.5rem); } }

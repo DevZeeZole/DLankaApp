@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, model } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { GoalSlug, PROBLEMS } from '../../content/home';
 import { PlanStore, showPlanner } from '../../core/plan-store';
 
@@ -62,9 +62,10 @@ export class ProblemFinder {
   protected readonly problems = PROBLEMS;
   protected readonly mine = computed(() => PROBLEMS.filter((problem) => problem.goal === this.goal()));
   private readonly store = inject(PlanStore);
+  private readonly router = inject(Router);
 
   protected plan(id: string): void {
     this.store.addProblem(id);
-    showPlanner();
+    if (!showPlanner()) void this.router.navigate(['/plan-a-project']);
   }
 }

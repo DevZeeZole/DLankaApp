@@ -1,4 +1,4 @@
-import { BLADES, FIELDS, FORMATIONS, SceneState, blade, spot } from './formations';
+import { BLADES, FIELDS, FORMATIONS, PART, SceneState, blade, firstOf, partOf, spot } from './formations';
 import { LOOKS } from './looks';
 
 const VERTEX = `#version 300 es
@@ -95,18 +95,18 @@ export class Blades {
     if (!on && this.frame) { cancelAnimationFrame(this.frame); this.frame = 0; }
   }
 
-  /** Lifts the sixty blades of a module for a moment. */
+  /** Lifts the blades of a module for a moment. */
   nudge(module: number, power: number): void {
-    for (let k = 0; k < 60; k++) this.push[module * 60 + k] = Math.max(this.push[module * 60 + k], power * Math.sin((k / 60) * Math.PI));
+    for (let i = firstOf(module); i < firstOf(module + 1); i++) this.push[i] = Math.max(this.push[i], power * Math.sin((i / PART - module) * Math.PI));
     if (this.calm) this.draw(0);
   }
 
   /** Position on the screen of a point above a module of the ring. */
   overRing(module: number): [number, number] {
-    const a = ((module * 60 + 30) / BLADES) * Math.PI * 2 + this.time * 0.03;
+    const a = (((module + 0.5) * PART) / BLADES) * Math.PI * 2 + this.time * 0.03;
     return this.project([Math.cos(a) * 3.5, 1.55, Math.sin(a) * 3.5]);
   }
-  /** Position on the screen of one of the six modules. */
+  /** Position on the screen of one of the seven modules. */
   overSpot(module: number, above = false): [number, number] {
     const [x, , z] = spot(module);
     return this.project([x, above ? 2.25 : 0.9, z]);
@@ -149,14 +149,14 @@ export class Blades {
   /** Moves every blade towards its place. Each has its own speed, so a change of shape flows. */
   private settle(dt: number): void {
     const { state, now, light, push, calm } = this, shape = FORMATIONS[state.form], onRing = state.form === 'ring';
-    const head = this.sale === null ? -99 : 30 + this.sale * 60;
+    const head = this.sale === null ? -99 : (this.sale + 0.5) * PART;
     for (let i = 0; i < BLADES; i++) {
       shape.place(i, this.time, state);
       push[i] *= Math.exp(-dt * 1.6);
-      const module = (i / 60) | 0;
+      const module = partOf(i);
       let live = blade[8];
       if (onRing) {
-        if (module < 4 && head > 0 && head < 235) {
+        if (module < 4 && head > 0 && head < 4 * PART - 5) {
           const d = i - head, hit = Math.exp((-d * d) / 90);
           live = Math.max(live, hit);
           if (hit > 0.3) push[i] = Math.max(push[i], hit * 0.8);

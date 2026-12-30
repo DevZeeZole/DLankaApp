@@ -1,47 +1,46 @@
-<!-- 1. Arrive: am I in the right place? -->
-<section appStage="store" stageName="Home" class="head">
-  <div class="words">
-    <h1>{{ hero.title }}</h1>
-    <p class="lead">{{ hero.lead }}</p>
-    <p class="actions"><button type="button" class="btn" (click)="go('goals')">Find your starting point</button><a class="btn btn--quiet" routerLink="/plan-a-project">Plan a project</a></p>
-  </div>
-</section>
+<div class="picture" aria-hidden="true"><canvas #canvas></canvas></div>
+<svg #line class="thread" aria-hidden="true">
+  <defs><linearGradient id="thread" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a9c5ff" /><stop offset=".45" stop-color="#cfe0ff" /><stop offset=".56" stop-color="#5a86f5" /><stop offset="1" stop-color="#2459eb" /></linearGradient></defs>
+  <path stroke="#7f9fe8" stroke-opacity=".28" stroke-width="2" /><path stroke="url(#thread)" stroke-width="3.5" /><circle r="7" fill="#fff" stroke="#2459eb" stroke-width="3.5" />
+</svg>
+
+<app-story class="night" (shown)="fade($event)" />
+<div #dawn class="dawn"></div>
 
 <!-- Drawn on the server. The browser wakes each part up shortly before it comes into view, so the page is quick on phones. -->
-<!-- 2. Choose a goal, and 3. see the answer to it. It touches the first screen of a phone, so it waits for the first movement. -->
-@defer (on immediate; hydrate on viewport({rootMargin: '-24px'})) { <app-journey class="later" [choice]="goal()" /> }
+<div class="light">
+  @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-needs /> }
 
-<!-- 4. Trust: how we work, our own product, and real work once it is published -->
-@defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <div class="band band--tint square later"><app-process short /></div> }
+  <section class="part wrap steps">
+    <h2>Five stages. You decide at the end of each one.</h2>
+    <div class="slot" data-form="rise"></div>
+    <ol>
+      @for (stage of stages; track stage.name) {
+        <li><h3>{{ stage.name }}</h3><p>{{ stage.we }}</p><dl><dt>You receive</dt><dd>{{ stage.get }}</dd><dt>You decide</dt><dd>{{ stage.decide }}</dd></dl></li>
+      }
+    </ol>
+  </section>
 
-<section class="band band--deep square later">
-  <div class="wrap section split product">
-    <div>
-      <h2>We run a product of our own</h2>
-      <p class="lead">{{ site.product }} is our business management platform: point of sale, inventory, sales, production, payroll and e-commerce in one system. We plan, design and develop it ourselves.</p>
-      <p class="actions"><a class="btn" routerLink="/biz360">Explore {{ site.product }}</a><a class="btn btn--quiet" routerLink="/solutions">See it by industry</a></p>
-    </div>
-    <app-paper [content]="receipt" />
-  </div>
-</section>
+  @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-product-day /> }
 
-@if (work().length) {
-  <section class="band square later">
-    <div class="wrap section">
-      <div class="title"><h2>{{ cases.heading }}</h2><a routerLink="/case-studies">{{ cases.back }}</a></div>
+  @if (work().length) {
+    <section class="part wrap">
+      <div class="top"><h2>{{ cases.heading }}</h2><a routerLink="/case-studies">{{ cases.back }}</a></div>
       <app-article-list [articles]="work()" base="/case-studies" />
-    </div>
-  </section>
-}
-
-@if (featured().length) {
-  <section class="band band--tint square later">
-    <div class="wrap section">
-      <div class="title"><h2>What clients say</h2><a routerLink="/reviews">Read all reviews</a></div>
+    </section>
+  }
+  @if (featured().length) {
+    <section class="part wrap">
+      <div class="top"><h2>What clients say</h2><a routerLink="/reviews">Read all reviews</a></div>
       <app-review-list [reviews]="featured()" />
-    </div>
-  </section>
-}
+    </section>
+  }
 
-<!-- 5. Start -->
-@defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-planner class="later" /> }
+  <section class="part wrap">
+    <h2>What you can count on</h2>
+    <div class="count">@for (item of countOn; track item[0]) { <div><h3>{{ item[0] }}</h3><p>{{ item[1] }}</p></div> }</div>
+    <div class="ask-us"><h2>Straight answers</h2><app-faq [items]="faq" /></div>
+  </section>
+
+  @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-start /> }
+</div>

@@ -33,6 +33,9 @@ export class PlanStore {
   /** The visitor has chosen services. Until then a service page may suggest its own. */
   private chosen = false;
 
+  /** What the examples call the visitor's business. */
+  readonly businessName = computed(() => this.value().company.trim() || 'Your business');
+
   /** The brief without the contact details. An empty answer is shown as open, except for the last three, which only appear when they are there. */
   readonly lines = computed((): (readonly [string, string])[] => {
     const plan = this.value(), problem = PROBLEMS.find((item) => item.id === plan.problem);
@@ -74,6 +77,11 @@ export class PlanStore {
     if (field === 'services') this.chosen = true;
     control.setValue(had ? control.value.filter((other) => other !== answer) : [...control.value, answer]);
   }
+  /** A new list instead of the old one. */
+  setServices(services: readonly string[]): void {
+    this.chosen = true;
+    this.form.controls.services.setValue([...services]);
+  }
   addProblem(id: string): void {
     const problem = PROBLEMS.find((item) => item.id === id)!;
     const services = problem.services.filter((slug) => SERVICES.some((item) => item.slug === slug));
@@ -96,9 +104,10 @@ export class PlanStore {
   }
 }
 
-/** Brings the planner of this page to the screen and puts the keyboard there. */
-export function showPlanner(): void {
+/** Brings the planner of this page to the screen and puts the keyboard there. False on a page without one. */
+export function showPlanner(): boolean {
   const planner = document.getElementById('planner');
   planner?.scrollIntoView();
   planner?.focus({ preventScroll: true });
+  return !!planner;
 }

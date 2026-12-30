@@ -128,6 +128,26 @@ export const MODULE_CONTENT: Record<ModuleSlug, ModuleContent> = {
     ],
     connects: [],
   },
+  accounts: {
+    title: 'Every cheque, followed to the bank',
+    description: 'Biz360 accounts: a cheque register for the payments you receive, with deposits, bounced and returned cheques, release dates and full history.',
+    lead: 'A cheque is not money until the bank says so. Biz360 shows which ones you hold, which are at the bank and which came back.',
+    paper: {
+      label: 'Example cheque',
+      rows: [['Received from', 'Hill Street Stores'], ['Release date', '15 Jan 2027'], ['Status', 'In hand']],
+      total: ['Amount LKR', '60,000.00'],
+      note: 'Payment for an invoice of 40 mugs and 24 packs of tea',
+    },
+    features: [
+      { title: 'One cheque register', text: 'See every cheque with its bank, branch, date and amount. Filter by month, date or status.' },
+      { title: 'Deposits', text: 'Record the bank, account and date when cheques are deposited, and mark them when the money arrives.' },
+      { title: 'Bounced cheques', text: 'Keep the reason with the cheque. Users with permission can reverse the payment it was given for.' },
+      { title: 'Release dates', text: 'Agreed to wait another week? Move the date. The old one stays on record, with the reason.' },
+      { title: 'Cheques passed on', text: 'Hand a cheque to a supplier, a customer or someone else, and see who holds it and what came back.' },
+      { title: 'A history for each cheque', text: 'Every change of status shows the date, the person and their remarks.' },
+    ],
+    connects: [{ slug: 'sales', text: 'Cheques taken as customer payments appear in the register.' }],
+  },
   'e-commerce': {
     title: 'An online store that shares your stock',
     description: 'Biz360 e-commerce: an online store linked to your branch stock and tills, with offers, delivery or pickup, and customer reviews.',

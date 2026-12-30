@@ -21,6 +21,8 @@ export class Scene {
   private readonly stages = new Set<Stage>();
   private blades?: Blades;
   private queued = 0;
+  /** Loads the picture. Kept until the first section that needs it comes near. */
+  private start?: () => void;
   private sales = 0;
 
   readonly state: SceneState = { form: 'ring', module: 1, partners: [], hover: -1, progress: 0, filled: 0, px: 0, py: 0, layout: 'side', zoom: 1 };
@@ -59,7 +61,12 @@ export class Scene {
   }
 
   /** Starts drawing. The code for it is loaded after the page is ready. Without WebGL the sections keep their own sky. */
-  async draw(canvas: HTMLCanvasElement, view: HTMLElement, onFrame: (blades: Blades) => void): Promise<void> {
+  draw(canvas: HTMLCanvasElement, view: HTMLElement, onFrame: (blades: Blades) => void): void {
+    this.start = () => void this.load(canvas, view, onFrame);
+    this.update();
+  }
+
+  private async load(canvas: HTMLCanvasElement, view: HTMLElement, onFrame: (blades: Blades) => void): Promise<void> {
     const { Blades } = await import('./blades');
     this.zone.runOutsideAngular(() => {
       this.update();
@@ -109,10 +116,11 @@ export class Scene {
   /** Finds the section that fills most of the screen. */
   private update(): void {
     const tall = innerHeight;
-    let best: Stage | null = null, most = 0, visible = false;
+    let best: Stage | null = null, most = 0, visible = false, near = false;
     for (const stage of this.stages) {
       const box = stage.element.getBoundingClientRect(), seen = Math.min(box.bottom, tall) - Math.max(box.top, 0);
       if (seen > 0) visible = true;
+      if (seen > -1.5 * tall) near = true;
       if (seen > most) { most = seen; best = stage; }
       // Text of a pinned section fades while the next one takes over, so two skies never share one text colour.
       const pinned = stage.element.firstElementChild as HTMLElement | null;
@@ -132,5 +140,6 @@ export class Scene {
     }
     if (best !== this.current()) this.current.set(best);
     this.blades?.run(visible && !document.hidden);
+    if (near) { this.start?.(); this.start = undefined; }
   }
 }

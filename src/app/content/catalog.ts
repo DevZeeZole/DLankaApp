@@ -10,13 +10,15 @@ export interface CatalogItem {
 
 // Biz360 features are listed only when the Biz360 code really does them (checked 2026-12-28).
 // Left out on purpose, still unfinished there: production progress, material requisition, QA completion,
-// bank transfer files, EPF / ETF returns, Help Desk, Live Support, Accounts, Reports.
+// bank transfer files, EPF / ETF returns, Help Desk, Live Support, Reports.
+// Accounts covers cheques and the parties they go to. Ledgers, journals, trial balance and profit and loss were not found there.
 export const MODULES = [
   { slug: 'point-of-sale', name: 'Point of sale', summary: 'Tills, shifts, returns, loyalty and day-end.' },
   { slug: 'inventory', name: 'Inventory', summary: 'Goods received, transfers, stock counts and wastage.' },
   { slug: 'sales', name: 'Sales', summary: 'Orders, invoices, payments, routes and field visits.' },
   { slug: 'production', name: 'Production', summary: 'Bills of materials, production plans and finished stock.' },
   { slug: 'payroll', name: 'Payroll', summary: 'Attendance, leave, rosters, loans and salary runs.' },
+  { slug: 'accounts', name: 'Accounts', summary: 'Cheques in hand, deposits, returns and release dates.' },
   { slug: 'e-commerce', name: 'E-commerce', summary: 'Your online store, orders, offers and customer reviews.' },
 ] as const satisfies readonly CatalogItem[];
 

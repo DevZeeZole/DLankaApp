@@ -10,8 +10,8 @@ import { IndexLinks } from '../../shared/index-links';
 import { ProblemFinder } from './problem-finder';
 
 /**
- * The heart of the home page: one question, and then only what fits the answer.
- * The goal is part of the address (/?goal=idea#answer), so it can be shared and the Back button works.
+ * On the Capabilities page: one question, and then only what fits the answer.
+ * The goal is part of the address (/services?goal=idea#answer), so it can be shared and the Back button works.
  */
 @Component({
   selector: 'app-journey',
@@ -73,7 +73,7 @@ export class Journey {
 
   private readonly store = inject(PlanStore);
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
-  protected readonly goals = GOALS.map(({ slug, name, summary }) => ({ slug, name, summary, link: '/', query: { goal: slug }, fragment: 'answer' }));
+  protected readonly goals = GOALS.map(({ slug, name, summary }) => ({ slug, name, summary, link: '/services', query: { goal: slug }, fragment: 'answer' }));
   /** The choice, or the one made earlier in this visit, or the first goal as an example. */
   private readonly index = computed(() => Math.max(0, GOALS.findIndex((goal) => goal.slug === (this.choice() || this.store.value().goal))));
   protected readonly goal = computed(() => GOALS[this.index()]);

@@ -5,11 +5,6 @@ import { PaperContent } from './modules';
 /** A short text and its explanation. */
 export type Pair = readonly [string, string];
 
-export const HERO = {
-  title: 'We create digital possibilities. Shape brands. Move businesses forward.',
-  lead: 'Digital Lanka brings technology, creative work and marketing together: software and SaaS, brands and campaigns, websites and mobile apps, automation and digital transformation.',
-} as const;
-
 export type DemoKey = 'booking' | 'invoice' | 'automation' | 'dashboard' | 'till';
 export interface DemoContent {
   key: DemoKey;
@@ -475,6 +470,17 @@ export const BIZ_DAY: readonly { time: string; module: ModuleSlug; title: string
       label: 'Example: production plan',
       rows: [['Clay mugs', '100'], ['Stoneware clay', '45 kg'], ['Clear glaze', '3 litres']],
       total: ['Orders waiting', '20'],
+    },
+  },
+  {
+    time: '5:15 pm',
+    module: 'accounts',
+    title: 'Friday’s cheques are sorted',
+    text: 'The register shows which cheques can go to the bank, and which are still waiting for their date.',
+    paper: {
+      label: 'Example: cheques in hand',
+      rows: [['Hill Street Stores', '60,000.00'], ['Lake Road Traders', '18,000.00'], ['Release date', '15 Jan 2027']],
+      total: ['To deposit LKR', '78,000.00'],
     },
   },
 ];

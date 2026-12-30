@@ -1,4 +1,4 @@
-import { ApplicationConfig, TransferState, inject, mergeApplicationConfig } from '@angular/core';
+import { ApplicationConfig, TransferState, inject, mergeApplicationConfig, provideEnvironmentInitializer } from '@angular/core';
 import { provideServerRendering, withRoutes } from '@angular/ssr';
 import { appConfig } from './app.config';
 import { serverRoutes } from './app.routes.server';
@@ -23,6 +23,8 @@ const serverConfig: ApplicationConfig = {
         return serverApiBase(process.env);
       },
     },
+    // On every page, also one that reads nothing itself: the visitor may open a form from there.
+    provideEnvironmentInitializer(() => { inject(API_BASE); }),
   ],
 };
 

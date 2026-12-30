@@ -46,7 +46,7 @@ import { Scene } from './scene';
     li b { display: block; color: #cfe6f4; font-weight: 500; }
     .hit { border-color: var(--live); }
     .hit b { color: #fff; font-weight: 700; }
-    @media (max-width: 900px) { li:not(.hit) { opacity: 0; } }
+    @media (max-width: 900px) { li:not(.hit), ul:not(.live) li { opacity: 0; } }
     @media (prefers-reduced-motion: no-preference) { path { animation: flow 0.9s linear infinite; } }
     @keyframes flow { to { stroke-dashoffset: -22; } }
   `,
@@ -68,7 +68,7 @@ export class SceneView {
     afterNextRender(() => {
       this.scene.track();
       const labels = view.querySelectorAll('li'), lines = view.querySelectorAll('path');
-      const begin = () => void this.scene.draw(this.canvas().nativeElement, view, (blades) => this.follow(blades, labels, lines));
+      const begin = () => this.scene.draw(this.canvas().nativeElement, view, (blades) => this.follow(blades, labels, lines));
       // The page comes first. Older Safari has no requestIdleCallback.
       if ('requestIdleCallback' in window) requestIdleCallback(begin, { timeout: 1500 });
       else setTimeout(begin, 300);

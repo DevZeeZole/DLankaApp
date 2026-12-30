@@ -1,13 +1,17 @@
 import { FormName } from './looks';
 
 export const BLADES = 360;
+/** Blades for each of the seven modules. Not a whole number, so parts have 51 or 52. */
+export const PART = BLADES / 7;
+export const partOf = (i: number): number => Math.floor(i / PART);
+export const firstOf = (module: number): number => Math.ceil(module * PART);
 /** Numbers kept for each blade: x y z, turn, tilt, width height depth, light. */
 export const FIELDS = 9;
 
 /** What the page tells the blades. Plain values, read on every frame. */
 export interface SceneState {
   form: FormName;
-  /** Chosen module, 0 to 5, in ring order. */
+  /** Chosen module, 0 to 6, in ring order. */
   module: number;
   /** Modules that share data with the chosen one. */
   partners: readonly number[];
@@ -62,7 +66,7 @@ const still = (x: number, y: number, z: number) => (): Vec => [x, y, z];
 function ring(i: number, t: number, from: number, size: number): void {
   const a = (i / BLADES) * TAU + from + t * 0.03;
   const wave = sin(a * 3 + t * 0.7) * 0.16 + sin(a * 7 - t * 0.5) * 0.09;
-  put(cos(a) * size, 0, sin(a) * size, -a, 0, 0.78, i % 60 < 2 ? 0 : 0.85 + wave + NOISE[i] * 0.12, 0.026);
+  put(cos(a) * size, 0, sin(a) * size, -a, 0, 0.78, i - firstOf(partOf(i)) < 2 ? 0 : 0.85 + wave + NOISE[i] * 0.12, 0.026);
 }
 
 /** The ring with one part missing; its last sixty blades build something else. */
@@ -78,19 +82,22 @@ const gapShape = (piece: (k: number, t: number) => readonly number[]): Shape => 
   eye: still(0, 4.4, 10.8), at: still(0, 0.5, 0), shift: 0.39, place: (i, t) => gap(i, t, piece),
 });
 
-/** One module of the six, built from its own sixty blades. */
+const HIDDEN = [0, 0, 0, 0, 0, 0, 0, 0];
+/** One module of the seven, built from its own blades: k from 0 to 50. */
 function small(module: number, k: number, t: number): readonly number[] {
   switch (module) {
     case 0: return [0, k * 0.034, 0, 0, 0, k % 7 === 3 ? 0.55 : 1 - (k % 4) * 0.12, 0.02, 0.5];
     case 1: return [((k % 5) - 2) * 0.34, floor(k / 20) * 0.36, floor((k % 20) / 5) * 0.34 - 0.5, 0, 0, 0.3, 0.32, 0.3];
-    case 2: return [((k % 10) - 4.5) * 0.2, floor(k / 10) * 0.29 + 0.1, 0, 0, 0, 0.17, 0.25, 0.05];
-    case 3: { const a = (k / 60) * TAU + t * 0.35; return [cos(a) * 0.75, 0.95 + sin(a) * 0.75, 0, 0, a, k % 6 < 3 ? 0.5 : 0.3, 0.06, 0.34]; }
-    case 4: return [((k % 12) - 5.5) * 0.17, 0, (floor(k / 12) - 2) * 0.24, 0, 0, 0.13, 0.25 + (k % 12) * 0.12 + NOISE[k] * 0.2, 0.18];
-    default: return [((k % 10) - 4.5) * 0.2, (5 - floor(k / 10)) * 0.24 + 0.05, (floor(k / 10) - 2.5) * 0.07, 0, 0, 0.17, 0.2, k % 10 > 7 ? 0.03 : 0.12];
+    case 2: return k > 49 ? HIDDEN : [((k % 10) - 4.5) * 0.2, floor(k / 10) * 0.29 + 0.1, 0, 0, 0, 0.17, 0.25, 0.05];
+    case 3: { const a = (k / 51) * TAU + t * 0.35; return [cos(a) * 0.75, 0.95 + sin(a) * 0.75, 0, 0, a, k % 6 < 3 ? 0.5 : 0.3, 0.06, 0.34]; }
+    case 4: return k > 49 ? HIDDEN : [((k % 10) - 4.5) * 0.2, 0, (floor(k / 10) - 2) * 0.24, 0, 0, 0.15, 0.25 + (k % 10) * 0.14 + NOISE[k] * 0.2, 0.18];
+    case 5: return k > 49 ? HIDDEN : [((k % 10) - 4.5) * 0.2, (4 - floor(k / 10)) * 0.26 + 0.05, (floor(k / 10) - 2) * 0.07, 0, 0, 0.17, 0.2, k % 10 > 7 ? 0.03 : 0.12];
+    default: { const c = k < 10 ? 0 : k < 27 ? 1 : 2, up = k - [0, 10, 27][c]; return [(c - 1) * 0.72, up * 0.062, 0, up * 0.09 + c, 0, 0.5, 0.045, 0.5]; }
   }
 }
-/** Where a module stands among the six. */
-export const spot = (module: number): Vec => [((module % 3) - 1) * 2.75, 0, module < 3 ? 1.4 : -1.7];
+/** Where a module stands: two in front, three in the middle, two behind. */
+const SPOTS: readonly Vec[] = [[-1.5, 0, 2.2], [1.5, 0, 2.2], [-2.95, 0, 0], [1.5, 0, -2.2], [2.95, 0, 0], [-1.5, 0, -2.2], [0, 0, 0]];
+export const spot = (module: number): Vec => SPOTS[module];
 
 /** Outline of a five-pointed star, u from 0 to 1. */
 function star(u: number, size: number): [number, number] {
@@ -113,11 +120,11 @@ export const FORMATIONS: Record<FormName, Shape> = {
     },
   },
 
-  // The six modules side by side.
+  // The seven modules side by side.
   eco: {
     eye: still(0, 5.1, 12.3), at: still(0, 0.7, -0.2), shift: 0.45, far: 1.4,
     place(i, t, s) {
-      const m = floor(i / 60), on = m === s.module, lift = on || s.partners.includes(m) ? 0.18 + sin(t * 1.3 + m) * 0.05 : 0, p = small(m, i % 60, t), at = spot(m);
+      const m = partOf(i), on = m === s.module, lift = on || s.partners.includes(m) ? 0.18 + sin(t * 1.3 + m) * 0.05 : 0, p = small(m, i - firstOf(m), t), at = spot(m);
       put(at[0] + p[0], p[1] + lift, at[2] + p[2], p[3], p[4], p[5], p[6], p[7], on ? 1 : 0);
     },
   },
@@ -174,6 +181,19 @@ export const FORMATIONS: Record<FormName, Shape> = {
       if (i >= 350) return put((i - 354.5) * 0.47, 3.5, 0, 0, 0, 0.43, 0.2, 0.1);
       const day = floor(i / 10), k = i % 10, today = floor(t * 0.7) % 35, on = day === today;
       put(((day % 7) - 3) * 0.68 + (k - 4.5) * 0.058, (4 - floor(day / 7)) * 0.68, on ? 0.25 : 0, 0, 0, 0.05, 0.56, 0.1, on ? 1 : 0);
+    },
+  },
+
+  // Accounts: cheques in a row, by date. The first one goes to the bank, and the others move up.
+  cheques: {
+    eye: still(-4.4, 3.5, 8.6), at: still(0.1, 1.15, -0.9), shift: 0.46, far: 2,
+    place(i, t) {
+      const k = i % 72, slot = wrap((floor(i / 72) - t * 0.16) / 5) * 5, back = min(slot, 4), away = max(0, slot - 4), first = slot < 0.75 || away > 0.75;
+      const x = back * 0.3 - 0.4, y = 0.1 + back * 0.12 + sin(away * Math.PI) * 2.4, z = 1.7 - back * 1.25, rise = away > 0 ? 1.7 - 5 * (1 - away) : z;
+      // 48 upright blades are the paper; the other 24 are two written lines and the amount.
+      if (k < 48) return put(x + (k - 23.5) * 0.078, y, rise, 0, 0, 0.066, 1.55, 0.04);
+      const n = k - 48, line = n < 9 ? 0 : n < 16 ? 1 : 2, m = n - [0, 9, 16][line];
+      put(x + (line < 2 ? m * 0.2 - 1.55 : m * 0.13 + 0.68), y + [1.05, 0.68, 0.24][line], rise + 0.09, 0, 0, line < 2 ? 0.17 : 0.12, line < 2 ? 0.09 : 0.34, 0.09, line === 2 && first ? 1 : 0);
     },
   },
 

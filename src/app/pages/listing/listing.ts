@@ -10,6 +10,7 @@ import { ContactBand } from '../../shared/contact-band';
 import { IndexLinks } from '../../shared/index-links';
 import { Process } from '../../shared/process';
 import { Examples } from './examples';
+import { Journey } from './journey';
 import { Trades } from './trades';
 
 const SECTIONS = {
@@ -32,7 +33,7 @@ const SECTIONS = {
 /** Index page of the solutions and of the services. */
 @Component({
   selector: 'app-listing',
-  imports: [Breadcrumbs, ContactBand, Examples, IndexLinks, Process, StageDirective, Trades],
+  imports: [Breadcrumbs, ContactBand, Examples, IndexLinks, Journey, Process, StageDirective, Trades],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @let page = content();
@@ -45,6 +46,7 @@ const SECTIONS = {
       </div>
     </section>
     @if (section() === 'services') {
+      @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-journey [choice]="goal()" /> }
       <section class="band">
         <div class="wrap section">
           <div class="intro"><h2>Try a few things we can build</h2><p class="lead">Five small examples. They all work, and they run in this page only.</p></div>
@@ -62,6 +64,8 @@ export class Listing implements OnInit {
   private readonly seo = inject(SeoService);
 
   readonly section = input.required<keyof typeof SECTIONS>();
+  /** From /services?goal=idea */
+  readonly goal = input<string>();
   protected readonly content = computed(() => SECTIONS[this.section()]);
   protected readonly crumbs = computed(() => [
     { name: 'Home', path: '/' },

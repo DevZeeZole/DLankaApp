@@ -1,0 +1,44 @@
+<section #hero class="hero">
+  <div class="hold wrap">
+    <div #words class="words">
+      <h1>{{ opening.title }} <span>{{ opening.then }}</span></h1>
+      <p class="lead">{{ opening.lead }}</p>
+      <form class="yours" (submit)="enter($event, me)">
+        <label for="me">Type your business name<span> and step inside</span></label>
+        <div class="ask"><input #me id="me" [formControl]="company" maxlength="24" autocomplete="organization" placeholder="Business name" /><button class="btn" type="submit">Step inside</button></div>
+      </form>
+      <ul class="facets">
+        @for (facet of facets; track facet.name) { <li><svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="facet.d" /></svg><b>{{ facet.name }}</b><span>{{ facet.text }}</span></li> }
+      </ul>
+    </div>
+    <div class="slot" data-form="hero"></div>
+    <p #deep class="deep">{{ opening.dive }}</p>
+  </div>
+</section>
+
+<section #story class="story wrap" aria-label="How a business grows">
+  <div class="chapters">
+    @for (item of chapters; track item.form; let i = $index) {
+      <article #chapter class="step">
+        <h2>{{ item.title }}</h2>
+        <p class="lead">{{ item.text }}</p>
+        <div class="here">
+          <div class="slot" [attr.data-form]="item.form"></div>
+          <div class="meter"><b>{{ waysText(item.ways) }}</b><ol>@for (way of ways; track way) { <li [class.ok]="$index < item.ways">{{ way }}</li> }</ol></div>
+          <app-piece [chapter]="i" [class.on]="active() === i" />
+        </div>
+        <dl>
+          <div><dt>The gap</dt><dd>{{ item.gap }}</dd></div>
+          <div><dt>We add</dt><dd><ul>@for (part of item.add; track part[0]) { <li><a [routerLink]="'/' + part[2]">{{ part[0] }}</a><p>{{ part[1] }}</p></li> }</ul></dd></div>
+          <div class="now"><dt>Now you can</dt><dd>{{ item.now }}</dd></div>
+        </dl>
+      </article>
+    }
+  </div>
+  @let now = chapters[active()];
+  <div class="show">
+    <div class="slot" [attr.data-form]="now.form"></div>
+    <div class="meter" aria-hidden="true"><b>{{ waysText(now.ways) }}</b><ol>@for (way of ways; track way) { <li [class.ok]="$index < now.ways">{{ way }}</li> }</ol></div>
+    <div #bench class="bench"></div>
+  </div>
+</section>

@@ -48,7 +48,7 @@ so check such changes with `npm run build` and `npm run serve:ssr`.
 
 ## Design
 
-One idea runs through the whole site: **360 glass blades**, sixty for each Biz360 module. They stand behind the page and take
+One idea runs through the whole site: **360 glass blades**, shared between the seven Biz360 modules. They stand behind the page and take
 the shape of what the page is about: a ring, a shop aisle, a production line, a route, a receipt, a city. They move
 because something happened: a sale in the till, a choice, the scroll position, a completed form field.
 

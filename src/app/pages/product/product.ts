@@ -38,7 +38,7 @@ import { Till } from './till';
     </section>
     <section class="band">
       <div class="wrap section">
-        <div class="intro"><h2>One working day with {{ site.product }}</h2><p class="lead">Six modules that share the same items, locations and people. Pick an hour and see what it leaves behind.</p></div>
+        <div class="intro"><h2>One working day with {{ site.product }}</h2><p class="lead">Seven modules that share the same items, locations and people. Pick an hour and see what it leaves behind.</p></div>
         @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-biz-day (example)="start.scrollIntoView()" /> }
       </div>
     </section>
@@ -81,7 +81,7 @@ export class Product {
   constructor() {
     this.show(0);
     const origin = inject(SITE_ORIGIN);
-    const description = `${SITE.product} ERP software by ${SITE.company}: point of sale, inventory, sales, production, payroll and e-commerce in one system.`;
+    const description = `${SITE.product} ERP software by ${SITE.company}: point of sale, inventory, sales, production, payroll, accounts and e-commerce in one system.`;
     inject(SeoService).apply({
       title: `${SITE.product} ERP software | ${SITE.company}`,
       description,

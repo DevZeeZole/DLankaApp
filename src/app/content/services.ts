@@ -18,8 +18,8 @@ export interface ServiceContent {
 export const SERVICE_CONTENT: Record<ServiceSlug, ServiceContent> = {
   'business-systems': {
     title: 'One system for the whole business',
-    description: 'ERP and business systems by Digital Lanka: Biz360 for tills, stock, sales, production, payroll and online sales, set up around your business.',
-    lead: 'Biz360 joins your tills, stock, sales, production, payroll and online store. Start with the part that hurts most and add the others when you are ready.',
+    description: 'ERP and business systems by Digital Lanka: Biz360 for tills, stock, sales, production, payroll, accounts and online sales, set up around your business.',
+    lead: 'Biz360 joins your tills, stock, sales, production, payroll, accounts and online store. Start with the part that hurts most and add the others when you are ready.',
     demo: 'till',
     problems: [
       'Each department keeps its own version of the truth',

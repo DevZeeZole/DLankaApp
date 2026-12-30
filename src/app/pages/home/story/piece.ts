@@ -1,0 +1,25 @@
+import { DecimalPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { Shelf, THINGS, WANTED } from './shelf';
+
+/** The small working example of a chapter. Everything runs in this page only. */
+@Component({
+  selector: 'app-piece',
+  imports: [DecimalPipe],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './piece.html',
+  styleUrl: './piece.scss',
+})
+export class Piece {
+  /** Chapter, from 0. */
+  readonly chapter = input.required<number>();
+
+  protected readonly shop = inject(Shelf);
+  protected readonly things = THINGS;
+  protected readonly wanted = WANTED;
+  protected readonly letter = computed(() => [...this.shop.name()][0].toUpperCase());
+  protected readonly letterings = ['Bold', 'Light', 'Tall'];
+  protected readonly lettering = signal(0);
+  protected readonly sent = signal(false);
+  protected readonly shares = [['Counter', 34], ['Second shop', 20], ['Trade orders', 19], ['Online', 16], ['Own product', 11]] as const;
+}

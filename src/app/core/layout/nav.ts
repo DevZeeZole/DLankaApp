@@ -27,7 +27,7 @@ export class Nav {
   protected readonly site = SITE;
   protected readonly groups = [
     { name: 'Capabilities', path: '/services', text: 'Software, marketing, web and technology, and what you get from each.', items: SERVICES },
-    { name: 'Products', title: SITE.product, path: '/biz360', text: 'Our business management platform and its six modules.', items: MODULES },
+    { name: 'Products', title: SITE.product, path: '/biz360', text: 'Our business management platform and its seven modules.', items: MODULES },
     { name: 'Industries', path: '/solutions', text: 'What we set up for your kind of work.', items: SOLUTIONS },
   ];
   protected readonly links = [

@@ -3,7 +3,7 @@ import { ModuleSlug, ServiceSlug, SolutionSlug } from '../../content/catalog';
 /** Every shape the 360 blades can take. The shapes themselves are in formations.ts. */
 export type FormName =
   | 'ring' | 'wave' | 'eco'
-  | 'receipt' | 'crates' | 'store' | 'gears' | 'chart' | 'calendar'
+  | 'receipt' | 'crates' | 'store' | 'gears' | 'chart' | 'calendar' | 'cheques'
   | 'aisle' | 'line' | 'route' | 'wall'
   | 'custom' | 'links' | 'phone' | 'cloud' | 'shield' | 'frames'
   | 'stars' | 'lines' | 'stairs' | 'fallen' | 'fan' | 'skyline';
@@ -21,6 +21,7 @@ export const LOOKS: Record<FormName, Look> = {
   gears: { top: '#123b5c', horizon: '#3f7ea6' },
   chart: { top: '#0b365c', horizon: '#5fb0d8' },
   calendar: { top: '#103f66', horizon: '#78b9d8' },
+  cheques: { top: '#0b385f', horizon: '#6fb6da' },
   aisle: { top: '#0f4a78', horizon: '#5fb0d8' },
   line: { top: '#123b5c', horizon: '#3f7ea6' },
   route: { top: '#154c78', horizon: '#6fb8da' },
@@ -39,11 +40,11 @@ export const LOOKS: Record<FormName, Look> = {
   skyline: { top: '#04182c', horizon: '#134a75' },
 };
 
-/** The six modules in their order around the ring: a sale travels from the first to the fourth. */
-export const RING: readonly ModuleSlug[] = ['point-of-sale', 'inventory', 'e-commerce', 'production', 'sales', 'payroll'];
+/** The seven modules in their order around the ring: a sale travels from the first to the fourth. */
+export const RING: readonly ModuleSlug[] = ['point-of-sale', 'inventory', 'e-commerce', 'production', 'sales', 'payroll', 'accounts'];
 
 export const MODULE_FORM: Record<ModuleSlug, FormName> = {
-  'point-of-sale': 'receipt', inventory: 'crates', 'e-commerce': 'store', production: 'gears', sales: 'chart', payroll: 'calendar',
+  'point-of-sale': 'receipt', inventory: 'crates', 'e-commerce': 'store', production: 'gears', sales: 'chart', payroll: 'calendar', accounts: 'cheques',
 };
 export const SOLUTION_FORM: Record<SolutionSlug, FormName> = {
   retail: 'aisle', manufacturing: 'line', distribution: 'route', 'online-stores': 'wall',

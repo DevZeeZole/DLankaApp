@@ -1,0 +1,91 @@
+@switch (chapter()) {
+  @case (0) {
+    <div class="paper till">
+      <div class="keys">
+        @for (thing of things; track thing.key) {
+          <button type="button" [disabled]="shop.bill()[thing.key] >= shop.left()[thing.key]" (click)="shop.ring(thing.key)">
+            <b>{{ thing.name }}</b><span>LKR {{ thing.price | number }}</span><small>{{ shop.left()[thing.key] ? shop.left()[thing.key] + ' left' : 'Sold out' }}</small>
+          </button>
+        }
+      </div>
+      <div class="bill">
+        <b class="nm">{{ shop.name() }}</b>
+        <ul>
+          @for (line of shop.lines(); track line.key) { <li><span>{{ line.count }} × {{ line.name }}</span><span>{{ line.count * line.price | number }}</span></li> }
+          @empty { <li>Tap a product to sell it</li> }
+        </ul>
+        <p class="total"><span>Total</span><strong>LKR {{ shop.total() | number }}</strong></p>
+        <button class="btn" type="button" [disabled]="!shop.total()" (click)="shop.pay()">Take payment</button>
+      </div>
+    </div>
+  }
+  @case (1) {
+    <div [class]="'brand look-' + lettering()">
+      <div class="sign"><span class="in" aria-hidden="true">{{ letter() }}</span><span class="nm">{{ shop.name() }}</span></div>
+      <div class="set">
+        <div class="paper find"><small>In search</small><p class="link"><span class="plain">{{ shop.name() }}</span>: new season, now in</p><p>Baskets, mugs and gifts. See what is in stock today.</p></div>
+        <div class="paper bag" aria-hidden="true"><span class="nm">{{ shop.name() }}</span></div>
+      </div>
+      <div class="chips" role="group" aria-label="Lettering">@for (name of letterings; track name) { <button type="button" [attr.aria-pressed]="lettering() === $index" (click)="lettering.set($index)">{{ name }}</button> }</div>
+    </div>
+  }
+  @case (2) {
+    <div class="paper web">
+      <div class="bar"><i></i><i></i><i></i><span>{{ shop.name() }}</span></div>
+      <div class="site">
+        <p class="row"><b class="nm">{{ shop.name() }}</b><span aria-live="polite">{{ shop.orders() === 1 ? '1 order' : shop.orders() + ' orders' }}</span></p>
+        <p class="big">New season, now in</p>
+        <div class="buy">
+          @for (thing of things; track thing.key) {
+            <div>
+              <span>{{ thing.name }}</span><strong>LKR {{ thing.price | number }}</strong><small>{{ shop.left()[thing.key] ? shop.left()[thing.key] + ' left' : 'Sold out' }}</small>
+              <button type="button" [disabled]="!shop.left()[thing.key]" [attr.aria-label]="'Order ' + thing.name" (click)="shop.order(thing.key)">Order now</button>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+  @case (3) {
+    <div class="paper deal">
+      <div class="row"><div><small>Order from a hotel</small><p class="big">{{ wanted }} clay mugs</p></div><strong>LKR 63,000</strong></div>
+      <ol class="log" [class.ok]="shop.approved()">
+        <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7" /></svg></i><b>Order approved</b><span>30 days to pay</span></li>
+        <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7" /></svg></i><b>Invoice ready</b><span class="nm">From {{ shop.name() }}</span></li>
+        <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7" /></svg></i><b>Shelf checked</b><span>{{ shop.approved() ? shop.left().mug + ' here, ' + (wanted - shop.left().mug) + ' to make' : wanted + ' needed' }}</span></li>
+      </ol>
+      <button class="btn" type="button" [disabled]="shop.approved()" (click)="shop.approved.set(true)">{{ shop.approved() ? 'Approved' : 'Approve the order' }}</button>
+    </div>
+  }
+  @case (4) {
+    @let mugs = shop.planned();
+    <div class="paper plan">
+      <label for="mugs"><span>Mugs to make</span><output for="mugs">{{ mugs }}</output></label>
+      <input #amount id="mugs" type="range" min="60" max="200" step="20" [value]="mugs" (input)="shop.planned.set(+amount.value)" />
+      <dl>
+        <div><dt>Clay</dt><dd>{{ mugs * 0.45 | number: '1.0-0' }} kg</dd></div>
+        <div><dt>Glaze</dt><dd>{{ mugs * 0.05 | number: '1.0-0' }} litres</dd></div>
+        <div><dt>Boxes of four</dt><dd>{{ mugs / 4 }}</dd></div>
+      </dl>
+      @if (shop.spare() >= 0) { <p>Sixty go to the hotel. <b>{{ shop.spare() }} stay for your own shelf.</b></p> }
+      @else { <p><b>{{ -shop.spare() }} short for the hotel.</b> Make a few more.</p> }
+    </div>
+  }
+  @case (5) {
+    <div class="paper pair">
+      <div class="shops">
+        <div><b>First shop</b><strong>{{ sent() ? 40 : 52 }}</strong><small>mugs on the shelf</small></div>
+        <button class="btn" type="button" [disabled]="sent()" (click)="sent.set(true)">{{ sent() ? 'Sent' : 'Send 12' }}</button>
+        <div><b>Second shop</b><strong>{{ sent() ? 15 : 3 }}</strong><small>mugs on the shelf</small></div>
+      </div>
+      <ul class="rows"><li><b>Payslips</b><span>7 ready to check</span></li><li><b>Cheques</b><span>3 to bank on Friday</span></li></ul>
+    </div>
+  }
+  @case (6) {
+    <div class="paper rep">
+      <p><b class="nm">{{ shop.name() }}</b>, this month</p>
+      <dl>@for (share of shares; track share[0]) { <div><dt>{{ share[0] }}</dt><dd class="line" aria-hidden="true"><i [style.width.%]="(share[1] / 34) * 100"></i></dd><dd>{{ share[1] }}%</dd></div> }</dl>
+      <small>Example figures: share of sales from each way to earn</small>
+    </div>
+  }
+}
