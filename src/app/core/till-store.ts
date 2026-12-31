@@ -10,7 +10,7 @@ export type ItemId = (typeof ITEMS)[number]['id'];
 type Counts = Record<ItemId, number>;
 const NONE: Counts = { tea: 0, mug: 0, soap: 0, basket: 0 };
 
-/** The example till on the home page. The labels around the ring read the same numbers. */
+/** The example till on the page of Biz360. The names around the ring read the same numbers. */
 @Injectable({ providedIn: 'root' })
 export class TillStore {
   readonly stock = signal<Counts>({ tea: 48, mug: 12, soap: 30, basket: 7 });
@@ -19,6 +19,9 @@ export class TillStore {
   readonly sold = signal<Counts>(NONE);
   readonly paid = signal(0);
   readonly notice = signal('');
+  /** Where the last sale is on its way through the modules (0 to 3), or -1. */
+  readonly step = signal(-1);
+  private readonly timers: ReturnType<typeof setTimeout>[] = [];
   /** The product open in the online store. */
   private readonly shownId = signal<ItemId>('mug');
 
@@ -49,6 +52,13 @@ export class TillStore {
     this.sold.set(bill);
     this.bill.set(NONE);
     this.notice.set('Paid. Stock is updated everywhere.');
+    this.travel();
     return true;
+  }
+
+  /** Sends the sale from the till to the stock, the online store and the planner. */
+  private travel(): void {
+    this.timers.splice(0).forEach(clearTimeout);
+    [0, 1, 2, 3, -1].forEach((step, i) => this.timers.push(setTimeout(() => this.step.set(step), i * 1500)));
   }
 }

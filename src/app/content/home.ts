@@ -1,4 +1,3 @@
-import type { FormName } from '../core/scene/looks';
 import { ModuleSlug, ServiceSlug, SolutionSlug } from './catalog';
 import { PaperContent } from './modules';
 
@@ -68,7 +67,6 @@ export interface Goal {
   lead: string;
   services: readonly ServiceSlug[];
   demo: DemoKey;
-  form: FormName;
 }
 /** The one question of the home page. Every service belongs to one goal, and every problem too. */
 export const GOALS: readonly Goal[] = [
@@ -80,7 +78,6 @@ export const GOALS: readonly Goal[] = [
     lead: 'People have to find you, remember you and then find it easy to buy. Which part is not working yet?',
     services: ['digital-marketing', 'brand-identity', 'creative-campaigns', 'websites-and-stores'],
     demo: 'booking',
-    form: 'stairs',
   },
   {
     slug: 'better',
@@ -90,7 +87,6 @@ export const GOALS: readonly Goal[] = [
     lead: 'Time gets lost between the systems, the spreadsheets and the people. Where do you feel it most?',
     services: ['business-systems', 'integrations-and-automation', 'custom-software', 'ai-and-data'],
     demo: 'automation',
-    form: 'gears',
   },
   {
     slug: 'idea',
@@ -100,7 +96,6 @@ export const GOALS: readonly Goal[] = [
     lead: 'Start small, show it early and learn from the first people who use it. Where are you now?',
     services: ['saas-products', 'mobile-apps', 'ui-ux-design'],
     demo: 'booking',
-    form: 'phone',
   },
   {
     slug: 'fix',
@@ -110,7 +105,6 @@ export const GOALS: readonly Goal[] = [
     lead: 'Not everything old has to go. First we find out what still works. What sounds familiar?',
     services: ['technology-consulting', 'cloud-and-security', 'support-and-care'],
     demo: 'dashboard',
-    form: 'route',
   },
 ];
 
@@ -642,15 +636,14 @@ export interface Enquiry {
   summary: string;
   /** Goes into the brief. Without one, the choice leads to the demo form. */
   service?: ServiceSlug;
-  form: FormName;
 }
 export const ENQUIRIES: readonly Enquiry[] = [
-  { slug: 'software', name: 'Software or SaaS', summary: 'A new system, a product idea or old software to replace', service: 'custom-software', form: 'custom' },
-  { slug: 'marketing', name: 'Marketing or campaign', summary: 'Reach more people or launch something new', service: 'digital-marketing', form: 'stairs' },
-  { slug: 'brand', name: 'Brand identity', summary: 'A new brand, or one that needs an update', service: 'brand-identity', form: 'stars' },
-  { slug: 'web', name: 'Website or mobile app', summary: 'A site, online store or app', service: 'websites-and-stores', form: 'store' },
-  { slug: 'automation', name: 'Automation or advice', summary: 'Connect systems, or decide what to do next', service: 'integrations-and-automation', form: 'links' },
-  { slug: 'biz360', name: 'Biz360', summary: 'See the product with your own questions', form: 'ring' },
+  { slug: 'software', name: 'Software or SaaS', summary: 'A new system, a product idea or old software to replace', service: 'custom-software' },
+  { slug: 'marketing', name: 'Marketing or campaign', summary: 'Reach more people or launch something new', service: 'digital-marketing' },
+  { slug: 'brand', name: 'Brand identity', summary: 'A new brand, or one that needs an update', service: 'brand-identity' },
+  { slug: 'web', name: 'Website or mobile app', summary: 'A site, online store or app', service: 'websites-and-stores' },
+  { slug: 'automation', name: 'Automation or advice', summary: 'Connect systems, or decide what to do next', service: 'integrations-and-automation' },
+  { slug: 'biz360', name: 'Biz360', summary: 'See the product with your own questions' },
 ];
 /** Where a choice leads: the contact page with the brief started, or the demo form. */
 export const enquiryLink = ({ slug, service }: Enquiry): { link: string; query?: Record<string, string>; fragment?: string } =>

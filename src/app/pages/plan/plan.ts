@@ -5,28 +5,39 @@ import { Breadcrumbs } from '../../shared/breadcrumbs';
 import { FAQ } from '../../content/home';
 import { Faq } from '../../shared/faq';
 import { Planner } from '../../shared/planner';
-import { Process } from '../../shared/process';
+import { Stages } from '../home/stages';
+import { Backdrop } from '../home/story/backdrop';
 import { Cost } from './cost';
 
 @Component({
   selector: 'app-plan',
-  imports: [Breadcrumbs, Cost, Faq, Planner, Process],
+  imports: [Backdrop, Breadcrumbs, Cost, Faq, Planner, Stages],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <app-planner page><app-breadcrumbs [trail]="crumbs" /></app-planner>
-    <div class="band" id="stages"><app-process /></div>
-    <section class="band band--tint">
-      <div class="wrap section">
-        <div class="intro"><h2>Six things that change the cost of a software project</h2><p class="lead">A guide for software projects only. Switch on what you need and see which way the size moves. Marketing and brand work is not part of this guide: we agree its scope and price in writing first.</p></div>
+    <app-backdrop />
+    <section class="night opening short">
+      <div class="wrap two">
+        <div class="words">
+          <app-breadcrumbs [trail]="crumbs" />
+          <h1>Tell us what you need</h1>
+          <p class="lead">Four short answers are enough. What you chose on the way is already in the brief, and it is yours to keep even if you never send it.</p>
+        </div>
+        <div class="slot" data-form="stage2"></div>
+      </div>
+    </section>
+    <div class="dawn"></div>
+    <div class="light">
+      <app-planner page />
+      <div id="stages">@defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-stages /> }</div>
+      <section class="part wrap">
+        <div class="top"><h2>Six things that change the cost of a software project</h2><p class="lead">A guide for software projects only. Switch on what you need and see which way the size moves. Marketing and brand work is not part of this guide: we agree its scope and price in writing first.</p></div>
         @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-cost /> }
-      </div>
-    </section>
-    <section class="band">
-      <div class="wrap section split">
-        <div><h2>Before you get in touch</h2></div>
+      </section>
+      <section class="part wrap ask-us">
+        <h2>Before you get in touch</h2>
         <app-faq [items]="faq" />
-      </div>
-    </section>
+      </section>
+    </div>
   `,
 })
 export class Plan {

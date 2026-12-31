@@ -4,62 +4,73 @@ import { AFTER } from '../../content/company';
 import { ENQUIRIES, FAQ, enquiryLink } from '../../content/home';
 import { CONTACT, SITE } from '../../core/config/site.config';
 import { PlanStore, showPlanner } from '../../core/plan-store';
-import { StageDirective } from '../../core/scene/stage';
 import { SeoService } from '../../core/seo/seo.service';
 import { Breadcrumbs } from '../../shared/breadcrumbs';
 import { Faq } from '../../shared/faq';
 import { IndexLinks } from '../../shared/index-links';
 import { Planner } from '../../shared/planner';
+import { Backdrop } from '../home/story/backdrop';
 
 /** One question first. The answer opens the project brief below with that service chosen, or the Biz360 demo form. */
 @Component({
   selector: 'app-contact',
-  imports: [Breadcrumbs, Faq, IndexLinks, Planner, StageDirective],
+  imports: [Backdrop, Breadcrumbs, Faq, IndexLinks, Planner],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section [appStage]="form()" stageName="Contact" stageLayout="list" class="head">
-      <div class="words">
-        <app-breadcrumbs [trail]="crumbs" />
-        <h1>What would you like to work on?</h1>
-        <p class="lead">Choose the closest one. You can change it or add more in the next step.</p>
-        <app-index-links [items]="choices" (point)="pointed.set($event)" (picked)="again($event)" />
-      </div>
-    </section>
-    <app-planner />
-    <section class="band">
-      <div class="wrap section split">
-        <div><h2>What happens next</h2></div>
-        <ol class="ledger">@for (step of after; track step[0]) { <li><h3>{{ step[0] }}</h3><p>{{ step[1] }}</p></li> }</ol>
-      </div>
-    </section>
-    <section class="band band--tint">
-      <div class="wrap section split">
-        <div>
-          <h2>Contact details</h2>
-          @if (pending) { <p class="lead">Some details are still to be added. Until then, please use the form above.</p> }
+    <app-backdrop />
+    <section class="night opening">
+      <div class="wrap two">
+        <div class="words">
+          <app-breadcrumbs [trail]="crumbs" />
+          <h1>What would you like to work on?</h1>
+          <p class="lead">Choose the closest one. You can change it or add more in the next step.</p>
+          <app-index-links [items]="choices" (point)="pointed.set($event)" (picked)="again($event)" />
         </div>
-        <dl>
-          @for (detail of details; track detail.name) {
-            <div>
-              <dt>{{ detail.name }}</dt>
-              <dd>
-                @if (!detail.value) { <span class="pending">To be added</span> }
-                @else if (detail.link) { <a [href]="detail.link">{{ detail.value }}</a> }
-                @else { {{ detail.value }} }
-              </dd>
-            </div>
-          }
-        </dl>
+        <div class="slot" [attr.data-form]="form()"></div>
       </div>
     </section>
-    <section class="band">
-      <div class="wrap section split">
-        <div><h2>Before you get in touch</h2></div>
+    <div class="dawn"></div>
+    <div class="light">
+      <app-planner />
+      <section class="part wrap two">
+        <div class="slot" data-form="mail"></div>
+        <div class="words">
+          <h2>What happens next</h2>
+          <ol class="ledger">@for (step of after; track step[0]) { <li><h3>{{ step[0] }}</h3><p>{{ step[1] }}</p></li> }</ol>
+        </div>
+      </section>
+      <section class="wrap reach">
+        <div class="pane">
+          <div>
+            <h2>Contact details</h2>
+            @if (pending) { <p class="lead">Some details are still to be added. Until then, please use the form above.</p> }
+          </div>
+          <dl>
+            @for (detail of details; track detail.name) {
+              <div>
+                <dt>{{ detail.name }}</dt>
+                <dd>
+                  @if (!detail.value) { <span class="pending">To be added</span> }
+                  @else if (detail.link) { <a [href]="detail.link">{{ detail.value }}</a> }
+                  @else { {{ detail.value }} }
+                </dd>
+              </div>
+            }
+          </dl>
+        </div>
+      </section>
+      <section class="part wrap ask-us">
+        <h2>Before you get in touch</h2>
         <app-faq [items]="faq" />
-      </div>
-    </section>
+      </section>
+    </div>
   `,
   styles: `
+    .pane { display: grid; gap: 2rem clamp(2rem, 6vw, 7rem); padding: clamp(1.6rem, 4.5vw, 4rem); }
+    .pane .lead { margin-top: 1rem; }
+    .pane a { color: #fff; }
+    .ask-us { margin-top: 0 !important; }
+    @media (min-width: 900px) { .pane { grid-template-columns: 1fr 1.35fr; } }
     dl div { display: grid; grid-template-columns: minmax(6rem, 1fr) minmax(0, 2fr); gap: 1rem; align-items: baseline; padding-block: 1.1rem; border-top: 1px solid var(--line); }
     dl div:last-child { border-bottom: 1px solid var(--line); }
     dt { font-weight: 620; }
@@ -76,7 +87,7 @@ export class Contact {
   protected readonly choices = ENQUIRIES.map((enquiry) => ({ ...enquiry, ...enquiryLink(enquiry) }));
   private readonly chosen = computed(() => ENQUIRIES.findIndex((enquiry) => enquiry.service && enquiry.slug === this.need()));
   protected readonly pointed = linkedSignal(() => Math.max(0, this.chosen()));
-  protected readonly form = computed(() => ENQUIRIES[this.pointed()].form);
+  protected readonly form = computed(() => ENQUIRIES[this.pointed()].service ?? 'business-systems');
   protected readonly after = AFTER;
   protected readonly faq = FAQ;
   protected readonly crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }];

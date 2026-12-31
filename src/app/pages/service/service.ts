@@ -1,32 +1,27 @@
-import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, OnInit, ViewEncapsulation, computed, inject, input, linkedSignal } from '@angular/core';
 import { CatalogItem, SERVICES, SERVICE_AREAS, ServiceSlug } from '../../content/catalog';
 import { DEMOS, PROBLEMS } from '../../content/home';
 import { SERVICE_CONTENT } from '../../content/services';
 import { SITE, SITE_ORIGIN } from '../../core/config/site.config';
 import { PlanStore, showPlanner } from '../../core/plan-store';
-import { SERVICE_FORM } from '../../core/scene/looks';
-import { StageDirective } from '../../core/scene/stage';
 import { SeoService } from '../../core/seo/seo.service';
 import { Breadcrumbs } from '../../shared/breadcrumbs';
 import { Demo } from '../../shared/demos/demo';
 import { Faq } from '../../shared/faq';
-import { Planner } from '../../shared/planner';
-import { Process } from '../../shared/process';
+import { IndexLinks } from '../../shared/index-links';
+import { Stages } from '../home/stages';
+import { Start } from '../home/start';
+import { Backdrop } from '../home/story/backdrop';
+import { Receive } from './receive';
 
 @Component({
   selector: 'app-service',
-  imports: [RouterLink, Breadcrumbs, Demo, Faq, Planner, Process, StageDirective],
+  imports: [Backdrop, Breadcrumbs, Demo, Faq, IndexLinks, Receive, Stages, Start],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './service.html',
-  styles: `
-    .split h2 { font-size: clamp(1.9rem, 1.2rem + 2.2vw, 3.2rem); }
-    .checks { font-size: var(--text-lg); }
-    .split > :last-child { display: grid; gap: var(--space-3); align-content: start; }
-    .lead { display: grid; gap: 0.8rem; }
-    .start { display: grid; gap: var(--space-3); padding-bottom: 0; }
-    .start p { max-width: 34ch; font-size: clamp(1.35rem, 1.1rem + 1.2vw, 2.1rem); font-weight: 480; line-height: 1.3; letter-spacing: -0.02em; }
-  `,
+  // It shares its look with the home page. Every rule in the files is inside the page.
+  encapsulation: ViewEncapsulation.None,
+  styleUrls: ['./service.scss'],
 })
 export class ServicePage implements OnInit {
   private readonly seo = inject(SeoService);
@@ -34,9 +29,7 @@ export class ServicePage implements OnInit {
   private readonly store = inject(PlanStore);
 
   readonly item = input.required<CatalogItem & { slug: ServiceSlug }>();
-  protected readonly product = SITE.product;
   protected readonly content = computed(() => SERVICE_CONTENT[this.item().slug]);
-  protected readonly form = computed(() => SERVICE_FORM[this.item().slug]);
   protected readonly demo = computed(() => DEMOS.find((demo) => demo.key === this.content().demo));
   /** The name inside a sentence: "mobile apps", but still "UI and UX design". */
   protected readonly inSentence = computed(() => this.item().name.replace(/^[A-Z](?=[a-z])/, (letter) => letter.toLowerCase()));
@@ -52,6 +45,8 @@ export class ServicePage implements OnInit {
     near.delete(here);
     return [...near].flatMap((slug) => SERVICES.find((service) => service.slug === slug) ?? []).slice(0, 4);
   });
+  /** The one of them whose object is shown. */
+  protected readonly pointed = linkedSignal(() => { this.item(); return 0; });
   protected readonly crumbs = computed(() => [
     { name: 'Home', path: '/' },
     { name: 'Capabilities', path: '/services' },

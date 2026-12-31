@@ -30,14 +30,14 @@ const APPROVAL = 3;
   styles: `
     .controls { display: grid; gap: 0.7rem; align-content: start; justify-items: start; }
     label { display: flex; justify-content: space-between; gap: 1rem; width: 100%; font-weight: 600; }
-    input { width: 100%; height: 2.75rem; margin: 0; accent-color: #0b4f86; }
+    input { width: 100%; height: 2.75rem; margin: 0; accent-color: #1a49cf; }
     .tally b { font-size: 1.7rem; }
     ol { list-style: none; }
     li { position: relative; display: grid; padding: 0.45rem 0 0.75rem 2rem; }
-    li::before { content: ''; position: absolute; z-index: 1; left: 0.15rem; top: 0.75rem; width: 0.85rem; height: 0.85rem; border: 2px solid #0b4f86; border-radius: 50%; background: #fbfdff; transition: background 0.3s, scale 0.4s var(--ease); }
-    li:not(:last-child)::after { content: ''; position: absolute; left: 0.52rem; top: 1.4rem; bottom: -0.8rem; width: 2px; background: #0b4f8659; }
+    li::before { content: ''; position: absolute; z-index: 1; left: 0.15rem; top: 0.75rem; width: 0.85rem; height: 0.85rem; border: 2px solid #1a49cf; border-radius: 50%; background: #fbfdff; transition: background 0.3s, scale 0.4s var(--ease); }
+    li:not(:last-child)::after { content: ''; position: absolute; left: 0.52rem; top: 1.4rem; bottom: -0.8rem; width: 2px; background: #1a49cf59; }
     span { font-size: 0.93rem; }
-    .done::before { background: #0b4f86; }
+    .done::before { background: #1a49cf; }
     .now::before { border-color: var(--live); background: var(--live); scale: 1.3; }
   `,
 })

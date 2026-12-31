@@ -4,10 +4,11 @@ import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { MODULES, ModuleSlug, SERVICES, SOLUTIONS } from '../../content/catalog';
 import { SITE } from '../config/site.config';
-import { RING } from '../scene/looks';
-import { Scene } from '../scene/scene';
+import { TillStore } from '../till-store';
 import { RingMark } from './ring-mark';
-import { ThemeToggle } from './theme-toggle';
+
+/** The modules in their order around the mark: a sale travels from the first to the fourth. */
+const RING: readonly ModuleSlug[] = ['point-of-sale', 'inventory', 'e-commerce', 'production', 'sales', 'payroll', 'accounts'];
 
 /**
  * One glass surface that floats over the page. It opens into the menu, shrinks while the visitor reads down,
@@ -15,13 +16,15 @@ import { ThemeToggle } from './theme-toggle';
  */
 @Component({
   selector: 'app-nav',
-  imports: [RouterLink, RingMark, ThemeToggle],
+  imports: [RouterLink, RingMark],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './nav.html',
   styleUrl: './nav.scss',
 })
 export class Nav {
-  private readonly scene = inject(Scene);
+  private readonly sale = inject(TillStore).step;
+  /** The module pointed at in the menu, or -1. */
+  private readonly pointed = signal(-1);
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   protected readonly site = SITE;
@@ -36,6 +39,9 @@ export class Nav {
     { name: 'Contact', path: '/contact' },
   ];
 
+  /** Names of the pages that are not in the menu, for the small bar. */
+  private readonly rest: Record<string, string> = { blog: 'Blog', reviews: 'Reviews', 'write-a-review': 'Review', 'plan-a-project': 'Your brief', 'book-a-demo': 'Demo' };
+
   /** Path of the open group, "all" on phones, or empty. */
   protected readonly open = signal('');
   /** Stays on the last group while the surface closes. Starts with all of them, for search engines. */
@@ -46,7 +52,7 @@ export class Nav {
 
   private readonly path;
   protected readonly home;
-  /** Menu entry of this page, or of the section in view on the home page. */
+  /** Menu entry of this page. */
   protected readonly here;
   protected readonly where;
   /** Part of the mark that is lit: the module this page or section is about. */
@@ -58,20 +64,16 @@ export class Nav {
     const arrivals = router.events.pipe(filter((event) => event instanceof NavigationEnd));
     this.path = toSignal(arrivals.pipe(map(() => clean(router.url))), { initialValue: clean(router.url) });
     this.home = computed(() => this.path() === '/');
-    this.here = computed(() => {
-      if (this.home()) return this.groups.find((g) => g.name === this.scene.place())?.path ?? '';
-      return '/' + this.path().split('/')[1];
-    });
+    this.here = computed(() => '/' + this.path().split('/')[1]);
     this.where = computed(() => {
       const [, base, slug] = this.path().split('/');
       const group = this.groups.find((g) => g.path === `/${base}`);
       const page = group?.items.find((i) => i.slug === slug)?.name ?? group?.name ?? this.links.find((l) => l.path === `/${base}`)?.name;
-      return this.scene.place() || page || (this.home() ? 'Home' : SITE.company);
+      return page || this.rest[base] || (this.home() ? 'Home' : SITE.company);
     });
     this.lit = computed(() => {
-      if (this.scene.hover() >= 0) return this.scene.hover();
-      if (this.scene.saleStep() >= 0) return this.scene.saleStep();
-      if (this.scene.form() === 'eco') return this.scene.module();
+      if (this.pointed() >= 0) return this.pointed();
+      if (this.sale() >= 0) return this.sale();
       return RING.indexOf(this.path().split('/')[2] as ModuleSlug);
     });
     arrivals.pipe(takeUntilDestroyed()).subscribe(() => this.close());
@@ -126,7 +128,7 @@ export class Nav {
   }
 
   protected light(slug: string): void {
-    this.scene.setHover(RING.indexOf(slug as ModuleSlug));
+    this.pointed.set(RING.indexOf(slug as ModuleSlug));
   }
 
   private show(group: string, byHover: boolean): void {

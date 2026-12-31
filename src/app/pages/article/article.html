@@ -1,32 +1,45 @@
 @if (article(); as article) {
+  <app-backdrop />
   <article>
-    <header [appStage]="section().slug === 'blog' ? 'lines' : 'stairs'" [stageName]="section().name" class="head">
-      <div class="words">
-      <app-breadcrumbs [trail]="crumbs()" />
-      <h1>{{ article.title }}</h1>
-      <p class="lead">{{ article.summary }}</p>
-      <p class="facts">
-        @if (article.clientName) { <span>{{ article.clientName }}</span> }
-        @if (article.businessType && article.businessType !== 'Other') { <span>{{ article.businessType }}</span> }
-        @if (article.authorName) { <span>By {{ article.authorName }}</span> }
-        <time [attr.datetime]="article.publishedOnUtc">{{ article.publishedOnUtc | date: 'd MMMM y' : 'UTC' }}</time>
-      </p>
+    <header class="night opening">
+      <div class="wrap two">
+        <div class="words">
+          <app-breadcrumbs [trail]="crumbs()" />
+          <h1>{{ article.title }}</h1>
+          <p class="lead">{{ article.summary }}</p>
+          <p class="facts">
+            @if (article.clientName) { <span>{{ article.clientName }}</span> }
+            @if (article.businessType && article.businessType !== 'Other') { <span>{{ article.businessType }}</span> }
+            @if (article.authorName) { <span>By {{ article.authorName }}</span> }
+            <time [attr.datetime]="article.publishedOnUtc">{{ article.publishedOnUtc | date: 'd MMMM y' : 'UTC' }}</time>
+          </p>
+        </div>
+        <div class="slot" [attr.data-form]="section().slug === 'blog' ? 'journal' : 'work'"></div>
       </div>
     </header>
-    <div class="band"><div class="wrap section content">
-    @if (cover()) { <img class="cover" [src]="cover()" [alt]="article.coverAlt" width="1200" height="630" fetchpriority="high" /> }
-    <div class="prose" [innerHTML]="body()"></div>
-    <p><a [routerLink]="'/' + section().slug">{{ section().back }}</a></p>
-    </div></div>
+    <div class="dawn"></div>
+    <div class="light">
+      <div class="wrap content beside">
+        @if (cover()) { <img class="cover" [src]="cover()" [alt]="article.coverAlt" width="1200" height="630" /> }
+        <div class="prose" [innerHTML]="body()"></div>
+        <p class="back"><a [routerLink]="'/' + section().slug">{{ section().back }}</a></p>
+      </div>
+      <app-contact-band about="work" />
+    </div>
   </article>
-  <app-contact-band about="work" />
 } @else if (result().failed) {
-  <section appStage="fallen" class="head">
-    <div class="words">
-      <h1>This page could not be loaded</h1>
-      <p class="lead">Please try again in a moment.</p>
+  <app-backdrop />
+  <section class="night opening">
+    <div class="wrap two">
+      <div class="words">
+        <h1>This page could not be loaded</h1>
+        <p class="lead">Please try again in a moment.</p>
+        <p class="actions"><a class="btn" [routerLink]="'/' + section().slug">{{ section().back }}</a></p>
+      </div>
+      <div class="slot" data-form="custom-software-0"></div>
     </div>
   </section>
+  <div class="dawn"></div>
 } @else {
   <app-not-found />
 }

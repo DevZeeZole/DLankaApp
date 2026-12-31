@@ -2,23 +2,61 @@
 .skip:focus { top: 1rem; }
 main { position: relative; z-index: 1; outline: none; }
 
-footer { z-index: 1; display: flex; flex-direction: column; min-height: 100svh; padding-top: clamp(4rem, 8vw, 7rem); overflow: hidden; }
-.columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.5rem; }
-.about { grid-column: 1 / -1; display: grid; gap: 1rem; align-content: start; }
-.say { max-width: 17ch; font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem); font-weight: 560; font-stretch: 112%; line-height: 1.15; letter-spacing: -0.025em; }
-.about a:not(.btn) { color: var(--ink); }
-nav { display: grid; align-content: start; justify-items: start; }
-nav a, .title { display: block; padding-block: 0.4rem; color: var(--ink-soft); font-stretch: 95%; text-decoration: none; transition: font-stretch 0.4s var(--ease), color 0.2s; }
-nav a:hover, nav a:focus-visible { color: var(--ink); font-stretch: 114%; }
-.title { margin-bottom: 0.5rem; color: var(--ink); font-size: 1.15rem; font-weight: 620; }
-/* The company name stands in the city. */
-.name { margin-top: auto; padding-top: clamp(3rem, 9vh, 12rem); font-size: 13.2vw; font-weight: 600; font-stretch: 112%; line-height: 0.8; letter-spacing: -0.055em; padding-bottom: 5vw; text-align: center; white-space: nowrap; color: #f6fbfe; }
-.end { padding-top: 3rem; color: var(--ink); font-size: var(--text-sm); }
-@media (min-width: 62rem) { .columns { grid-template-columns: 1.7fr repeat(4, 1fr); } .about { grid-column: auto; } }
-@media (max-width: 56.25rem) { .name { padding-bottom: 7rem; } }
+/* The same night on every page, in the blue of the home page. */
+footer { --live: #7fa6ff; --btn: #2459eb; --btn-ink: #fff; --ink: #fff; --ink-soft: #c3d0f2; --line: #ffffff2b; z-index: 1; display: flex; flex-direction: column; gap: clamp(2.2rem, 4vw, 3.4rem); padding-top: clamp(4rem, 7vw, 6rem); overflow: hidden; color: var(--ink); }
+.first { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.6rem 3rem; }
+.say { max-width: 21ch; font-size: clamp(1.8rem, 1.3rem + 2vw, 3.1rem); font-weight: 600; font-stretch: 112%; line-height: 1.06; letter-spacing: -0.035em; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; }
+.btn:hover { border-color: #fff; background: #fff; color: #0b1534; }
+.all, .reach a { color: var(--ink); font-weight: 620; }
+.reach { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; width: 100%; }
+
+.groups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 clamp(1.2rem, 3vw, 3rem); }
+nav { padding: 1.2rem 0 1.8rem; border-top: 1px solid var(--line); }
+.title { margin-bottom: 0.5rem; font-size: 1.12rem; font-weight: 640; }
+ul { list-style: none; }
+li a { display: block; padding-block: 0.32rem; color: var(--ink-soft); text-decoration: none; }
+li a:hover, li a:focus-visible { color: #fff; text-decoration: underline; }
+.line { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; padding-block: 0.8rem; }
+.line .title { margin: 0; padding-block: 0.25rem; }
+.line ul { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 0 1.7rem; }
+nav button { display: none; }
+
+/* The ending: the sentence grows from a small startup to the visitor's own business, over a city where the first shop grows too. */
+.ending { display: grid; justify-items: center; margin-top: 1rem; }
+.last { display: grid; justify-items: center; text-align: center; }
+.grow { display: grid; justify-items: center; font-weight: 780; font-stretch: 125%; letter-spacing: -0.05em; line-height: 0.98; }
+.big { font-size: clamp(1.75rem, 0.9rem + 3.4vw, 4.4rem); color: #a9c5ff; text-wrap: balance; }
+.small { margin: 0.7rem 0 0.9rem; font-size: clamp(1.1rem, 0.95rem + 0.6vw, 1.5rem); font-stretch: 112%; letter-spacing: -0.02em; color: #c3d0f2; }
+.grow b { font-size: min(clamp(2.9rem, 0.9rem + 7.6vw, 8.6rem), calc(clamp(2.9rem, 0.9rem + 7.6vw, 8.6rem) * 13 / (var(--long) + 7))); font-weight: 820; text-wrap: balance; overflow-wrap: anywhere; }
+i { color: #7fa6ff; font-style: normal; }
+.promise { max-width: 34ch; margin: 1.8rem 0 1.5rem; font-size: clamp(1.15rem, 1rem + 0.7vw, 1.6rem); line-height: 1.35; color: #dbe6ff; text-wrap: balance; }
+.name { margin-top: clamp(3rem, 5vw, 4.5rem); font-size: clamp(2.3rem, 1.4rem + 2.6vw, 4rem); font-weight: 640; font-stretch: 112%; line-height: 1.05; letter-spacing: -0.05em; white-space: nowrap; }
+svg { width: clamp(13rem, 25vw, 24rem); height: 1rem; overflow: visible; }
+path { fill: none; stroke: #7fa6ff; stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.city { height: 3rem; }
+:host-context(.scene-on) .city { height: 36svh; }
+.copy { padding-bottom: 1.1rem; color: var(--ink-soft); font-size: var(--text-sm); }
+
+@media (max-width: 899px) {
+  .groups { display: block; }
+  nav, .line { display: block; padding: 0; }
+  .title { display: none; }
+  nav button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 3.2rem; padding: 0; border: 0; background: none; color: #fff; font: 620 1.08rem var(--font); text-align: left; cursor: pointer; }
+  nav button::after { content: ''; width: 0.6rem; height: 0.6rem; margin-right: 0.3rem; border: solid #a9c5ff; border-width: 0 2.5px 2.5px 0; rotate: 45deg; transition: rotate 0.4s var(--ease); }
+  .open button::after { rotate: 225deg; }
+  nav ul, .line ul { display: none; padding-bottom: 1rem; }
+  .open ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+  li a { padding-block: 0.6rem; }
+  :host-context(.scene-on) .city { height: 41svh; }
+  .copy { padding-bottom: 5.6rem; }
+}
+@media (max-width: 899px) and (scripting: none) { nav ul, .line ul { display: block; } nav button::after { display: none; } }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .name { animation: widen linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    .grow b { animation: grow linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    :host-context(.scene-on) path { stroke-dasharray: 1; animation: draw linear both; animation-timeline: view(); animation-range: entry 60% cover 22%; }
   }
 }
-@keyframes widen { from { transform: scaleX(0.72) translateY(35%); } }
+@keyframes grow { from { scale: 0.3; } }
+@keyframes draw { from { stroke-dashoffset: 1; } }

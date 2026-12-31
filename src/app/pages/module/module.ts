@@ -1,18 +1,18 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CatalogItem, MODULES, ModuleSlug, moduleName } from '../../content/catalog';
-import { MODULE_CONTENT } from '../../content/modules';
+import { MODULE_CONTENT, partnersOf } from '../../content/modules';
 import { SITE } from '../../core/config/site.config';
-import { MODULE_FORM } from '../../core/scene/looks';
-import { StageDirective } from '../../core/scene/stage';
 import { SeoService } from '../../core/seo/seo.service';
 import { Breadcrumbs } from '../../shared/breadcrumbs';
 import { ContactBand } from '../../shared/contact-band';
 import { Paper } from '../../shared/paper';
+import { Backdrop } from '../home/story/backdrop';
+import { LiveRing } from '../product/live-ring';
 
 @Component({
   selector: 'app-module',
-  imports: [RouterLink, Breadcrumbs, ContactBand, Paper, StageDirective],
+  imports: [RouterLink, Backdrop, Breadcrumbs, ContactBand, LiveRing, Paper],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './module.html',
   styleUrl: './module.scss',
@@ -22,7 +22,9 @@ export class ModulePage implements OnInit {
 
   readonly item = input.required<CatalogItem & { slug: ModuleSlug }>();
   protected readonly content = computed(() => MODULE_CONTENT[this.item().slug]);
-  protected readonly form = computed(() => MODULE_FORM[this.item().slug]);
+  /** Its part of the ring, and the ones it works with. */
+  protected readonly place = computed(() => MODULES.findIndex((m) => m.slug === this.item().slug));
+  protected readonly partners = computed(() => partnersOf(this.item().slug));
   protected readonly others = computed(() => MODULES.filter((m) => m.slug !== this.item().slug));
   protected readonly crumbs = computed(() => [
     { name: 'Home', path: '/' },

@@ -1,10 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, PLATFORM_ID, computed, effect, inject, input, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { BUSINESS_TYPES } from '../content/business-types';
 import { ENQUIRIES, enquiryLink } from '../content/home';
 import { CONTACT } from '../core/config/site.config';
-import { Scene } from '../core/scene/scene';
-import { StageDirective } from '../core/scene/stage';
+import { CIRCLE_CHANGED, circle } from '../pages/home/story/circle';
 
 const TEXT = {
   demo: {
@@ -28,18 +28,18 @@ const TEXT = {
 /** The end of a page: the first question of the demo form, or of the contact page. The answer is already filled in when that page opens. */
 @Component({
   selector: 'app-contact-band',
-  imports: [RouterLink, StageDirective],
+  imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="later" appStage="fan" [stageName]="about() === 'demo' ? 'Demo' : 'Contact'">
-      <div class="pin">
+    <section class="part wrap two" id="start">
+      <div class="words">
         <h2>{{ text().title }}</h2>
         <p class="lead">{{ text().lead }}</p>
         <div>
           <p id="kind">{{ text().ask }}</p>
-          <ul aria-labelledby="kind" (pointerleave)="fill(-1)">
+          <ul aria-labelledby="kind" (pointerleave)="pointed.set(-1)">
             @for (answer of text().answers; track answer.name) {
-              <li><a [routerLink]="answer.link" [queryParams]="answer.query" [fragment]="answer.fragment" (pointerenter)="fill($index)" (focus)="fill($index)" (blur)="fill(-1)">{{ answer.name }}</a></li>
+              <li><a [routerLink]="answer.link" [queryParams]="answer.query" [fragment]="answer.fragment" (pointerenter)="pointed.set($index)" (focus)="pointed.set($index)" (blur)="pointed.set(-1)">{{ answer.name }}</a></li>
             }
           </ul>
         </div>
@@ -49,29 +49,32 @@ const TEXT = {
           @if (contact.email) { <a class="btn btn--quiet" [href]="'mailto:' + contact.email">Email {{ contact.email }}</a> }
         </p>
       </div>
+      <div class="slot" data-form="circle"><p class="say" aria-hidden="true"><b>{{ text().answers[pointed()]?.name ?? 'You decide' }}</b><span>{{ pointed() < 0 ? 'Choose an answer to begin' : 'Choose it, and we start there' }}</span></p></div>
     </section>
   `,
   styles: `
-    section { min-height: 130svh; }
-    .pin { display: grid; gap: clamp(1.2rem, 2.4vw, 2rem); align-content: center; justify-items: start; min-height: 100svh; padding: var(--top) max(var(--gutter), (100% - var(--page)) / 2) var(--bottom); }
-    h2 { max-width: 12ch; font-size: var(--text-3xl); }
-    ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; list-style: none; }
-    li a { display: flex; align-items: center; min-height: 3rem; padding: 0 1.2rem; border: 1.5px solid color-mix(in srgb, var(--ink) 55%, transparent); border-radius: 4px 1rem 4px 1rem; background: #061f3873; color: var(--ink); font-weight: 600; text-decoration: none; transition: border-radius 0.4s var(--ease), background 0.2s, color 0.2s; }
-    li a:hover, li a:focus-visible { border-color: var(--live); border-radius: 1rem 4px 1rem 4px; background: var(--live); color: #1a0500; }
-    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-    @media (min-width: 56.26rem) { .pin > * { max-width: 46%; } h2 { max-width: 12ch; } }
-    @media (max-width: 56.25rem) { .pin { align-content: start; padding-top: 2.5rem; } }
+    :host { display: block; }
+    h2 { max-width: 12ch; font-size: clamp(2.6rem, 1.3rem + 3.8vw, 5rem) !important; }
+    #kind { font-weight: 620; }
+    ul { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.8rem; list-style: none; }
+    li a { display: flex; align-items: center; min-height: 3.2rem; padding: 0 1.3rem; border: 1.5px solid #b9caf5; border-radius: 4px 1rem 4px 1rem; background: #fff; color: var(--ink); font-size: 1.08rem; font-weight: 620; text-decoration: none; transition: border-radius 0.4s var(--ease), background 0.2s, color 0.2s, border-color 0.2s; }
+    li a:hover, li a:focus-visible { border-color: var(--live); border-radius: 1rem 4px 1rem 4px; background: var(--live); color: #fff; }
   `,
 })
 export class ContactBand {
-  private readonly scene = inject(Scene);
   protected readonly contact = CONTACT;
   /** "demo" on the pages about Biz360, "work" on the others. */
   readonly about = input<keyof typeof TEXT>('demo');
   protected readonly text = computed(() => TEXT[this.about()]);
+  protected readonly pointed = signal(-1);
 
-  /** The fan of light opens towards the answer. */
-  protected fill(index: number): void {
-    this.scene.setFilled((index + 1) / this.text().answers.length);
+  constructor() {
+    const browser = isPlatformBrowser(inject(PLATFORM_ID));
+    // The circle has a part for each answer. The one the visitor points at reaches out.
+    effect(() => {
+      const at = this.pointed();
+      circle.splice(0, circle.length, ...this.text().answers.map((_, i) => i === at));
+      if (browser) dispatchEvent(new Event(CIRCLE_CHANGED));
+    });
   }
 }

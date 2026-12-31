@@ -23,28 +23,42 @@ export class Thread {
       const r = element.getBoundingClientRect();
       return [r.left - page.left + r.width * fx, r.top - page.top + r.height * fy];
     };
-    const story = find('.story')!, button = find('#start [type=submit]') ?? find('#start');
+    const story = find('.story'), button = find('#planner [type=submit]') ?? find('#start :is([type=submit], .actions .btn)') ?? find('#start');
     if (!button) return;
-    const gutter = parseFloat(getComputedStyle(story).paddingLeft), end = at(button, 0, 0.5);
+    const gutter = parseFloat(getComputedStyle(find('.wrap')!).paddingLeft), letter = find('#start .letter'), end: Point = [letter ? at(letter, 0, 0)[0] : at(button, 0, 0)[0], at(button, 0, 0.5)[1]];
 
     const ways: Point[][] = [];
     if (this.wide.matches) {
-      const words = find('.chapters')!, show = find('.show')!, dawn = find('.dawn')!, sum = find('.sum')!, parts = [...this.page.querySelectorAll<HTMLElement>('.part')];
-      const side = at(story, 0, 0)[0] + gutter * 0.45, middle = (at(words, 1, 0)[0] + at(show, 0, 0)[0]) / 2;
-      ways.push([[middle, at(story, 0, 0)[1]], [middle, at(story, 0, 1)[1] - innerHeight * 0.3], [width / 2, at(dawn, 0, 0.55)[1]], [width / 2, at(sum, 0, 0)[1] + 10]]);
-      const swing: Point[] = [[width / 2, at(sum, 0, 1)[1]]];
-      let x = width / 2;
-      parts.forEach((part, i) => {
-        const pad = parseFloat(getComputedStyle(part).paddingTop);
-        if (i) swing.push([x, at(parts[i - 1], 0, 1)[1] - pad * 0.9]);
+      const dawn = find('.dawn')!, all = [...this.page.querySelectorAll<HTMLElement>('.part, .sum, .beside')], last = button.closest<HTMLElement>('.part') ?? all.at(-1), sections = last ? all.slice(0, all.indexOf(last) + 1) : all;
+      const side = at(find('.light .wrap')!, 0, 0)[0] + gutter * 0.45;
+      let way: Point[] = [[width / 2, at(dawn, 0, 0.55)[1]]];
+      if (story) {
+        const middle = (at(find('.chapters')!, 1, 0)[0] + at(find('.show')!, 0, 0)[0]) / 2;
+        way.unshift([middle, at(story, 0, 0)[1]], [middle, at(story, 0, 1)[1] - innerHeight * 0.3]);
+      }
+      let x = width / 2, left = false, before: HTMLElement | undefined;
+      for (const section of sections) {
+        // The question in the middle of the page interrupts the line.
+        if (section.matches('.sum')) {
+          if (before) way.push([x, at(before, 0, 1)[1] - 40]);
+          way.push([width / 2, at(section, 0, 0)[1] + 10]);
+          ways.push(way);
+          way = [[x = width / 2, at(section, 0, 1)[1]]];
+          before = undefined;
+          continue;
+        }
+        const pad = parseFloat(getComputedStyle(section).paddingTop);
+        if (before) way.push([x, at(before, 0, 1)[1] - pad * 0.9]);
         // The last section has the button on the left.
-        x = i === parts.length - 1 || i % 2 ? side : width - side;
-        swing.push([x, at(part, 0, 0)[1] + pad * 0.85]);
-      });
-      ways.push([...swing, [side, end[1]], end]);
+        x = section === last || left ? side : width - side;
+        left = !left;
+        way.push([x, at(section, 0, 0)[1] + pad * 0.85]);
+        before = section;
+      }
+      ways.push([...way, [side, end[1]], end]);
     } else {
       const x = gutter * 0.4;
-      ways.push([[x, at(story, 0, 0)[1]], [x, end[1]]]);
+      ways.push([[x, story ? at(story, 0, 0)[1] : at(find('.dawn')!, 0, 0.55)[1]], [x, end[1]]]);
     }
 
     const d = ways.map((way) => way.map(([x, y], i) => {
@@ -72,6 +86,7 @@ export class Thread {
     }
     this.over.style.strokeDashoffset = String(this.length - from);
     const { x, y: down } = this.over.getPointAtLength(from);
+    this.dot.setAttribute('visibility', from > 1 ? 'visible' : 'hidden');
     this.dot.setAttribute('cx', String(x));
     this.dot.setAttribute('cy', String(down));
   }

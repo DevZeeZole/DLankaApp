@@ -1,35 +1,27 @@
-import { ChangeDetectionStrategy, Component, booleanAttribute, effect, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, booleanAttribute, input } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { SERVICES } from '../content/catalog';
 import { GOALS, PLANNER } from '../content/home';
 import { UNSURE } from '../core/plan-store';
-import { Scene } from '../core/scene/scene';
-import { StageDirective } from '../core/scene/stage';
 import { BriefForm } from './brief-form';
 import { FieldError } from './field-error';
 
-/** Questions on one side, the brief they write on the other. The fan of light behind them fills with each answer. */
+/** Questions on one side, the brief they write on the other. */
 @Component({
   selector: 'app-planner',
-  imports: [ReactiveFormsModule, RouterLink, FieldError, StageDirective],
+  imports: [ReactiveFormsModule, RouterLink, FieldError],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './planner.html',
   styleUrl: './planner.scss',
 })
 export class Planner extends BriefForm {
-  /** It is a page of its own, so its title is the main heading. */
+  /** It is a page of its own, which has the heading already. */
   readonly page = input(false, { transform: booleanAttribute });
 
   protected readonly services = [...SERVICES.map(({ slug, name }) => ({ slug: slug as string, name: name as string })), { slug: UNSURE, name: 'Not sure yet' }];
   protected readonly goals = GOALS;
   protected readonly answers = PLANNER;
-
-  constructor() {
-    super();
-    const scene = inject(Scene);
-    effect(() => scene.setFilled(this.store.sent() ? 1 : this.store.filled()));
-  }
 
   protected async copy(): Promise<void> {
     try {

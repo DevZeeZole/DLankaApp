@@ -1,14 +1,15 @@
 import type { FormName } from '../pages/home/story/forms';
-import { PAGE_PATHS, SERVICES, ServiceSlug } from './catalog';
+import { PAGE_PATHS, SERVICES, ServiceSlug, SolutionSlug } from './catalog';
 import { ABOUT } from './company';
 import { Pair } from './home';
+import { FlowStep, SOLUTION_CONTENT } from './solutions';
 
-/** The home page: one shop owner who starts with a till, and what fills each gap on the way up. */
+/** The home page: one shop owner who starts with a full store room and a notebook, and what fills each gap on the way up. */
 export const OPENING = {
   title: 'We create digital possibilities.',
   then: 'Shape brands. Move businesses forward.',
   lead: 'From your first idea and brand identity to technology, marketing, automation and ongoing digital growth.',
-  dive: 'Every big business was once one counter.',
+  dive: 'Every big business was once one small startup.',
 } as const;
 
 /** The four sides of the work, in the order of the poster: shop, phone, cloud, growth chart. d: the lines of the icon. */
@@ -20,12 +21,12 @@ export const FACETS = [
 ] as const;
 
 /** Ways to earn, in the order in which the shop gets them. */
-export const WAYS = ['Counter', 'Online', 'Trade orders', 'Own product', 'Second shop'] as const;
+export const WAYS = ['Counter', 'Branches', 'Shops you supply', 'Online', 'Own products'] as const;
 const NUMBERS = ['', 'One way', 'Two ways', 'Three ways', 'Four ways', 'Five ways'];
 export const waysText = (count: number): string => `${NUMBERS[count]} to earn`;
 
-/** What we add: name, what it brings, and its page. */
-type Added = readonly [string, string, string];
+/** What we add: name, what it brings, its page, and the moment of the customer's evening it belongs to. */
+export type Added = readonly [string, string, string, string?];
 export interface Chapter {
   form: FormName;
   /** How many ways to earn the shop has by now. */
@@ -36,80 +37,81 @@ export interface Chapter {
   add: readonly Added[];
   now: string;
 }
+// The order in which shops really grow: stock, counter, reps, online, own goods, people and money.
+// Not said, because the Biz360 build does not show it finished: material requests, production progress, quality checks,
+// IMEI numbers, warranties and delivery tracking.
 const ALL_CHAPTERS: readonly Chapter[] = [
   {
     form: 'town1', ways: 1,
-    title: 'It starts with one counter',
-    text: 'You sell all day and write it down after closing. So you ask for a till. It is the right first question.',
-    gap: 'Nobody can say what sold, what ran out or what the drawer should hold.',
-    add: [
-      ['Point of sale', 'Tills, shifts, returns, loyalty and day-end', 'biz360/point-of-sale'],
-      ['Inventory', 'Goods received, stock counts and wastage', 'biz360/inventory'],
-    ],
-    now: 'Close the day with the drawer counted, and know what to reorder.',
+    title: 'A shop with an ordinary name',
+    text: 'You buy well, you sell well, and people trust you. The store room fills up. The list of what is in it stays in your head.',
+    gap: 'A customer asks for something you surely have. Nobody can find it, so you buy it again.',
+    add: [['Inventory', 'Goods received, batches with cost and expiry, stock counts and wastage', 'biz360/inventory']],
+    now: 'Know what you have, where it is and what it cost you.',
   },
   {
-    form: 'town2', ways: 1,
-    title: 'People ask for you by name',
-    text: 'Customers come back, and they bring friends. Now the shop needs a face they remember.',
-    gap: 'The sign, the bags and the posts look like three different shops.',
+    form: 'town2', ways: 2,
+    title: 'The counter gets busy',
+    text: 'The queue reaches the door. Business is good enough to open a second branch across town.',
+    gap: 'Bills are written by hand, the drawer never matches, and you cannot see the other shop.',
     add: [
-      ['Brand identity', 'Logo, colours, a voice and ready-made layouts', 'services/brand-identity'],
-      ['Digital marketing', 'A channel plan, the content and a review of results', 'services/digital-marketing'],
-      ['Creative campaigns', 'One idea, in every size, with a launch plan', 'services/creative-campaigns'],
+      ['Point of sale', 'Fast bills, sizes and colours, returns, repair jobs, shifts and day-end', 'biz360/point-of-sale'],
+      ['Stock across branches', 'Transfers, counted when they leave and when they arrive', 'biz360/inventory'],
     ],
-    now: 'Be recognised on the street, in a search and in a feed.',
+    now: 'Serve faster, close the day with the drawer counted, and see both shops.',
   },
   {
-    form: 'town3', ways: 2,
-    title: 'The street is not enough',
-    text: 'Someone in another town wants the mug. Someone else wants it at eleven at night.',
-    gap: 'The shutters come down, and the customer buys somewhere else.',
+    form: 'town3', ways: 3,
+    title: 'Other shops want your goods',
+    text: 'You buy better than they do, so they start to buy from you. Now you have reps on the road.',
+    gap: 'Orders come by phone. Nobody knows which shops were visited, or who still owes you.',
     add: [
-      ['Website and online store', 'Page plan, writing, design and search basics', 'services/websites-and-stores'],
-      ['E-commerce', 'Online orders filled from the stock you already count', 'biz360/e-commerce'],
-      ['Mobile app', 'Android and iPhone, when your customers are ready for it', 'services/mobile-apps'],
-    ],
-    now: 'Sell after closing time, from the same shelf.',
-  },
-  {
-    form: 'town4', ways: 3,
-    title: 'Then the orders get bigger',
-    text: 'A hotel wants sixty mugs, a proper invoice and thirty days to pay.',
-    gap: 'Big orders sit in messages, and unpaid invoices sit in your memory.',
-    add: [
-      ['Sales', 'Orders, invoices, payments, routes and field visits', 'biz360/sales'],
+      ['Sales', 'Areas, routes and visit plans, orders on the rep’s phone, invoices and payments', 'biz360/sales'],
       ['Automation', 'An approved order moves on without being typed again', 'services/integrations-and-automation'],
     ],
-    now: 'Say yes to trade customers, and see who still owes you.',
+    now: 'Plan every route, and take the order while your rep stands in the shop.',
   },
   {
-    form: 'town5', ways: 4,
-    title: 'So you make your own',
-    text: 'The shelf is short and the hotel is waiting. You stop buying mugs and start making them.',
-    gap: 'The clay runs out halfway, because nobody worked out what the order needs.',
+    form: 'town4', ways: 4,
+    title: 'People look for you online',
+    text: 'Someone hears your name and searches for it at eleven at night. The ordinary name now has to be a brand.',
+    gap: 'They find an old photo and no prices, and buy somewhere else.',
     add: [
-      ['Production', 'Bills of materials, production plans and finished stock', 'biz360/production'],
+      ['Digital marketing', 'Be there when they search, with a channel plan, the content and a review of results.', 'services/digital-marketing', 'Searches'],
+      ['Brand identity', 'A logo, colours and a voice they remember from the shop.', 'services/brand-identity', 'Knows it’s you'],
+      ['Website and online store', 'Clear pages, real prices and photos, easy to read on a phone.', 'services/websites-and-stores', 'Looks around'],
+      ['E-commerce', 'The order is filled from the stock you already count.', 'biz360/e-commerce', 'Buys'],
+      ['Mobile app', 'Android and iPhone, for the customers who keep coming back.', 'services/mobile-apps', 'Comes back'],
+    ],
+    now: 'Be found, be remembered, and sell after closing time.',
+  },
+  {
+    form: 'town5', ways: 5,
+    title: 'You make your own',
+    text: 'You know what sells, because you have the numbers. Some owners stop here. Others put their own name on the label.',
+    gap: 'You sell other people’s brands for a small margin. Your first batch stops halfway, because the material ran out.',
+    add: [
+      ['Production', 'Bills of materials, what each step costs, production plans and finished stock', 'biz360/production'],
+      ['Creative campaigns', 'One idea to launch your own label, in every size', 'services/creative-campaigns'],
       ['Custom software', 'For the part of your workshop that is like no one else’s', 'services/custom-software'],
     ],
-    now: 'Plan what to make and what it needs, and put your own name on it.',
+    now: 'Plan each batch from real orders, and know what it costs to make.',
   },
   {
     form: 'town6', ways: 5,
-    title: 'One shop becomes two',
-    text: 'Another street, the same name, and people who work for you.',
-    gap: 'You cannot stand behind both counters, and pay day takes your whole evening.',
+    title: 'A team, and real money',
+    text: 'Cashiers, reps, a store keeper and a workshop. They all work for you, and customers pay you by cheque.',
+    gap: 'Pay day takes days. Cheques wait in a drawer, and nobody remembers their dates.',
     add: [
-      ['Payroll', 'Attendance, leave, rosters, loans and salary runs', 'biz360/payroll'],
-      ['Stock across branches', 'Transfers, counted when they leave and when they arrive', 'biz360/inventory'],
+      ['Payroll', 'Attendance, leave, rosters, loans, EPF and ETF, salary runs and payslips', 'biz360/payroll'],
       ['Accounts', 'Every cheque followed, from your hand to the bank', 'biz360/accounts'],
     ],
-    now: 'See both shops without standing in either.',
+    now: 'Pay people on time, and know which cheques to bank today.',
   },
   {
     form: 'town7', ways: 5,
     title: 'Now you lead it',
-    text: 'You came in for a till. Today you decide where the business goes next.',
+    text: 'You began with a notebook. Today you decide where the business goes next.',
     gap: 'There are numbers everywhere, and no quiet hour to read them.',
     add: [
       ['AI and data', 'Live dashboards, early warnings and an assistant for your team', 'services/ai-and-data'],
@@ -149,14 +151,44 @@ export const RECEIVE: Record<ServiceSlug, string> = {
   'support-and-care': 'A named contact, written terms, regular updates and a short report',
 };
 
+/** After the story: what is ready, and what we build. Each line: chapter, what the owner wants, name and page. */
+export const READY: readonly (readonly [number, string, string, string])[] = [
+  [1, 'Stock you can trust', 'Inventory', 'biz360/inventory'],
+  [2, 'A quick counter', 'Point of sale', 'biz360/point-of-sale'],
+  [3, 'Reps, routes and orders', 'Sales', 'biz360/sales'],
+  [4, 'An online store on the same stock', 'E-commerce', 'biz360/e-commerce'],
+  [5, 'Your own goods', 'Production', 'biz360/production'],
+  [6, 'Pay day', 'Payroll', 'biz360/payroll'],
+  [6, 'Cheques', 'Accounts', 'biz360/accounts'],
+];
+const ALL_BUILT: readonly Pair[] = [
+  ['Custom software', 'services/custom-software'],
+  ['Websites and online stores', 'services/websites-and-stores'],
+  ['Mobile apps', 'services/mobile-apps'],
+  ['SaaS product development', 'services/saas-products'],
+  ['Integrations and automation', 'services/integrations-and-automation'],
+];
+export const BUILT = ALL_BUILT.filter(([, path]) => PAGE_PATHS.includes(path));
+
+/** One day in each trade, for the ring of Biz360. Together the days pass every module. */
+const TEAM: FlowStep = { module: 'payroll', title: 'The team clocks in', text: 'Attendance goes straight to the salary run, together with leave.', record: ['Present', '7 of 8'] };
+const CHEQUES: FlowStep = { module: 'accounts', title: 'Cheques go to the bank', text: 'The register shows which ones have reached their date.', record: ['Deposited', '2 cheques'] };
+const { retail, manufacturing, distribution, 'online-stores': online } = SOLUTION_CONTENT;
+export const DAYS: Record<SolutionSlug, readonly FlowStep[]> = {
+  retail: [TEAM, retail.steps[0], retail.steps[1], online.steps[0], CHEQUES],
+  manufacturing: [TEAM, ...manufacturing.steps.slice(0, 2), manufacturing.steps[3], CHEQUES],
+  distribution: [TEAM, distribution.steps[0], distribution.steps[2], distribution.steps[3], CHEQUES],
+  'online-stores': [TEAM, ...online.steps],
+};
+
 /** Where the visitor stands today, and the services that usually come next. */
 export const TODAY: readonly { name: string; next: readonly ServiceSlug[] }[] = [
-  { name: 'One busy counter', next: ['business-systems'] },
-  { name: 'Known by name', next: ['brand-identity', 'digital-marketing', 'creative-campaigns'] },
-  { name: 'Ready to sell online', next: ['websites-and-stores', 'mobile-apps', 'ui-ux-design'] },
-  { name: 'Bigger orders', next: ['business-systems', 'integrations-and-automation'] },
-  { name: 'Making my own', next: ['business-systems', 'custom-software'] },
-  { name: 'Opening another branch', next: ['business-systems', 'integrations-and-automation', 'cloud-and-security'] },
+  { name: 'Stock in a notebook', next: ['business-systems'] },
+  { name: 'A busy counter', next: ['business-systems', 'support-and-care'] },
+  { name: 'Supplying other shops', next: ['business-systems', 'integrations-and-automation'] },
+  { name: 'Ready to go online', next: ['brand-identity', 'websites-and-stores', 'digital-marketing', 'mobile-apps'] },
+  { name: 'Making my own goods', next: ['business-systems', 'custom-software', 'creative-campaigns'] },
+  { name: 'A growing team', next: ['business-systems', 'integrations-and-automation', 'cloud-and-security'] },
   { name: 'Leading the whole thing', next: ['ai-and-data', 'technology-consulting', 'cloud-and-security', 'support-and-care'] },
 ];
 

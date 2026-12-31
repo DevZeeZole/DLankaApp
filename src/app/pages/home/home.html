@@ -9,19 +9,12 @@
 
 <!-- Drawn on the server. The browser wakes each part up shortly before it comes into view, so the page is quick on phones. -->
 <div class="light">
+  <app-paths />
+  @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-product-day /> }
+
   @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-needs /> }
 
-  <section class="part wrap steps">
-    <h2>Five stages. You decide at the end of each one.</h2>
-    <div class="slot" data-form="rise"></div>
-    <ol>
-      @for (stage of stages; track stage.name) {
-        <li><h3>{{ stage.name }}</h3><p>{{ stage.we }}</p><dl><dt>You receive</dt><dd>{{ stage.get }}</dd><dt>You decide</dt><dd>{{ stage.decide }}</dd></dl></li>
-      }
-    </ol>
-  </section>
-
-  @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-product-day /> }
+  @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-stages /> }
 
   @if (work().length) {
     <section class="part wrap">

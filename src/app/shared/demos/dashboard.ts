@@ -45,9 +45,9 @@ const PLACES = [
     .words .big { font-size: 2.2rem; }
     .bars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.5rem; height: 15rem; }
     .bars button { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.4rem; height: 100%; padding: 0; border: 0; background: none; color: var(--ink-soft); font: inherit; font-size: 0.9rem; cursor: pointer; }
-    .bars i { flex-shrink: 1; width: min(100%, 2.4rem); border-radius: 4px 4px 0 0; background: #8dc3e2; transition: height 0.5s var(--ease), background 0.2s; }
+    .bars i { flex-shrink: 1; width: min(100%, 2.4rem); border-radius: 4px 4px 0 0; background: #8fb0ff; transition: height 0.5s var(--ease), background 0.2s; }
     .bars [aria-pressed='true'] { color: var(--ink); font-weight: 650; }
-    .bars [aria-pressed='true'] i { background: #0b4f86; }
+    .bars [aria-pressed='true'] i { background: #1a49cf; }
   `,
 })
 export class DashboardDemo {

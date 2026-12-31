@@ -15,9 +15,9 @@ export const routes: Routes = [
   { path: '', pathMatch: 'full', canActivate: [goalMoved], loadComponent: () => import('./pages/home/home').then((m) => m.Home) },
   { path: 'biz360', loadComponent: () => import('./pages/product/product').then((m) => m.Product) },
   ...pages('biz360', MODULES, () => import('./pages/module/module').then((m) => m.ModulePage)),
-  { path: 'solutions', data: { section: 'solutions' }, loadComponent: () => import('./pages/listing/listing').then((m) => m.Listing) },
+  { path: 'solutions', loadComponent: () => import('./pages/listing/listing').then((m) => m.Listing) },
   ...pages('solutions', SOLUTIONS, () => import('./pages/solution/solution').then((m) => m.SolutionPage)),
-  { path: 'services', data: { section: 'services' }, loadComponent: () => import('./pages/listing/listing').then((m) => m.Listing) },
+  { path: 'services', loadComponent: () => import('./pages/capabilities/capabilities').then((m) => m.Capabilities) },
   ...pages('services', SERVICES, () => import('./pages/service/service').then((m) => m.ServicePage)),
   ...ARTICLE_SECTIONS.flatMap((section): Routes => [
     { path: section.slug, data: { section }, loadComponent: () => import('./pages/articles/articles').then((m) => m.Articles) },

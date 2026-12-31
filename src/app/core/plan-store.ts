@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, Validators } from '@angular/forms';
 import { map } from 'rxjs';
 import { SERVICES, ServiceSlug } from '../content/catalog';
+import { Visitor } from './visitor';
 import { GOALS, GoalSlug, PROBLEMS } from '../content/home';
 
 export const UNSURE = 'unsure';
@@ -32,6 +33,11 @@ export class PlanStore {
   readonly sent = signal(false);
   /** The visitor has chosen services. Until then a service page may suggest its own. */
   private chosen = false;
+
+  constructor() {
+    const visitor = inject(Visitor);
+    this.form.controls.company.valueChanges.subscribe((name) => visitor.business.set(name.trim()));
+  }
 
   /** What the examples call the visitor's business. */
   readonly businessName = computed(() => this.value().company.trim() || 'Your business');
@@ -104,9 +110,9 @@ export class PlanStore {
   }
 }
 
-/** Brings the planner of this page to the screen and puts the keyboard there. False on a page without one. */
+/** Brings the planner or the letter of this page to the screen and puts the keyboard there. False on a page without one. */
 export function showPlanner(): boolean {
-  const planner = document.getElementById('planner');
+  const planner = document.getElementById('planner') ?? document.getElementById('start');
   planner?.scrollIntoView();
   planner?.focus({ preventScroll: true });
   return !!planner;

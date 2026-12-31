@@ -5,15 +5,16 @@ import { RouterLink } from '@angular/router';
 import { BUSINESS_TYPES } from '../../content/business-types';
 import { PublicApi } from '../../core/api/public-api';
 import { SITE } from '../../core/config/site.config';
-import { Scene } from '../../core/scene/scene';
-import { StageDirective } from '../../core/scene/stage';
 import { SeoService } from '../../core/seo/seo.service';
 import { Breadcrumbs } from '../../shared/breadcrumbs';
 import { FieldError, focusFirstInvalid } from '../../shared/field-error';
+import { Backdrop } from '../home/story/backdrop';
+import { Trades } from '../listing/trades';
+import { LiveRing } from '../product/live-ring';
 
 @Component({
   selector: 'app-book-a-demo',
-  imports: [ReactiveFormsModule, RouterLink, Breadcrumbs, FieldError, StageDirective],
+  imports: [ReactiveFormsModule, RouterLink, Backdrop, Breadcrumbs, FieldError, LiveRing, Trades],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './book-a-demo.html',
 })
@@ -21,13 +22,14 @@ export class BookADemo implements OnInit {
   /** From /book-a-demo?type=Retail: the answer given at the end of another page. */
   readonly type = input<string>();
 
-  private readonly scene = inject(Scene);
   private readonly api = inject(PublicApi);
   private readonly done = viewChild<ElementRef<HTMLElement>>('done');
 
   protected readonly site = SITE;
   protected readonly businessTypes = BUSINESS_TYPES;
   protected readonly crumbs = [{ name: 'Home', path: '/' }, { name: 'Book a demo', path: '/book-a-demo' }];
+  /** How many questions have an answer. */
+  protected readonly answers = signal(0);
   protected readonly tried = signal(false);
   protected readonly busy = signal(false);
   protected readonly error = signal('');
@@ -44,9 +46,8 @@ export class BookADemo implements OnInit {
   });
 
   constructor() {
-    // Each answer lights a part of the fan behind the form.
-    this.form.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => this.light());
-    this.light();
+    // Each answer turns the ring to the next module.
+    this.form.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => this.count());
     inject(SeoService).apply({
       title: `Book a ${SITE.product} demo | ${SITE.company}`,
       description: `Book a demo of ${SITE.product} with ${SITE.company}. Tell us about your business and we will show you the parts that fit it.`,
@@ -60,10 +61,9 @@ export class BookADemo implements OnInit {
     if (type) this.form.patchValue({ businessType: type });
   }
 
-  private light(): void {
+  private count(): void {
     const { website, ...fields } = this.form.controls;
-    const all = Object.values(fields);
-    this.scene.setFilled(all.filter((field) => field.valid && field.value.trim()).length / all.length);
+    this.answers.set(Object.values(fields).filter((field) => field.valid && field.value.trim()).length);
   }
 
   protected bad(name: keyof typeof this.form.controls): boolean {
@@ -81,7 +81,6 @@ export class BookADemo implements OnInit {
     this.busy.set(false);
     if (!answer.isSuccessful) return this.error.set(answer.errorMessage);
     this.thanks.set(answer.message);
-    this.scene.setFilled(1);
     setTimeout(() => this.done()?.nativeElement.focus());
   }
 }

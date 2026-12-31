@@ -1,23 +1,25 @@
+@use 'sass:meta';
+
 /* Mona Sans (SIL Open Font License), weight and width, Latin. Loaded early by index.html, so text is laid out once. A new file needs a new name. */
 @font-face { font-family: 'Mona Sans Variable'; src: url('/fonts/mona-sans-v6.woff2') format('woff2'); font-display: swap; font-weight: 200 900; font-stretch: 75% 125%; }
 
-/* Design tokens. Ice, glass and deep water. Vermilion (--live) means one thing: something is happening here, or you can act now. */
+/* Design tokens. Deep blue, white paper and one bright blue. --live means one thing: something is happening here, or you can act now. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
-  --paper: light-dark(#f6fbfe, #071c30);
-  --tint: light-dark(#e1f0f8, #0a2744);
-  --surface: light-dark(#ffffff, #0e3152);
-  --ink: light-dark(#071c30, #f2f9fd);
-  --ink-soft: light-dark(#38546d, #b5d1e5);
-  --line: light-dark(#07203830, #ffffff30);
-  --brand: light-dark(#0b4f86, #94d3f3);
-  --live: #ff5436;
+  --paper: #f6f9ff;
+  --tint: #edf2ff;
+  --surface: #fff;
+  --ink: #0b1534;
+  --ink-soft: #46527a;
+  --line: #0b153424;
+  --brand: #1a49cf;
+  --live: #2459eb;
   /* The live colour when it is text. */
-  --live-ink: light-dark(#b92b10, #ff9a84);
-  --danger: light-dark(#b3261e, #ffa79f);
-  --btn: light-dark(#071c30, #ffffff);
-  --btn-ink: light-dark(#ffffff, #071c30);
+  --live-ink: #1a49cf;
+  --danger: #b3261e;
+  --btn: #2459eb;
+  --btn-ink: #fff;
 
   --font: 'Mona Sans Variable', 'Segoe UI', system-ui, sans-serif;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -40,14 +42,12 @@
   /* The signature shape: two sharp corners and two soft ones, for things you can touch. */
   --cut: 4px 1.5rem 4px 1.5rem;
   --cut-turned: 1.5rem 4px 1.5rem 4px;
-  --lift: 0 2rem 4rem -1.6rem #04203a80;
+  --lift: 0 2rem 4rem -1.6rem #1a49cf66;
   /* Room for the navigation: above on wide screens, below on phones. */
   --top: 7rem;
   --bottom: 3rem;
 }
 @media (max-width: 56.25rem) { :root { --top: 1.75rem; --bottom: 6.5rem; } }
-:root[data-theme='light'] { color-scheme: light; }
-:root[data-theme='dark'] { color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
@@ -73,54 +73,24 @@ a { color: var(--brand); text-underline-offset: 0.2em; }
   border: 1.5px solid var(--btn); border-radius: var(--cut); background: var(--btn); color: var(--btn-ink);
   font: 650 1rem / 1.2 var(--font); text-decoration: none; cursor: pointer; transition: border-radius 0.45s var(--ease), background 0.25s, border-color 0.25s, color 0.25s;
 }
-.btn:hover { border-color: var(--live); border-radius: var(--cut-turned); background: var(--live); color: #1a0500; }
+.btn:hover { border-color: var(--live); border-radius: var(--cut-turned); background: var(--live); color: #fff; }
 .btn:disabled { opacity: 0.6; cursor: progress; }
 .btn--quiet { background: transparent; border-color: color-mix(in srgb, var(--ink) 55%, transparent); color: var(--ink); }
 
 /* A stage is clear: the blades behind the page show through. Its own sky is for browsers that cannot draw them. */
-.stage { --ink-soft: light-dark(#28465f, #dbebf6); position: relative; color-scheme: dark; color: var(--ink); background: linear-gradient(var(--sky-top), color-mix(in srgb, var(--sky-top) 60%, var(--sky-horizon))); }
-.stage.day { color-scheme: light; }
+.stage { position: relative; background: linear-gradient(var(--sky-top), color-mix(in srgb, var(--sky-top) 60%, var(--sky-horizon))); }
 /* An empty picture, not "none": it tells accessibility checkers that there is more than a plain colour behind this text. */
 .scene-on .stage { background: linear-gradient(transparent, transparent); }
 /* The browser lays these out when they come near the screen. Each has a height of its own, or a good guess. */
 .later { content-visibility: auto; contain-intrinsic-height: auto 100svh; }
-/* A stage with text of its own height. */
-.chapter { min-height: 100svh; padding-block: var(--top) var(--bottom); }
-.pin { position: sticky; top: 0; }
-.pin:focus-within { opacity: 1 !important; }
-
-/* Top of an inner page. */
-.head { display: grid; align-items: center; min-height: 88svh; padding: var(--top) max(var(--gutter), (100% - var(--page)) / 2) 4rem; }
 .words { display: grid; gap: clamp(1.1rem, 2vw, 1.7rem); justify-items: start; }
-.words h1 { max-width: 13ch; }
-@media (min-width: 56.26rem) { .head .words { max-width: 46%; } }
-@media (max-width: 56.25rem) { .head { align-items: start; min-height: min(100svh, 54rem); padding-bottom: 46svh; } .head:has(app-index-links) { padding-bottom: 34svh; } }
-@media (prefers-reduced-motion: no-preference) {
-  .head .words > * { animation: settle 0.9s var(--ease) both; }
-  .head .words > :nth-child(3) { animation-delay: 0.07s; }
-  .head .words > :nth-child(4) { animation-delay: 0.14s; }
-}
-@keyframes settle { from { transform: translateY(1.8rem); } }
-
-/* A calm reading sheet that slides over the scene. The scene stays visible in its one round corner. */
-.band { position: relative; border-top-right-radius: clamp(2rem, 7vw, 7rem); background: var(--paper); }
-.band + .band { border-radius: 0; }
-.band--tint { background: var(--tint); }
-
-.band--deep { color-scheme: dark; background: #072341; color: var(--ink); }
-
-/* Heading with its explanation beside it, above the content of a section. */
-.intro { display: grid; gap: 1rem clamp(2rem, 6vw, 7rem); margin-bottom: clamp(2rem, 4vw, 3.5rem); }
-.intro h2 { max-width: 20ch; }
-@media (min-width: 56.26rem) { .intro { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: end; } }
-
 /* Heading beside content (stacked on phones). */
 .split { display: grid; gap: var(--space-4) clamp(2rem, 6vw, 7rem); }
 .split > :first-child { display: grid; gap: var(--space-3); align-content: start; }
 @media (min-width: 56.26rem) { .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } }
 
 /* Rows on hairlines. Where a row links somewhere, its name widens and a live mark runs along the line. */
-.ledger { list-style: none; }
+.ledger { width: 100%; list-style: none; }
 .ledger li { position: relative; display: grid; gap: 0.35rem 2rem; padding-block: 1.4rem; border-top: 1px solid var(--line); }
 .ledger li:last-child { border-bottom: 1px solid var(--line); }
 .ledger p { color: var(--ink-soft); }
@@ -135,9 +105,6 @@ a { color: var(--brand); text-underline-offset: 0.2em; }
 .large { font-size: clamp(1.45rem, 1.1rem + 1.2vw, 2.2rem); font-weight: 560; font-stretch: 108%; line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
 
-/* A solid enough pane over the blades, in the colour of the sky's time of day. */
-.glass { padding: clamp(1.2rem, 2vw, 1.8rem); border-radius: 4px 2rem 4px 2rem; background: light-dark(#ffffffe6, #08294ae0); }
-
 .checks { display: grid; gap: 0.5rem; list-style: none; }
 .checks > * { position: relative; padding-left: 1.6rem; line-height: 1.4; }
 .checks > *::before { content: ''; position: absolute; left: 0.1rem; top: 0.42em; width: 0.85rem; height: 0.42rem; border: solid var(--live-ink); border-width: 0 0 2.5px 2.5px; rotate: -48deg; }
@@ -150,11 +117,6 @@ a { color: var(--brand); text-underline-offset: 0.2em; }
 .chips button:disabled { opacity: 0.45; text-decoration: line-through; cursor: not-allowed; }
 
 /* Forms */
-.formpage { align-items: start; gap: var(--space-4); padding-bottom: calc(var(--bottom) + 2rem); }
-.sheet { width: 100%; padding: clamp(1.4rem, 3.5vw, 3rem); border-radius: 4px 3rem 4px 3rem; background: var(--surface); color-scheme: light; color: var(--ink); box-shadow: var(--lift); }
-:root[data-theme='dark'] .sheet { color-scheme: dark; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) .sheet { color-scheme: dark; } }
-div.sheet { display: grid; gap: var(--space-2); }
 .form { display: grid; gap: var(--space-3); }
 .field { display: grid; gap: 0.4rem; margin: 0; padding: 0; border: 0; }
 .field label, .field legend { font-weight: 620; }
@@ -168,14 +130,11 @@ div.sheet { display: grid; gap: var(--space-2); }
 .field textarea { min-height: 8rem; resize: vertical; }
 .field [aria-invalid='true'] { border-color: var(--danger); }
 .error { color: var(--danger); font-size: var(--text-sm); font-weight: 550; }
-@media (min-width: 56.26rem) {
-  .formpage { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(3rem, 7vw, 8rem); }
-  .formpage .words { position: sticky; top: var(--top); max-width: none; }
-}
-@media (max-width: 56.25rem) { .formpage { min-height: 0; } }
 /* Hidden field for bots. Not display: none, which many of them skip. */
 .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+@include meta.load-css('page');

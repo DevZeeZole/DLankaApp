@@ -1,6 +1,6 @@
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
-import { Shelf, THINGS, WANTED } from './shelf';
+import { FOUND, NOTED, SENT, STOPS, Shelf, WANTED } from './shelf';
 
 /** The small working example of a chapter. Everything runs in this page only. */
 @Component({
@@ -15,11 +15,15 @@ export class Piece {
   readonly chapter = input.required<number>();
 
   protected readonly shop = inject(Shelf);
-  protected readonly things = THINGS;
+  protected readonly noted = NOTED;
+  protected readonly found = FOUND;
+  protected readonly toSend = SENT;
+  protected readonly stops = STOPS;
   protected readonly wanted = WANTED;
   protected readonly letter = computed(() => [...this.shop.name()][0].toUpperCase());
   protected readonly letterings = ['Bold', 'Light', 'Tall'];
   protected readonly lettering = signal(0);
-  protected readonly sent = signal(false);
-  protected readonly shares = [['Counter', 34], ['Second shop', 20], ['Trade orders', 19], ['Online', 16], ['Own product', 11]] as const;
+  /** Who gave it, and whether its date has come. */
+  protected readonly cheques = [['Hill Street Stores', true], ['Lake Road Traders', false], ['Station Corner', true]] as const;
+  protected readonly shares = [['Counter', 30], ['Shops you supply', 26], ['Branches', 18], ['Online', 15], ['Own products', 11]] as const;
 }

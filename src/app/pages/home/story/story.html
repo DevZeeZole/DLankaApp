@@ -22,6 +22,7 @@
       <article #chapter class="step">
         <h2>{{ item.title }}</h2>
         <p class="lead">{{ item.text }}</p>
+        @if (i === 0) { <div class="trade" role="group" aria-label="Your trade"><span>What do you sell?</span><div class="chips">@for (trade of trades; track trade.name) { <button type="button" [attr.aria-pressed]="shelf.trade() === trade" (click)="shelf.trade.set(trade)">{{ trade.name }}</button> }</div></div> }
         <div class="here">
           <div class="slot" [attr.data-form]="item.form"></div>
           <div class="meter"><b>{{ waysText(item.ways) }}</b><ol>@for (way of ways; track way) { <li [class.ok]="$index < item.ways">{{ way }}</li> }</ol></div>
@@ -29,7 +30,7 @@
         </div>
         <dl>
           <div><dt>The gap</dt><dd>{{ item.gap }}</dd></div>
-          <div><dt>We add</dt><dd><ul>@for (part of item.add; track part[0]) { <li><a [routerLink]="'/' + part[2]">{{ part[0] }}</a><p>{{ part[1] }}</p></li> }</ul></dd></div>
+          <div><dt>We add</dt><dd>@if (item.add[0]?.[3]) { <app-evening [items]="item.add" /> } @else { <ul>@for (part of item.add; track part[0]) { <li><a [routerLink]="'/' + part[2]">{{ part[0] }}</a><p>{{ part[1] }}</p></li> }</ul> }</dd></div>
           <div class="now"><dt>Now you can</dt><dd>{{ item.now }}</dd></div>
         </dl>
       </article>

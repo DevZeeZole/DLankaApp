@@ -1,4 +1,6 @@
-<section appStage="stars" stageLayout="form" stageName="Your review" class="head formpage">
+<app-backdrop />
+<section class="night opening formpage">
+  <div class="wrap two">
   <div class="words">
     <h1>How was it to work with us?</h1>
     @if (invitedCompany()) {
@@ -7,6 +9,7 @@
       <p class="lead">We read every review before it appears on the website, and never change the words.</p>
     }
     @if (inviteProblem()) { <p class="error" role="alert">{{ inviteProblem() }} You can still write a review here, without the “Verified client” mark.</p> }
+    <div class="slot" [attr.data-form]="'stars-' + rating()"></div>
   </div>
 
   @if (thanks()) {
@@ -65,4 +68,13 @@
       <div><button class="btn" type="submit" [disabled]="busy()">{{ busy() ? 'Sending…' : 'Send review' }}</button></div>
     </form>
   }
+  </div>
 </section>
+<div class="dawn"></div>
+<div class="light">
+  <section class="sum wrap promise">
+    <h2>What happens with your review</h2>
+    <p>We read it first, and never change your words.</p>
+    <a class="btn" routerLink="/reviews">Read the reviews</a>
+  </section>
+</div>

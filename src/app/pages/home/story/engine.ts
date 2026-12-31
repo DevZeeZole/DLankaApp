@@ -1,6 +1,7 @@
 import { CIRCLE_CHANGED } from './circle';
 import { Dive, smooth } from './dive';
 import { Blade, FORMS, Form, FormName, N, REST, S, Vector, add, clamp, cross, dot, ease, mix, small, sub, unit } from './forms';
+import { angleOf } from './wheel';
 import { BF, BV, DF, EF, QV } from './shaders';
 
 /** Parts along the length of a blade. */
@@ -18,14 +19,17 @@ interface Target { t: WebGLTexture; f: WebGLFramebuffer; w: number; h: number }
 interface Screens { f: WebGLFramebuffer; c: WebGLRenderbuffer; d: WebGLRenderbuffer; full: Target; a: Target; a2: Target; b: Target; b2: Target }
 
 export interface StoryOptions {
-  /** The home page. Every empty .slot[data-form] in it gets its picture. */
+  /** The page. Every empty .slot[data-form] in it gets its picture. */
   page: HTMLElement;
   canvas: HTMLCanvasElement;
   /** The strip where night turns into day. */
   dawn: HTMLElement;
-  dive: Dive;
+  /** Only the home page has one. */
+  dive?: Pick<Dive, 'on' | 'at'>;
+  /** Forms of this page, besides the common ones. */
+  more?: Record<string, Form>;
   /** The four texts under the first words. The one whose part is lit gets the class "on". */
-  labels: readonly HTMLElement[];
+  labels?: readonly HTMLElement[];
   /** One picture for each section, without movement. */
   calm: boolean;
   /** The first picture is on the screen. */
@@ -36,7 +40,8 @@ export interface StoryOptions {
  * Draws one picture for the whole home page: 360 blades that build what the section on the screen is about.
  * Returns a function that stops it. Throws without WebGL 2.
  */
-export function drawStory({ page, canvas, dawn: strip, dive, labels, calm, onReady }: StoryOptions): () => void {
+export function drawStory({ page, canvas, dawn: strip, dive = { on: false, at: () => 0 }, more, labels = [], calm, onReady }: StoryOptions): () => void {
+  const forms: Record<FormName, Form> = { ...FORMS, ...more };
   const gl = canvas.getContext('webgl2', { antialias: false, powerPreference: 'high-performance' })!;
   if (!gl) throw new Error('No WebGL 2');
   const float = gl.getExtension('EXT_color_buffer_float');
@@ -155,7 +160,7 @@ export function drawStory({ page, canvas, dawn: strip, dive, labels, calm, onRea
     [(x / canvas.clientWidth) * 2 - 1, 1 - ((y - top) / canvas.clientHeight) * 2, Math.min(w / fit[0], h / fit[1]) / (canvas.clientHeight / (2 * DIST * TAN))];
   const plain = ({ slot, form }: Spot): Vector => {
     const r = slot.getBoundingClientRect();
-    return box(r.left + r.width / 2, r.top + r.height / 2, r.width, r.height, FORMS[form].fit);
+    return box(r.left + r.width / 2, r.top + r.height / 2, r.width, r.height, forms[form].fit);
   };
   /** Chapter one: on the bench of a wide screen, or in the first chapter on a phone. */
   const bench = page.querySelector<HTMLElement>('.show .slot') ?? first;
@@ -168,7 +173,7 @@ export function drawStory({ page, canvas, dawn: strip, dive, labels, calm, onRea
   /** During the dive: from beside the words, to the middle of the screen, to where chapter one needs it. */
   const place = (spot: Spot): Vector => {
     if (spot.form !== 'hero' || !dive.on) return plain(spot);
-    const middle = box(innerWidth / 2, innerHeight * 0.46, innerWidth * 0.9, innerHeight * 0.68, FORMS.town1.fit);
+    const middle = box(innerWidth / 2, innerHeight * 0.46, innerWidth * 0.9, innerHeight * 0.68, forms.town1.fit);
     return mix(mix(plain(spot), middle, smooth(dip / 0.62)), plain({ slot: second(), form: 'town1' }), smooth((dip - 0.6) / 0.32));
   };
 
@@ -203,10 +208,12 @@ export function drawStory({ page, canvas, dawn: strip, dive, labels, calm, onRea
   /** Where the eye is, and what it sees. */
   const look = (T: number, dt: number) => {
     part = calm ? 1 : Math.min(1, part + dt / 0.95);
-    const m = part * part * (3 - 2 * part), at = mix(old.slot.isConnected ? place(old) : place(cur), place(cur), m), form = FORMS[cur.form], home = cur.form === 'hero';
+    const m = part * part * (3 - 2 * part), at = mix(old.slot.isConnected ? place(old) : place(cur), place(cur), m), form = forms[cur.form], home = cur.form === 'hero';
     const into = home ? smooth(dip / 0.92) : 0, k = calm ? 1 : 1 - Math.exp(-dt * (home && dip > 0 ? 12 : 4));
-    up += (form.up + (FORMS.town1.up - form.up) * into - up) * k;
-    yaw += ((form.yaw ?? 0) * (1 - into) - yaw) * k;
+    up += (form.up + (forms.town1.up - form.up) * into - up) * k;
+    // The short way round.
+    const turn = (form.yaw ?? 0) * (1 - into) - yaw;
+    yaw += (turn - Math.PI * 2 * Math.round(turn / (Math.PI * 2))) * (cur.form === 'ring' && !calm ? k * 0.7 : k);
     shift = [at[0], at[1]];
     const sx = mx * 3 + (calm ? 0 : Math.sin(T * 0.35) * 0.9), sz = DIST * Math.sqrt(1 - Math.min(0.8, up * up));
     const aim = REST.map((v) => v * (home ? smooth(dip / 0.46) : 0));
@@ -240,8 +247,8 @@ export function drawStory({ page, canvas, dawn: strip, dive, labels, calm, onRea
 
   /** Moves every blade a little towards its place in the form. */
   const move = (T: number, dt: number) => {
-    const home = cur.form === 'hero', list = FORMS[cur.form].make(), row = rowOf(list), pulse = calm ? -1 : (T % 6.5) / 4.4, rising = !calm && T < 3 && home;
-    const melt = home ? smooth((dip - 0.42) / 0.45) : 0, floor = melt ? (floorRow ??= rowOf(FORMS.town1.make().map(small))) : row;
+    const home = cur.form === 'hero', list = forms[cur.form].make(), row = rowOf(list), pulse = calm ? -1 : (T % 6.5) / 4.4, rising = !calm && T < 3 && home;
+    const melt = home ? smooth((dip - 0.42) / 0.45) : 0, floor = melt ? (floorRow ??= rowOf(forms.town1.make().map(small))) : row;
     const lit = !home || dip > 0.3 ? -2 : hover >= 0 ? hover : calm ? -2 : Math.floor(T / 2.4) % 4;
     if (lit !== lamp) { lamp = lit; labels.forEach((label, i) => label.classList.toggle('on', i === lit)); }
     for (let i = 0; i < N; i++) {
@@ -273,10 +280,25 @@ export function drawStory({ page, canvas, dawn: strip, dive, labels, calm, onRea
     }
   };
 
+  /** The names of the modules stand outside the ring and turn with it. */
+  const pin = () => {
+    if (cur.form !== 'ring') return;
+    const r = cur.slot.getBoundingClientRect(), wide = canvas.clientWidth, tall = canvas.clientHeight;
+    cur.slot.querySelectorAll<HTMLElement>('[data-part]').forEach((name) => {
+      const a = angleOf(Number(name.dataset['part'])), ahead = Math.cos(a) * Math.sin(yaw) + Math.sin(a) * Math.cos(yaw), aside = Math.cos(a) * Math.cos(yaw) - Math.sin(a) * Math.sin(yaw);
+      // Names behind the ring stand higher. All but the front one move out by half their width, and those behind make room for the object.
+      const x = Math.cos(a) * 3.5, y = 0.2 - ahead * 0.62, z = Math.sin(a) * 3.5;
+      const at = (row: number) => view[row] * x + view[4 + row] * y + view[8 + row] * z + view[12 + row], w = at(3), half = name.offsetWidth / 2;
+      const left = ((at(0) / w + shift[0] + 1) / 2) * wide - r.left + Math.max(-1, Math.min(1, aside * 2.4)) * (half + Math.max(0, -ahead) * r.width * 0.035), down = ((1 - at(1) / w - shift[1]) / 2) * tall + top - r.top;
+      name.style.translate = `${(Math.max(half, Math.min(r.width - half, left)) - half).toFixed(1)}px ${(down - name.offsetHeight / 2).toFixed(1)}px`;
+    });
+  };
+
   const draw = (T: number, dt: number) => {
     if (!screens) return;
     choose();
     look(T, dt);
+    pin();
     move(T, dt);
     const { full, a, a2, b, b2 } = screens;
     gl.bindFramebuffer(gl.FRAMEBUFFER, screens.f);

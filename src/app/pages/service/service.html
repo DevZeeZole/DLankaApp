@@ -1,57 +1,57 @@
 @let page = content();
-<section [appStage]="form()" [stageName]="item().name" class="head">
-  <div class="words">
-    <app-breadcrumbs [trail]="crumbs()" />
-    <h1>{{ page.title }}</h1>
-    <p class="lead">{{ page.lead }}</p>
-    <p class="actions"><button type="button" class="btn" (click)="plan()">Plan this with us</button><button type="button" class="btn btn--quiet" (click)="next.scrollIntoView()">{{ demo() ? 'Try an example' : 'See how we work' }}</button></p>
+<app-backdrop />
+
+<section class="night opening">
+  <div class="wrap two">
+    <div class="words">
+      <app-breadcrumbs [trail]="crumbs()" />
+      <h1>{{ page.title }}</h1>
+      <p class="lead">{{ page.lead }}</p>
+      <p class="actions"><button type="button" class="btn" (click)="plan()">Plan this with us</button><button type="button" class="btn btn--quiet" (click)="next.scrollIntoView()">{{ demo() ? 'Try an example' : 'See how we work' }}</button></p>
+    </div>
+    <div class="slot" [attr.data-form]="item().slug"></div>
   </div>
 </section>
+<div class="dawn"></div>
 
-<section class="band">
-  <div class="wrap section split">
-    <div>
+<div class="light">
+  <section class="part wrap two know">
+    <div class="words">
       <h2>You may know this</h2>
-      <ul class="checks">@for (text of page.problems; track text) { <li>{{ text }}</li> }</ul>
+      <ul>@for (text of page.problems; track text) { <li>{{ text }}</li> }</ul>
     </div>
-    <div>
-      <h2>What you receive</h2>
-      <ul class="ledger">@for (part of page.receive; track part[0]) { <li><h3>{{ part[0] }}</h3><p>{{ part[1] }}</p></li> }</ul>
-      @if (item().slug === 'business-systems') { <p><a routerLink="/biz360">See the modules of {{ product }}</a></p> }
-    </div>
-  </div>
-</section>
+    <div class="slot" [attr.data-form]="item().slug + '-0'"></div>
+  </section>
 
-<div #next></div>
-@if (demo(); as example) {
-<section class="band band--tint">
-  <div class="wrap section">
-    <div class="intro"><h2>{{ example.head }}</h2><div class="lead"><p>{{ example.text }}</p><p class="hint">{{ example.real }}</p></div></div>
-    @defer (on immediate; hydrate on viewport({rootMargin: '700px'})) { <app-demo [key]="example.key" /> }
-  </div>
-</section>
-}
+  @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-receive [slug]="item().slug" [parts]="page.receive" /> }
 
-<section class="band">
-  <div class="wrap section start">
+  <div #next></div>
+  @if (demo(); as example) {
+    <section class="part wrap">
+      <div class="top"><h2>{{ example.head }}</h2><div class="lead"><p>{{ example.text }}</p><p class="hint">{{ example.real }}</p></div></div>
+      @defer (on immediate; hydrate on viewport({rootMargin: '700px'})) { <app-demo [key]="example.key" /> }
+    </section>
+  }
+
+  <section class="sum wrap first">
     <h2>Where we start</h2>
     <p>{{ page.start }}</p>
-  </div>
-  <app-process short />
-</section>
+  </section>
 
-<section class="band band--tint">
-  <div class="wrap section split">
-    <div><h2>Questions about {{ inSentence() }}</h2></div>
+  @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-stages /> }
+
+  <section class="part wrap ask-us">
+    <h2>Questions about {{ inSentence() }}</h2>
     <app-faq [items]="page.faq" />
-  </div>
-</section>
+  </section>
 
-<nav class="band" aria-labelledby="others">
-  <div class="wrap section split">
-    <div><h2 id="others">What often goes with it</h2></div>
-    <ul class="ledger">@for (other of others(); track other.slug) { <li><h3><a [routerLink]="'/services/' + other.slug">{{ other.name }}</a></h3><p>{{ other.summary }}</p></li> }</ul>
-  </div>
-</nav>
+  <nav class="part wrap two" aria-labelledby="others">
+    <div class="slot" [attr.data-form]="others()[pointed()].slug"></div>
+    <div class="words">
+      <h2 id="others">What often goes with it</h2>
+      <app-index-links [items]="others()" base="/services" (point)="pointed.set($event)" />
+    </div>
+  </nav>
 
-@defer (on immediate; hydrate on viewport({rootMargin: '700px'})) { <app-planner /> }
+  @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-start /> }
+</div>

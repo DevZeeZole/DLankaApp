@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, NgZone, ViewEncapsulation, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ARTICLE_SECTIONS } from '../../content/catalog';
-import { FAQ, PROCESS } from '../../content/home';
+import { FAQ } from '../../content/home';
 import { COUNT_ON } from '../../content/story';
 import { PublicApi } from '../../core/api/public-api';
 import { SITE, SITE_ORIGIN } from '../../core/config/site.config';
@@ -11,7 +11,9 @@ import { ArticleList } from '../../shared/article-list';
 import { Faq } from '../../shared/faq';
 import { ReviewList } from '../../shared/review-list';
 import { Needs } from './needs';
+import { Paths } from './paths';
 import { ProductDay } from './product-day';
+import { Stages } from './stages';
 import { Start } from './start';
 import { Dive } from './story/dive';
 import { Story } from './story/story';
@@ -20,21 +22,20 @@ import { Thread } from './story/thread';
 const DESCRIPTION = 'Digital Lanka brings branding, marketing, websites, apps, business systems and automation together, so your business can grow one step at a time.';
 
 /**
- * One story from the first counter to a business that earns in five ways, then the visitor's own list and brief.
+ * One story from a small shop to a business that earns in five ways, the two ways to get there, then the visitor's own list and brief.
  * One canvas stays behind the whole page and ends with it; the footer has the picture of the other pages.
  */
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, ArticleList, Faq, Needs, ProductDay, ReviewList, Start, Story],
+  imports: [RouterLink, ArticleList, Faq, Needs, Paths, ProductDay, ReviewList, Stages, Start, Story],
   changeDetection: ChangeDetectionStrategy.OnPush,
   // Its sections share one look. Every rule in the file is inside app-home.
   encapsulation: ViewEncapsulation.None,
   templateUrl: './home.html',
-  styleUrl: './home.scss',
+  styleUrls: ['./home.scss'],
   host: { '[class.gl]': "picture() === 'drawn'", '[class.flat]': "picture() === 'none'", '[style.--fit]': 'fit()' },
 })
 export class Home {
-  protected readonly stages = PROCESS.map((stage) => ({ ...stage, we: `We ${stage.we[0].toLowerCase()}${stage.we.slice(1)}` }));
   protected readonly countOn = COUNT_ON;
   protected readonly faq = FAQ;
   protected readonly picture = signal<'coming' | 'drawn' | 'none'>('coming');

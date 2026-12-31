@@ -5,29 +5,34 @@
 <main id="main" #main tabindex="-1"><router-outlet /></main>
 
 <footer class="later" appStage="skyline">
-  <div class="wrap columns">
-    <div class="about">
-      <p class="say">Software, brand and marketing that work together.</p>
-      @if (contact.phone) { <p><a [href]="'tel:' + contact.phone.replaceAll(' ', '')">{{ contact.phone }}</a></p> }
-      @if (contact.email) { <p><a [href]="'mailto:' + contact.email">{{ contact.email }}</a></p> }
-      <p><a class="btn" routerLink="/plan-a-project">Plan a project</a></p>
-    </div>
-    @for (group of groups; track group.path) {
-      <nav [attr.aria-label]="group.name">
-        <a class="title" [routerLink]="group.path">{{ group.name }}</a>
-        @for (item of group.items; track item.slug) { <a [routerLink]="group.path + '/' + item.slug">{{ item.name }}</a> }
+  <div class="wrap first">
+    <p class="say">Brand, marketing and technology that work together.</p>
+    <div class="actions"><a class="btn" routerLink="/plan-a-project">Plan a project</a><a class="all" routerLink="/services">See all services</a></div>
+    @if (contact.phone || contact.email) {
+      <p class="reach">
+        @if (contact.phone) { <a [href]="'tel:' + contact.phone.replaceAll(' ', '')">{{ contact.phone }}</a> }
+        @if (contact.email) { <a [href]="'mailto:' + contact.email">{{ contact.email }}</a> }
+      </p>
+    }
+  </div>
+  <div class="wrap groups">
+    @for (group of groups; track group.name) {
+      <nav [attr.aria-label]="group.name" [class.line]="group.line" [class.open]="open() === group.name">
+        <button type="button" [attr.aria-expanded]="open() === group.name" (click)="open.set(open() === group.name ? '' : group.name)">{{ group.name }}</button>
+        <p class="title">{{ group.name }}</p>
+        <ul>@for (link of group.links; track link[1]) { <li><a [routerLink]="link[1]">{{ link[0] }}</a></li> }</ul>
       </nav>
     }
-    <nav aria-label="Company">
-      <span class="title">Company</span>
-      <a routerLink="/about">About</a>
-      <a routerLink="/contact">Contact</a>
-      @for (section of sections; track section.slug) { <a [routerLink]="'/' + section.slug">{{ section.name }}</a> }
-      <a routerLink="/reviews">Client reviews</a>
-      <a routerLink="/book-a-demo">Book a {{ site.product }} demo</a>
-      <a routerLink="/write-a-review">Write a review</a>
-    </nav>
   </div>
-  <p class="wrap end">© {{ year }} {{ site.company }}</p>
-  <p class="name" aria-hidden="true">{{ site.company }}</p>
+  <div class="ending">
+    <div class="wrap last">
+      <p class="grow"><span class="big">Every big business was once</span>&ngsp;<span class="small">one small startup.</span>&ngsp;<b [style.--long]="who().length">What will <i>{{ who() }}</i> build?</b></p>
+      <p class="promise">We are here for your growth, from the first sale to the next branch.</p>
+      <a class="btn" routerLink="/plan-a-project">Start with us</a>
+    </div>
+    <p class="name" aria-hidden="true">{{ site.company }}</p>
+    <svg viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8C260 8 300 30 600 30S960 12 1200 8" pathLength="1" /></svg>
+    <div class="city"></div>
+    <p class="copy">© {{ year }} {{ site.company }}</p>
+  </div>
 </footer>

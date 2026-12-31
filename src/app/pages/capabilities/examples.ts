@@ -11,7 +11,7 @@ import { Demo } from '../../shared/demos/demo';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @let demo = shown();
-    <div class="tabs" role="group" aria-label="Examples">@for (item of demos; track item.key) { <button type="button" [attr.aria-pressed]="chosen() === item.key" (click)="chosen.set(item.key)">{{ item.name }}</button> }</div>
+    <div class="chips" role="group" aria-label="Examples">@for (item of demos; track item.key) { <button type="button" [attr.aria-pressed]="chosen() === item.key" (click)="chosen.set(item.key)">{{ item.name }}</button> }</div>
     <div class="lab">
       <div class="text">
         <h3 class="large">{{ demo.head }}</h3>
@@ -23,10 +23,7 @@ import { Demo } from '../../shared/demos/demo';
     </div>
   `,
   styles: `
-    .tabs { display: flex; flex-wrap: wrap; gap: 0 1.8rem; margin-bottom: 1.8rem; border-bottom: 1px solid var(--line); }
-    .tabs button { min-height: 3rem; margin-bottom: -2px; padding: 0.8rem 0; border: 0; border-bottom: 3px solid transparent; background: none; color: inherit; font: 560 1.1rem var(--font); cursor: pointer; }
-    .tabs button:hover { border-color: var(--line); }
-    .tabs [aria-pressed='true'] { border-color: var(--live); font-weight: 680; }
+    .chips { margin-bottom: 2rem; }
     .lab { display: grid; gap: 2rem clamp(2rem, 5vw, 5rem); }
     .text { display: grid; gap: 1rem; align-content: start; }
     .soft { color: var(--ink-soft); font-size: 0.95rem; }

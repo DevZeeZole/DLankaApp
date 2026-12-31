@@ -1,20 +1,19 @@
 import { Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, afterNextRender, inject, signal, viewChild } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { PublicApi } from '../../core/api/public-api';
 import { SITE } from '../../core/config/site.config';
-import { Scene } from '../../core/scene/scene';
-import { StageDirective } from '../../core/scene/stage';
 import { SeoService } from '../../core/seo/seo.service';
 import { FieldError, focusFirstInvalid } from '../../shared/field-error';
+import { Backdrop } from '../home/story/backdrop';
 import { shrinkPhoto } from './photo';
 
 /** The review form: open to anyone, or opened from an invite link (/write-a-review#token), which makes it "verified". */
 @Component({
   selector: 'app-write-a-review',
-  imports: [ReactiveFormsModule, RouterLink, FieldError, StageDirective],
+  imports: [ReactiveFormsModule, RouterLink, Backdrop, FieldError],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './write-a-review.html',
   styleUrl: './write-a-review.scss',
@@ -51,11 +50,10 @@ export class WriteAReview {
     website: [''],
   });
 
+  /** The stars beside the form light up with it. */
+  protected readonly rating = toSignal(this.form.controls.rating.valueChanges, { initialValue: 0 });
+
   constructor() {
-    // The stars behind the form light up with the rating.
-    const scene = inject(Scene);
-    scene.setFilled(0);
-    this.form.controls.rating.valueChanges.pipe(takeUntilDestroyed()).subscribe((rating) => scene.setFilled(rating / 5));
     // No path: this page stays out of search results.
     inject(SeoService).apply({
       title: `Write a review | ${SITE.company}`,

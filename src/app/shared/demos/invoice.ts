@@ -44,9 +44,9 @@ const SAVED = FIELDS.length + 1;
     </app-ui>
   `,
   styles: `
-    .page { display: grid; gap: 0.4rem; align-content: start; padding: 1.4rem 1.4rem 2rem; background: #eef6fb; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.7rem), 90% 100%, 80% calc(100% - 0.7rem), 70% 100%, 60% calc(100% - 0.7rem), 50% 100%, 40% calc(100% - 0.7rem), 30% 100%, 20% calc(100% - 0.7rem), 10% 100%, 0 calc(100% - 0.7rem)); }
+    .page { display: grid; gap: 0.4rem; align-content: start; padding: 1.4rem 1.4rem 2rem; background: #edf2ff; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.7rem), 90% 100%, 80% calc(100% - 0.7rem), 70% 100%, 60% calc(100% - 0.7rem), 50% 100%, 40% calc(100% - 0.7rem), 30% 100%, 20% calc(100% - 0.7rem), 10% 100%, 0 calc(100% - 0.7rem)); }
     .page p, .entry dt { color: var(--ink-soft); }
-    dl div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-top: 1px dashed #7ea6c4; }
+    dl div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-top: 1px dashed #8fa6dc; }
     dd { font-weight: 600; text-align: right; }
     .total { font-size: 1.2rem; }
     .seen { background: #ffd9d0; box-shadow: 0 0 0 0.2rem #ffd9d0; }

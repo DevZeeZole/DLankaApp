@@ -5,13 +5,14 @@ import { RouterLink } from '@angular/router';
 import { CHAPTERS, FACETS, OPENING, WAYS, waysText } from '../../../content/story';
 import { PlanStore } from '../../../core/plan-store';
 import { Dive, smooth } from './dive';
+import { Evening } from './evening';
 import { Piece } from './piece';
-import { Shelf } from './shelf';
+import { Shelf, TRADES } from './shelf';
 
 /** The first screen, the dive, and seven chapters of one growing business. */
 @Component({
   selector: 'app-story',
-  imports: [ReactiveFormsModule, RouterLink, Piece],
+  imports: [ReactiveFormsModule, RouterLink, Evening, Piece],
   providers: [Shelf],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './story.html',
@@ -26,6 +27,9 @@ export class Story {
   protected readonly chapters = CHAPTERS;
   protected readonly ways = WAYS;
   protected readonly waysText = waysText;
+  protected readonly trades = TRADES;
+  /** The examples of all chapters work on it. */
+  protected readonly shelf = inject(Shelf);
   protected readonly company = inject(PlanStore).form.controls.company;
   /** The chapter on the screen. */
   protected readonly active = signal(0);

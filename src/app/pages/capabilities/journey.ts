@@ -4,7 +4,6 @@ import { RouterLink } from '@angular/router';
 import { SERVICES } from '../../content/catalog';
 import { DEMOS, GOALS, PROBLEMS } from '../../content/home';
 import { PlanStore } from '../../core/plan-store';
-import { StageDirective } from '../../core/scene/stage';
 import { Demo } from '../../shared/demos/demo';
 import { IndexLinks } from '../../shared/index-links';
 import { ProblemFinder } from './problem-finder';
@@ -15,10 +14,11 @@ import { ProblemFinder } from './problem-finder';
  */
 @Component({
   selector: 'app-journey',
-  imports: [RouterLink, Demo, IndexLinks, ProblemFinder, StageDirective],
+  imports: [RouterLink, Demo, IndexLinks, ProblemFinder],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section [appStage]="form()" stageName="Start" stageLayout="list" id="goals" class="head">
+    <section class="part wrap two" id="goals">
+      <div class="slot" [attr.data-form]="form()"></div>
       <div class="words">
         <h2>What do you want to achieve?</h2>
         <p class="lead">Pick one. We show you only what fits.</p>
@@ -27,9 +27,8 @@ import { ProblemFinder } from './problem-finder';
     </section>
 
     @let now = goal();
-    <section class="band" id="answer" tabindex="-1" [attr.aria-label]="now.name">
-      <div class="wrap section">
-        <div class="intro">
+    <section class="part wrap" id="answer" tabindex="-1" [attr.aria-label]="now.name">
+        <div class="top">
           <h2>{{ now.title }}</h2>
           <div><p class="lead">{{ now.lead }}</p><p><button type="button" class="other" (click)="back()">Choose another goal</button></p></div>
         </div>
@@ -45,14 +44,12 @@ import { ProblemFinder } from './problem-finder';
           <div><h3 class="large">Try one: {{ example.name.toLowerCase() }}</h3><p>{{ example.text }}</p><p class="hint">{{ example.real }}</p></div>
           <app-demo [key]="example.key" />
         </div>
-      </div>
     </section>
   `,
   styles: `
     :host { display: block; }
     #answer { outline: none; }
-    .words h2 { max-width: 13ch; }
-    .intro > div { display: grid; gap: 0.6rem; }
+    .top > div { display: grid; gap: 0.6rem; }
     .other { min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--brand); font: 620 1rem var(--font); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
     .services { display: grid; gap: 0 2rem; margin-top: 1.2rem; list-style: none; }
     app-problem-finder + .large, .example { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
@@ -78,7 +75,8 @@ export class Journey {
   private readonly index = computed(() => Math.max(0, GOALS.findIndex((goal) => goal.slug === (this.choice() || this.store.value().goal))));
   protected readonly goal = computed(() => GOALS[this.index()]);
   protected readonly pointed = linkedSignal(() => this.index());
-  protected readonly form = computed(() => GOALS[this.pointed()].form);
+  /** The object of the first service that serves the goal. */
+  protected readonly form = computed(() => GOALS[this.pointed()].services[0]);
   protected readonly problem = linkedSignal(() => PROBLEMS.find((problem) => problem.goal === this.goal().slug)!.id);
   protected readonly services = computed(() => this.goal().services.flatMap((slug) => SERVICES.find((service) => service.slug === slug) ?? []));
   /** The example of the problem, or else of the goal. */

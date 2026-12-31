@@ -1,8 +1,11 @@
-<section appStage="fan" stageLayout="form" stageName="Demo" class="head formpage">
+<app-backdrop />
+<section class="night opening formpage">
+  <div class="wrap two">
   <div class="words">
     <app-breadcrumbs [trail]="crumbs" />
     <h1>See {{ site.product }} with your own questions</h1>
     <p class="lead">Tell us a little about your business. We will contact you to agree a time, then show you the parts you would use.</p>
+    <app-live-ring class="wide" [front]="answers()" />
   </div>
 
   @if (thanks()) {
@@ -53,4 +56,9 @@
       <div><button class="btn" type="submit" [disabled]="busy()">{{ busy() ? 'Sending…' : 'Book a demo' }}</button></div>
     </form>
   }
+  </div>
 </section>
+<div class="dawn"></div>
+<div class="light">
+  @defer (on immediate; hydrate on viewport({rootMargin: '300px'})) { <app-trades /> }
+</div>

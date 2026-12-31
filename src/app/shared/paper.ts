@@ -20,13 +20,13 @@ import { PaperContent } from '../content/modules';
   `,
   styles: `
     /* Always white, like paper. It prints as it comes into view. */
-    :host { display: block; width: min(100%, 25rem); color-scheme: light; color: var(--ink); filter: drop-shadow(0 1.6rem 1.6rem #04203a40); }
+    :host { display: block; width: min(100%, 25rem); color-scheme: light; color: var(--ink); filter: drop-shadow(0 1.6rem 1.6rem #1a49cf4d); }
     figure { padding: 1.7rem 1.6rem 2.2rem; background: #fff; font-size: 0.95rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.8rem), 90% 100%, 80% calc(100% - 0.8rem), 70% 100%, 60% calc(100% - 0.8rem), 50% 100%, 40% calc(100% - 0.8rem), 30% 100%, 20% calc(100% - 0.8rem), 10% 100%, 0 calc(100% - 0.8rem)); }
     figcaption, p { color: var(--ink-soft); font-size: 0.875rem; }
-    dl { margin-block: 0.9rem; border-top: 1px dashed #7ea6c4; }
+    dl { margin-block: 0.9rem; border-top: 1px dashed #8fa6dc; }
     dl div { display: flex; justify-content: space-between; gap: var(--space-2); padding-top: 0.7rem; }
     dd { text-align: right; white-space: nowrap; }
-    .total { margin-top: 0.8rem; border-top: 1px dashed #7ea6c4; font-size: 1.35rem; font-weight: 640; font-stretch: 108%; letter-spacing: -0.02em; }
+    .total { margin-top: 0.8rem; border-top: 1px dashed #8fa6dc; font-size: 1.35rem; font-weight: 640; font-stretch: 108%; letter-spacing: -0.02em; }
     @media (prefers-reduced-motion: no-preference) {
       @supports (animation-timeline: view()) { figure { animation: print linear both; animation-timeline: view(); animation-range: entry 20% cover 38%; } }
     }

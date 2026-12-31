@@ -1,8 +1,8 @@
 /* The example document stays beside the list while it scrolls. */
 @media (min-width: 56.26rem) { .side { position: sticky; top: var(--top); align-self: start; } }
 
-.others { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 2rem; padding-block: var(--space-4) var(--space-section); }
-.section + .others { padding-top: 0; }
-.others p { width: 100%; color: var(--ink-soft); }
-.others a { display: flex; align-items: center; min-height: 2.75rem; color: var(--ink); font-size: var(--text-xl); font-weight: 560; font-stretch: 90%; text-decoration: none; transition: font-stretch 0.45s var(--ease); }
-.others a:hover, .others a:focus-visible { font-stretch: 118%; }
+.others { padding-block: clamp(3rem, 6vw, 5.5rem); text-align: center; }
+.others h2 { color: var(--brand); font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.8rem); letter-spacing: -0.02em; }
+.others p { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 clamp(1.4rem, 3vw, 3rem); max-width: 68rem; margin: 1.2rem auto 0; }
+.others a { display: flex; align-items: center; min-height: 3.2rem; color: var(--ink); font-size: clamp(1.7rem, 1.1rem + 2.2vw, 3.2rem); font-weight: 600; font-stretch: 100%; letter-spacing: -0.04em; line-height: 1.15; text-decoration: none; transition: color 0.3s, font-stretch 0.45s var(--ease); }
+.others a:hover, .others a:focus-visible { color: var(--live); font-stretch: 116%; }

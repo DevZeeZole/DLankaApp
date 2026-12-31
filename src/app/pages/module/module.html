@@ -1,15 +1,21 @@
 @let page = content();
+<app-backdrop />
 
-<section [appStage]="form()" [stageName]="item().name" class="head">
-  <div class="words">
-    <app-breadcrumbs [trail]="crumbs()" />
-    <h1>{{ page.title }}</h1>
-    <p class="lead">{{ page.lead }}</p>
+<section class="night opening">
+  <div class="wrap two">
+    <div class="words">
+      <app-breadcrumbs [trail]="crumbs()" />
+      <h1>{{ page.title }}</h1>
+      <p class="lead">{{ page.lead }}</p>
+      <p class="actions"><a class="btn" routerLink="/book-a-demo">Book a demo</a><button type="button" class="btn btn--quiet" (click)="more.scrollIntoView()">What you can do</button></p>
+    </div>
+    <div class="slot" [attr.data-form]="item().slug"></div>
   </div>
 </section>
+<div class="dawn"></div>
 
-<section class="band">
-  <div class="wrap section split">
+<div class="light">
+  <section class="part wrap split" #more>
     <div class="side">
       <h2>What you can do</h2>
       <app-paper [content]="page.paper" />
@@ -17,24 +23,26 @@
     <ul class="ledger">
       @for (feature of page.features; track feature.title) { <li><h3>{{ feature.title }}</h3><p>{{ feature.text }}</p></li> }
     </ul>
-  </div>
-</section>
+  </section>
 
-<div class="band band--tint">
   @if (page.connects.length) {
-    <section class="wrap section split">
-      <div><h2>What it shares</h2></div>
-      <ul class="ledger">
-        @for (link of page.connects; track link.slug) {
-          <li><h3><a [routerLink]="'/biz360/' + link.slug">{{ name(link.slug) }}</a></h3><p>{{ link.text }}</p></li>
-        }
-      </ul>
+    <section class="part wrap two">
+      <div class="words">
+        <h2>What it shares</h2>
+        <ul class="ledger">
+          @for (link of page.connects; track link.slug) {
+            <li><h3><a [routerLink]="'/biz360/' + link.slug">{{ name(link.slug) }}</a></h3><p>{{ link.text }}</p></li>
+          }
+        </ul>
+      </div>
+      <app-live-ring [front]="place()" [partners]="partners()" />
     </section>
   }
-  <nav class="wrap others" aria-label="Other modules">
-    <p>More in {{ site.product }}</p>
-    @for (other of others(); track other.slug) { <a [routerLink]="'/biz360/' + other.slug">{{ other.name }}</a> }
-  </nav>
-</div>
 
-<app-contact-band />
+  <nav class="sum wrap others" aria-labelledby="others">
+    <h2 id="others">More in {{ site.product }}</h2>
+    <p>@for (other of others(); track other.slug) { <a [routerLink]="'/biz360/' + other.slug">{{ other.name }}</a> }</p>
+  </nav>
+
+  <app-contact-band />
+</div>

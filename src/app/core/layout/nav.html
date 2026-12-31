@@ -1,4 +1,4 @@
-<header [class.small]="small()" [class.open]="open()" [class.home]="home()" (keydown.escape)="close(true)" (pointerleave)="leave($event)" (focusout)="blur($event)">
+<header [class.small]="small()" [class.open]="open()" (keydown.escape)="close(true)" (pointerleave)="leave($event)" (focusout)="blur($event)">
   <div class="shell">
     <div class="row">
       <a class="brand" routerLink="/" [attr.aria-label]="site.company + ', home'"><app-ring-mark [lit]="lit()" /><span>{{ site.company }}</span></a>
@@ -13,7 +13,6 @@
       </nav>
 
       <span class="where" aria-hidden="true">{{ where() }}</span>
-      <app-theme-toggle class="theme" />
       <button #burger class="burger" type="button" aria-controls="panel" [attr.aria-expanded]="open() === 'all'" (click)="press('all')">{{ open() === 'all' ? 'Close' : 'Menu' }}</button>
       <a class="cta" routerLink="/plan-a-project">Plan a project</a>
     </div>
@@ -33,7 +32,6 @@
         }
         <nav class="group group--more" aria-label="More pages" [hidden]="shown() !== 'all'">
           <ul>@for (link of links; track link.path) { <li><a [routerLink]="link.path"><b>{{ link.name }}</b></a></li> }</ul>
-          <app-theme-toggle />
         </nav>
       </div>
     </div>

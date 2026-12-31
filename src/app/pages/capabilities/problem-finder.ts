@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, model } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { GoalSlug, PROBLEMS } from '../../content/home';
-import { PlanStore, showPlanner } from '../../core/plan-store';
+import { PlanStore } from '../../core/plan-store';
 
 /** Sentences clients say about one goal, and our first answer to each. All answers are in the page, for search engines; one is shown. */
 @Component({
@@ -42,7 +42,7 @@ import { PlanStore, showPlanner } from '../../core/plan-store';
     .says button:hover::before, .says [aria-pressed='true']::before { transform: none; }
     .says [aria-pressed='true'] { padding-left: 0.8rem; font-weight: 640; font-stretch: 104%; }
     /* All answers share one place, so the page below never jumps. */
-    .answers { display: grid; color-scheme: dark; border-radius: 4px 3rem 4px 3rem; background: #072341; color: var(--ink); }
+    .answers { display: grid; --ink: #fff; --ink-soft: #c9d9ff; --live-ink: #8fb0ff; --btn: #fff; --btn-ink: #0b1534; color-scheme: dark; border-radius: 4px 3rem 4px 3rem; background: linear-gradient(160deg, #1c3fae, #0b1534 75%); color: #fff; }
     article { grid-area: 1 / 1; display: grid; gap: 1.3rem; align-content: start; padding: clamp(1.3rem, 3vw, 2.8rem); visibility: hidden; }
     article.shown { visibility: visible; }
     .soft { color: var(--ink-soft); font-size: 0.95rem; }
@@ -66,6 +66,6 @@ export class ProblemFinder {
 
   protected plan(id: string): void {
     this.store.addProblem(id);
-    if (!showPlanner()) void this.router.navigate(['/plan-a-project']);
+    void this.router.navigate(['/plan-a-project']);
   }
 }

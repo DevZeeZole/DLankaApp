@@ -48,31 +48,29 @@ so check such changes with `npm run build` and `npm run serve:ssr`.
 
 ## Design
 
-One idea runs through the whole site: **360 glass blades**, shared between the seven Biz360 modules. They stand behind the page and take
-the shape of what the page is about: a ring, a shop aisle, a production line, a route, a receipt, a city. They move
-because something happened: a sale in the till, a choice, the scroll position, a completed form field.
+Every page has the look of the home page: a deep blue opening with one 3D object, a dawn, then white with one object per
+screen and one line that leads from part to part. One set of **360 glass blades** forms every object on a page.
 
-- `core/scene/looks.ts`: the name and sky of each shape, and which module, solution or service uses which.
-- `core/scene/formations.ts`: the shapes. `place()` says where blade `i` stands at time `t`.
-- `core/scene/blades.ts`: draws them with WebGL, without a 3D library. Loaded after the page is ready. It draws fewer pixels
-  on a slow device, then a still picture, and stops when no scene is on the screen.
-- `core/scene/scene.ts`: what sections, menu, till and forms use to tell the picture what to show.
-- `appStage="aisle"` on a section shows a shape behind it. A first child with class `pin` stays while the visitor scrolls.
-  A section with class `band` is a solid reading area. Without WebGL or scripts each stage has a sky of its own.
+- `src/page.scss`: the shared page parts (`.night.opening`, `.dawn`, `.light`, `.part`, `.sum`, `.sheet`, `.pane`, `.caption`,
+  `.none`, `.formpage`). A new page adds its host element to `$pages` at the top of that file.
+- `src/styles.scss`: colours, type, spacing and buttons. There is one look, without a light and dark switch.
+- `<app-backdrop />` first on a page adds the drawing and the line. `<div class="slot" data-form="journal">` marks where an
+  object stands and which one.
+- `pages/home/story/`: `engine.ts` draws with WebGL2, without a 3D library. `forms.ts` has the shapes of the home page,
+  `objects.ts` one object for each service, `places.ts` those of modules, industries, blog, case studies and reviews.
+  Every object uses exactly 360 blades (the specs check it). `thread.ts` draws the line.
+- `pages/product/live-ring.ts`: the seven modules as a ring, on the Biz360 and demo pages.
+- `core/scene/`: only the city in the footer.
 
-A new module, solution or service needs an entry in `looks.ts` (the build fails until it has one).
-
-Rules: vermilion (`--live`) only where something is happening or where you can act. Text never waits for an animation.
-Visitors who ask for less motion get still shapes and plain lists. Numbers in the till and the documents are examples and say so.
+Rules: blue to violet only, one object per screen, no long plain lists. Text never waits for an animation. Visitors who ask for
+less motion get still objects, and without WebGL or scripts all text and links remain. Numbers in the examples say they are examples.
 
 The font is Mona Sans (`public/fonts`), whose letters can also widen: names stretch when they are chosen.
-Colours, type, spacing and shared pieces (`.head`, `.words`, `.band`, `.ledger`, `.split`, `.sheet`, `.btn`) are in `src/styles.scss`.
-The home page tells one day from dawn to dusk, so it ignores the light and dark switch. Other pages follow it.
 
-- `pages/home/`: five steps, each for the question a visitor has at that moment: arrive (hero), choose a goal, see the answer
-  (both in `journey.ts`), trust, start (the planner). The goal is in the address, `/?goal=idea`, so a campaign can link to it.
+- `pages/home/`: one shop grows from its first till to a group of companies, then the project stages and the letter to us.
+  An old address such as `/?goal=idea` leads to the same goal on `/services`.
   Goals and problems are `GOALS` and `PROBLEMS` in `content/home.ts`. **Keep new content off this page**: put it on the page where
-  a visitor would look for it. The five examples and the industries are in `pages/listing/`, the Biz360 day in `pages/product/`,
+  a visitor would look for it. The five examples are in `pages/capabilities/`, the industries in `pages/listing/`, the Biz360 day in `pages/product/`,
   the cost guide in `pages/plan/`, the scores in `pages/about/`.
 - `shared/planner`: one question and four fields. The rest is under "Add more details", open only on `/plan-a-project`.
 - `shared/demos/`: the five working examples. They run in the browser only, call no API and use invented figures.

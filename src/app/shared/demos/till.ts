@@ -34,8 +34,8 @@ import { UiFrame } from '../ui-frame';
     .shelf { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
     .shelf button { position: relative; display: grid; gap: 0.2rem; padding: 0.8rem; border: 1.5px solid #07203838; border-radius: 4px 1rem 4px 1rem; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
     .shelf button:hover { border-color: var(--ink); }
-    .shelf button:active { background: #dff1fb; }
-    em { position: absolute; right: 0.6rem; bottom: 0.6rem; min-width: 1.6rem; border-radius: 3px 8px; background: #071c30; color: #fff; font-style: normal; font-weight: 700; text-align: center; }
+    .shelf button:active { background: #e3ebff; }
+    em { position: absolute; right: 0.6rem; bottom: 0.6rem; min-width: 1.6rem; border-radius: 3px 8px; background: #0b1534; color: #fff; font-style: normal; font-weight: 700; text-align: center; }
     .pay { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-block: 1rem 0.6rem; }
     .pay p b { display: block; font-size: 1.7rem; line-height: 1.1; }
     .moved td { color: #b92b10; }

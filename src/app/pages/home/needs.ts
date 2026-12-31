@@ -12,8 +12,9 @@ const ALL = NEEDS.flatMap((group) => group.services);
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="sum wrap">
-      <h2>One counter became five ways to earn, under one name: <span class="nm">{{ store.businessName() }}</span></h2>
-      <p class="lead">We cannot promise you a number. We can build the business that is ready for it, one gap at a time.</p>
+      <h2>One small startup became more ways to earn, under your business vision.</h2>
+      @if (store.value().company.trim(); as name) { <p class="board"><span>{{ name }}</span></p> }
+      <p class="lead">Not every shop needs every step, and you can start at any of them. We cannot promise you a number. We can close the gaps, one at a time.</p>
       <h3 id="today">Where are you today?</h3>
       <div class="chips" role="group" aria-labelledby="today">@for (item of today; track item.name) { <button type="button" [attr.aria-pressed]="stand() === $index" (click)="choose($index)">{{ item.name }}</button> }</div>
     </section>
@@ -42,7 +43,11 @@ const ALL = NEEDS.flatMap((group) => group.services);
     .sum .lead { max-width: 46ch; margin: 1.2rem auto 2.6rem; }
     .sum h3 { margin-bottom: 1rem; }
     .sum .chips { justify-content: center; max-width: 52rem; margin-inline: auto; }
-    .nm { overflow-wrap: anywhere; }
+    /* The visitor's own shop front: a striped awning, and the name on the sign. */
+    .board { display: grid; justify-items: center; width: fit-content; max-width: 100%; margin: 2.2rem auto 0; }
+    .board::before { content: ''; width: 100%; height: 2.6rem; background: linear-gradient(90deg, #2459eb 50%, #c9d9ff 0) 0 0 / 4rem 100% round; mask: linear-gradient(#000 0 0) 0 0 / 100% 1.65rem no-repeat, radial-gradient(1rem at 25% 0, #000 97%, #0000) 0 1.6rem / 4rem 1rem round no-repeat, radial-gradient(1rem at 75% 0, #000 97%, #0000) 0 1.6rem / 4rem 1rem round no-repeat; border-radius: 4px 1.2rem 0 0; }
+    .board span { justify-self: stretch; margin: -1rem 1rem 0; text-align: center; padding: 1.5rem clamp(1.4rem, 4vw, 3.4rem) 1.1rem; border-radius: 0 0 1.6rem 4px; background: linear-gradient(170deg, #143aa8, #0b1534); color: #fff; font-size: calc(clamp(2.4rem, 1.4rem + 4vw, 5.2rem) * var(--fit, 1)); font-weight: 780; font-stretch: 125%; letter-spacing: -0.045em; line-height: 1; overflow-wrap: anywhere; }
+    .board::before { z-index: 1; }
     .pick { display: grid; gap: 1.05rem; width: 100%; }
     .pick h3 { margin-bottom: 0.45rem; font-size: 1.02rem; }
     /* On phones the circle stands between the question and the answers. */

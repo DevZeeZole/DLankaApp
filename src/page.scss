@@ -1,0 +1,103 @@
+/* The look of every page: a night that opens it, a dawn, and a day. The hosts of the pages are listed here once. */
+$pages: ':is(app-home, app-service, app-capabilities, app-product, app-module, app-listing, app-solution, app-about, app-contact, app-plan, app-book-a-demo, app-articles, app-article, app-reviews, app-write-a-review, app-not-found)';
+#{$pages} {
+  position: relative; display: block; background: var(--paper);
+
+  /* It stays while the page moves, and leaves with the end of the page. */
+  .picture { position: absolute; z-index: 0; inset: 0; }
+  canvas { position: sticky; top: 0; display: block; width: 100%; height: 100lvh; opacity: 0; }
+  &.gl canvas { opacity: 1; }
+  .thread { position: absolute; z-index: 0; left: 0; top: 0; overflow: visible; pointer-events: none; }
+  .thread path { fill: none; stroke-linecap: round; }
+  > :not(.picture, .thread, app-backdrop) { position: relative; z-index: 1; }
+
+  .night { --ink: #fff; --ink-soft: #c3d0f2; --line: #ffffff2b; color: var(--ink); background: linear-gradient(#0b1534, #2a4f9f); }
+  .light { background: var(--paper); }
+  .dawn { height: 50svh; background: linear-gradient(#2a4f9f, var(--paper)); }
+  &.gl :is(.night, .light, .dawn) { background: none; }
+
+  h1, h2 { font-weight: 600; font-stretch: 112%; line-height: 1.02; }
+  h2 { font-size: clamp(2.2rem, 1.2rem + 3.2vw, 4.6rem); }
+  .light h3 { font-size: 1.35rem; font-weight: 640; }
+  .light .large { font-size: clamp(1.45rem, 1.1rem + 1.2vw, 2.2rem); letter-spacing: -0.035em; }
+  :focus-visible { outline-color: #7fa6ff; }
+  .btn:hover { border-color: #1a49cf; background: #1a49cf; color: #fff; }
+  .btn--quiet:hover { background: var(--btn); }
+  .night .chips [aria-pressed='true'] { border-color: #fff; background: #fff; color: #0b1534; }
+
+  /* The browser lays these out when they come near the screen. The heights are good guesses until then. */
+  .part { content-visibility: auto; contain-intrinsic-height: auto 62rem; padding-block: clamp(3.5rem, 8vw, 7.5rem); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(2rem, 6vw, 7rem); align-items: center; }
+  .two .slot { position: relative; height: min(84svh, 42rem); }
+  .two .words { gap: 1.3rem; }
+  .say { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 0.5rem; text-align: center; pointer-events: none; }
+  .say b { max-width: 16rem; overflow-wrap: anywhere; font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.4rem); font-weight: 620; font-stretch: 110%; letter-spacing: -0.035em; line-height: 1.05; }
+  .say span { max-width: 15rem; color: var(--ink-soft); font-size: 0.98rem; line-height: 1.35; }
+  .caption { position: absolute; inset: auto 0 0; display: grid; gap: 0.2rem; max-width: 26rem; margin-inline: auto; font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.8rem); font-weight: 640; font-stretch: 108%; letter-spacing: -0.03em; line-height: 1.15; text-align: center; text-wrap: balance; }
+  .caption span { color: var(--ink-soft); font-size: 1rem; font-weight: 450; font-stretch: 100%; letter-spacing: 0; line-height: 1.4; }
+  .marks { display: flex; flex-wrap: wrap; gap: 0.3rem 1.3rem; font-weight: 620; list-style: none; }
+  .marks li::before { content: ''; display: inline-block; width: 0.55rem; height: 0.55rem; margin-right: 0.55rem; border-radius: 1px 4px 1px 4px; background: var(--live); }
+
+  /* The night every page but the home page opens with. */
+  .opening { display: grid; align-items: center; min-height: 100svh; padding-block: var(--top) 1rem; }
+  .opening h1 { max-width: 13ch; font-size: clamp(2.6rem, min(5vw, 9.4svh), 4.9rem); }
+  .opening .btn--quiet { border-color: #ffffff80; color: #fff; }
+  .opening .btn--quiet:hover { border-color: #fff; background: #fff; color: #0b1534; }
+  .opening + .dawn { height: 26svh; }
+  .short { min-height: 78svh; }
+  app-ui { --ui-tint: #e6edff; --ui-line: #b9caf5; --ui-mark: #2459eb; --ink-soft: #46527a; box-shadow: 0 2.4rem 4rem -1.6rem #1a49cf59; }
+
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 2rem; margin-bottom: var(--space-4); }
+  .top a { font-weight: 620; }
+  .count { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem clamp(1.2rem, 3vw, 3rem); margin-top: 2.4rem; }
+  .count p { margin-top: 0.35rem; color: var(--ink-soft); }
+  /* A sheet to write on, with the striped edge of air mail. The paper is white at night too. */
+  .sheet {
+    --ink: #0b1534; --ink-soft: #46527a; --line: #0b153424; width: 100%; padding: clamp(2.4rem, 3.6vw, 3.4rem) clamp(1.3rem, 3.2vw, 3rem) clamp(1.6rem, 3vw, 2.8rem); border-radius: 4px 2.6rem 4px 2.6rem; outline: none; color: var(--ink);
+    background: repeating-linear-gradient(-55deg, #2459eb 0 1.5rem, #fff 1.5rem 2.6rem, #0b1534 2.6rem 4.1rem, #fff 4.1rem 5.2rem) 0 0 / 100% 0.75rem no-repeat, #fff; box-shadow: 0 2rem 4rem -1.4rem #1a49cf59, 0 1px 2px #0b153426;
+  }
+  div.sheet { display: grid; gap: var(--space-2); }
+  /* The answer that matters, in a pane as deep as the night. */
+  .pane { --ink: #fff; --ink-soft: #c9d9ff; --line: #ffffff33; --live-ink: #a9c5ff; padding: clamp(1.4rem, 2.6vw, 2.4rem); border-radius: 4px 2.4rem 4px 2.4rem; background: linear-gradient(160deg, #1c3fae, #0b1534); color: #fff; }
+
+  /* A list without entries yet says so in the middle of the page. */
+  .none { display: grid; justify-items: center; gap: 1.8rem; text-align: center; }
+  .none p { max-width: 24ch; font-size: clamp(1.7rem, 1.1rem + 2.4vw, 3.4rem); font-weight: 600; font-stretch: 112%; letter-spacing: -0.04em; line-height: 1.08; text-wrap: balance; }
+
+  /* A page with a form: words and picture on one side, the sheet on the other. */
+  .formpage .two { grid-template-columns: 1fr 1.1fr; align-items: start; }
+  .formpage .words { position: sticky; top: var(--top); align-self: start; }
+  .formpage h1 { font-size: clamp(2.4rem, min(4.2vw, 8svh), 4.2rem); }
+  .words app-live-ring { width: 100%; }
+  .formpage .slot { width: 100%; height: clamp(14rem, 40svh, 24rem); }
+
+  .ask-us { display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem clamp(2rem, 6vw, 7rem); margin-top: clamp(4rem, 8vw, 7rem); }
+}
+
+@media (min-width: 900px) and (max-width: 1180px) {
+  #{$pages} { .count { grid-template-columns: 1fr 1fr; } }
+}
+@media (max-width: 899px) {
+  #{$pages} {
+    .two, .ask-us { grid-template-columns: minmax(0, 1fr); }
+    .part { contain-intrinsic-height: auto 77rem; }
+    .two .slot { height: 24rem; }
+    .slot:has(> .caption) { height: 21rem; margin-bottom: 5rem; }
+    .caption { inset: 100% 0 auto; }
+    .opening { align-items: start; padding-bottom: 6rem; }
+    .opening .slot { height: 17.5rem; }
+    .formpage .two { grid-template-columns: minmax(0, 1fr); }
+    .formpage .words { position: static; }
+    .formpage .slot { height: 13rem; }
+    .dawn { height: 42svh; }
+    .count { grid-template-columns: 1fr 1fr; }
+  }
+}
+@media (max-width: 430px) {
+  #{$pages} {
+    .part { contain-intrinsic-height: auto 95rem; }
+    .say b { max-width: 11rem; font-size: 1.35rem; }
+    .say span { max-width: 9.5rem; font-size: 0.92rem; }
+    .count { grid-template-columns: 1fr; }
+  }
+}

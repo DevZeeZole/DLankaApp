@@ -1,8 +1,9 @@
-.content { display: grid; gap: var(--space-4); }
-.head h1 { max-width: 20ch; font-size: clamp(2rem, 1.3rem + 2.6vw, 4rem); overflow-wrap: anywhere; }
-.facts { color: var(--ink-soft); font-size: var(--text-sm); }
+.content { display: grid; gap: clamp(2.5rem, 5vw, 4.5rem); padding-block: clamp(1rem, 3vw, 3rem) clamp(3rem, 6vw, 5rem); }
+.opening h1 { max-width: 18ch !important; font-size: clamp(2.2rem, min(3.9vw, 7.4svh), 4rem) !important; overflow-wrap: anywhere; }
+.facts { color: var(--ink-soft); }
+.back { width: 100%; max-width: 66ch; margin-inline: auto; font-weight: 640; }
 .facts > * + *::before { content: '·'; margin-inline: 0.5rem; }
-.cover { width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 4px clamp(2rem, 5vw, 5rem) 4px clamp(2rem, 5vw, 5rem); }
+.cover { width: 100%; max-width: 78rem; margin-inline: auto; box-shadow: 0 2.4rem 4rem -1.6rem #1a49cf59; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 4px clamp(2rem, 5vw, 5rem) 4px clamp(2rem, 5vw, 5rem); }
 
 /* The body comes from Markdown, so its elements carry no component scope. */
 .prose { max-width: 66ch; margin-inline: auto; font-size: 1.12rem; line-height: 1.7; overflow-wrap: anywhere; }

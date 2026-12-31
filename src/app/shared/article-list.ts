@@ -29,7 +29,7 @@ import { ArticleCard, PublicApi } from '../core/api/public-api';
     li:hover img { border-radius: 2rem 4px 2rem 4px; }
     p { max-width: 58ch; color: var(--ink-soft); }
     .facts { font-size: var(--text-sm); }
-    h3 { font-size: clamp(1.4rem, 1.1rem + 1.3vw, 2.3rem); font-weight: 540; font-stretch: 100%; line-height: 1.12; letter-spacing: -0.025em; }
+    ul li h3 { font-size: clamp(1.4rem, 1.1rem + 1.3vw, 2.3rem); font-weight: 540; font-stretch: 100%; line-height: 1.12; letter-spacing: -0.025em; }
     a { color: inherit; text-decoration: none; }
     /* The whole row opens the article. */
     a::after { content: ''; position: absolute; inset: 0; }
